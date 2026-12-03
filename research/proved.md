@@ -1206,8 +1206,30 @@ décroissance exige \(c>\beta\). Les deux autres écarts exigent
 donneraient \(9<5\). Les formes larges donneraient \(9\le 5\). C'est
 l'obstruction de B17 avec un coefficient qui s'annule sur un des trois
 pas. Le théorème 3.1 de Chang et son §4(2), déjà lus, ne contiennent
-pas ce second terme. Aucune trajectoire n'est exclue. Le script donne
-6 lignes `PASS`.
+pas ce second terme. Aucune trajectoire n'est exclue. La revue
+`6163549846` confirme cet énoncé et X81. La combinaison
+\(5\Delta_7+\Delta_3+3\Delta_9=3\log_2(9/5)>0\) donne la même
+incompatibilité. Le maximum des trois écarts vaut au moins
+\(\log_2(9/5)/3\), borne atteinte pour \(d=0\) et
+\(c=\log_2(15/8)/3\). Aucune correction de la comparaison \(9>5\).
+Le script donne 12 lignes `PASS`.
+
+**B39 — Aucune fonction réelle du couple de valuations n'est une
+fonction de Lyapunov stricte** (PROUVÉ, cycle 031 §7). Pour toute
+fonction réelle \(g\) de \((v_2(n+1),v_2(3n+1))\), ni
+\(\log_2(n+1)+g\) ni \(\log_2 n+g\) ne décroît à chaque pas de \(U\)
+sur tout impair \(n>1\). Le segment \(9\to 7\to 11\to 17\) a le couple
+\((1,2)\) aux deux extrémités, et \(\log_2(18/10)>0\). Pour
+\(n=9+128s\), \(s\ge 0\), les exposants sont \(2,1,1\), les couples
+sont \((1,2)\), \((3,1)\), \((2,1)\), \((1,2)\), et
+\((U^3(n)+1)/(n+1)=(27n+45)/(16(n+1))>27/16\). La progression
+\(9+64s\) ne garde pas le couple terminal : \(U^3(73)=125\). Aucun
+ensemble fini de départs ne rétablit la décroissance. Le théorème
+3.1 de Chang et le §4(2), déjà lus, ne sont pas rouverts et ne
+disent pas cet énoncé. L'antériorité au-delà de ces pages est
+PRIOR ART UNVERIFIED. Aucune nouveauté n'est revendiquée. Aucune
+trajectoire n'est exclue. La revue `6163549846` donne ce segment ;
+les identités sont revérifiées.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

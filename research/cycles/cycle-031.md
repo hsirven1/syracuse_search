@@ -13,7 +13,9 @@ ne vérifie pas \(V(U(n))<V(n)\) pour tout impair \(n>1\) (B38).
 Les trois pas \(U(3)=5\), \(U(7)=11\) et \(U(9)=7\) suffisent, et
 l'incompatibilité est \(9>5\). C'est l'obstruction de B17, avec un
 second coefficient qui s'annule sur \(7\to 11\). Aucune trajectoire
-n'est exclue. Aucun autre coefficient n'est cherché.
+n'est exclue. Aucun autre coefficient n'est cherché. La revue
+`6163549846` confirme B38 et X81. Le §7 enregistre B39 et retire la
+phrase fausse sur \(\mathbb Q_3\) (X82).
 
 ## 0. Revue traitée
 
@@ -76,14 +78,15 @@ l'agenda. NO-GO pour en chercher d'autres coefficients, pour en faire
 une descente, et pour rouvrir Chang au-delà du théorème 3.1 et du
 §4(2) déjà lus.
 
-Deux autres candidats ont été écartés sans expérience supplémentaire.
+Deux autres candidats ont été écartés dans cette première rédaction.
 Une fonction arbitraire du couple \((v_2(n+1),v_2(3n+1))\) voit quatre
 paires distinctes sur \(\{3,5,7,9,11\}\) : \((2,1)\), \((1,4)\),
-\((3,1)\) et \((1,2)\). Les trois pas ne ferment pas cette forme, et
-l'agenda interdit d'autres coefficients. Le produit réel de B37 tend
-vers \(0\) dans \(\mathbb Q_3\) dès que \(O(t)\to\infty\), parce que
-\(3n+1\equiv 1\pmod 3\). Deux complétions peuvent différer. Ce n'est
-pas une contrainte, et ce n'est pas développé.
+\((3,1)\) et \((1,2)\). Les trois pas \(U(3)=5\), \(U(7)=11\) et
+\(U(9)=7\) ne ferment pas cette forme. Le §7 montre qu'un autre
+segment la ferme (B39). La phrase qui faisait tendre le produit réel
+de B37 vers \(0\) dans \(\mathbb Q_3\) est fausse (X82) : la valuation
+de chaque facteur est négative. Le §7 la remplace. Cette correction
+ne contraint aucune trajectoire, et elle ne modifie pas B37.
 
 ## 2. Les trois pas
 
@@ -176,4 +179,140 @@ déjà empreinté pour y relire la même annotation.
 python3 research/checks/cycle031_two_valuations.py
 ```
 
-Sortie attendue : 6 lignes `PASS`.
+Sortie attendue : 12 lignes `PASS`. Les six premières couvrent B38.
+Les six suivantes couvrent le certificat de la revue, B39 et X82.
+
+## 7. Correctif de la revue `6163549846`
+
+La revue porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW` et le SHA
+`5614028db3363b64c19bb7c8088ccd1e4597dbcf`, tête de la PR #27 au moment
+de cette relecture. Elle confirme B38 et X81. Les écarts sont
+\(\Delta_7=\beta-c\), \(\Delta_3=\beta-c+3d\) et
+\(\Delta_9=\log_2(4/5)+2c-d\). La combinaison
+\(5\Delta_7+\Delta_3+3\Delta_9\) annule \(c\) et \(d\). Elle vaut
+\(6\log_2(3/2)+3\log_2(4/5)=\log_2(3^6/5^3)=3\log_2(9/5)\).
+Comme \(9^3=729>125=5^3\), cette somme est strictement positive, donc
+l'un des trois écarts l'est. Si les trois étaient strictement
+inférieurs à \(\log_2(9/5)/3\), la combinaison, dont les coefficients
+valent \(9\), serait strictement inférieure à \(3\log_2(9/5)\). Le
+maximum vaut donc au moins \(\log_2(9/5)/3\). Pour \(d=0\) et
+\(c=\log_2(15/8)/3\), les trois écarts sont égaux, car
+\((3/2)/(4/5)=15/8\) et \(3\cdot 5\cdot 8=2\cdot 4\cdot 15\). La
+comparaison \(9>5\) du §2 reste la preuve de B38. Le point \(1\) reste
+hors de l'énoncé. Aucune correction de cette incompatibilité. La
+grille du script ne la remplace pas.
+
+B39 étend l'obstruction à toute fonction réelle du couple. Les trois
+pas du §2 ne forment pas un circuit de couples : cette phrase du §1
+reste vraie. Le segment d'orbite \(9\to 7\to 11\to 17\) en forme un.
+Les couples sont \((1,2)\), \((3,1)\), \((2,1)\) et \((1,2)\). Toute
+fonction réelle \(g\) de \((v_2(n+1),v_2(3n+1))\) prend la même valeur
+aux deux extrémités. La hausse de \(\log_2(n+1)\) est
+\(\log_2(18/10)=\log_2(9/5)>0\), et \(17>9\), donc \(\log_2 n+g\)
+augmente aussi. L'un des trois pas augmente strictement chacune de
+ces deux fonctions. Une décroissance large sur les trois pas est
+impossible pour la même raison : la somme des trois écarts est
+strictement positive.
+
+La famille \(n=9+128s\), \(s\ge 0\), donne la même obstruction hors
+de tout ensemble fini. Alors
+\[
+3n+1=4(7+96s),\qquad
+3(7+96s)+1=2(11+144s),\qquad
+3(11+144s)+1=2(17+216s).
+\]
+Les trois quotients \(7+96s\), \(11+144s\) et \(17+216s\) sont
+impairs, donc les exposants de \(U\) sont \(2,1,1\), et
+\(U^3(n)=17+216s\). Les couples, dans l'ordre, sont \((1,2)\),
+\((3,1)\), \((2,1)\) et \((1,2)\) :
+\(n+1=2(5+64s)\), \(U(n)+1=8(1+12s)\),
+\(U^2(n)+1=4\cdot 3(1+12s)\) et \(U^3(n)+1=2\cdot 9(1+12s)\),
+avec \(1+12s\) impair, et \(3U^3(n)+1=4(13+162s)\) avec
+\(13+162s\) impair. Ainsi \(g\) s'annule entre les extrémités.
+L'identité \(16(U^3(n)+1)=27n+45\) se lit sur les coefficients :
+\(16\cdot 18=288=27\cdot 9+45\) et \(16\cdot 216=3456=27\cdot 128\).
+L'écart \(16(U^3(n)+1)-27(n+1)\) vaut \(18\). Donc
+\[
+\frac{U^3(n)+1}{n+1}=\frac{27n+45}{16(n+1)}>\frac{27}{16}.
+\]
+La hausse de \(\log_2(n+1)+g\) dépasse \(\log_2(27/16)\), et l'un
+des trois pas augmente de plus de \(\log_2(27/16)/3\). Comme
+\(U^3(n)-n=8+88s>0\), la même annulation augmente \(\log_2 n+g\).
+Les départs \(9+128s\) sont impairs et supérieurs à \(1\), et il y
+en a une infinité. Retirer un ensemble fini de départs en laisse.
+La progression \(9+64s\) ne convient pas : pour \(s=1\), \(n=73\) et
+\(U^3(73)=125\), le couple terminal est \((1,3)\). Sur
+\(0\le s\le 255\), ce couple échoue \(128\) fois.
+
+B39 est cette obstruction. Le résultat le plus proche est B17, qui
+ferme la seule valuation \(v_2(n+1)\), puis B38, qui ferme le cas
+linéaire des deux valuations. L'écart est la fonction réelle
+arbitraire du couple. Le théorème 3.1 de Chang, déjà lu, corrige
+\(n\bmod 2^k\) pour un \(k\) fixé, et le §4(2), déjà lu, ne contient
+qu'une valuation. Ces pages ne sont pas rouvertes. Elles ne disent
+pas B39. L'antériorité de cette phrase, au-delà de ces pages, reste
+PRIOR ART UNVERIFIED : la recherche du cycle 031 n'épuisait pas la
+littérature, et elle n'est pas refaite ici. Aucune nouveauté n'est
+revendiquée. La signification est celle de B17. Aucune trajectoire
+n'est exclue, et ce n'est pas une preuve de Syracuse. PROUVÉ, par
+les identités ci-dessus. Le contrôle \(0\le s\le 255\) ne remplace
+pas ces identités.
+
+X82 retire la phrase du §1 sur \(\mathbb Q_3\). Soit
+\[
+P_t=\prod_{\substack{0\le j<t\\ n_j\text{ impair}}}
+\frac{3n_j+1}{3n_j},
+\]
+le produit vide valant \(1\), de sorte que \(nP_t=n-\Phi_t\). Pour
+tout entier \(n_j\), \(3n_j+1\equiv 1\pmod 3\), donc
+\(v_3(3n_j+1)=0\) et
+\(v_3((3n_j+1)/(3n_j))=-1-v_3(n_j)\le -1\). Ainsi
+\(v_3(P_t)=-O(t)-\sum v_3(n_j)\le -O(t)\), la somme portant sur les
+indices impairs \(j<t\). Si \(O(t)\to\infty\), alors
+\(|P_t|_3\to\infty\). C'est \(P_t^{-1}\) qui tend vers \(0\) dans
+\(\mathbb Q_3\). Le témoin le plus court est \(n=1\) : l'orbite
+alterne \(1,2\), chaque facteur impair vaut \(4/3\), et
+\(P_{2s}=(4/3)^s\), de valuation \(-s\). La congruence
+\(3n+1\equiv 1\pmod 3\) rend le numérateur unité. Elle rend la
+valuation du facteur négative.
+
+Avec le facteur initial, B36 donne \(nP_t=2^t n_t/3^{O(t)}\).
+L'image d'un impair par \(T\) est \((3n+1)/2\). Ce numérateur n'est
+pas divisible par \(3\), donc l'image est une unité de
+\(\mathbb Z_3\). Les deux branches conservent cette propriété :
+diviser par \(2\) ne change pas la valuation, et un pas impair
+partant d'une unité a encore un numérateur congru à \(1\) modulo
+\(3\). Pour \(n>0\), écrivons \(n=2^v m\) avec \(m\) impair. Alors
+\(v_3(m)=v_3(n)\), et \(m\) est le premier état impair du produit.
+Tout état ultérieur descend de \(T(m)\), donc a une valuation nulle.
+Dès que \(O(t)\ge 1\), la somme des valuations des états impairs du
+produit vaut \(v_3(n)\), l'état \(n_t\) est une unité, et
+\(v_3(nP_t)=-O(t)\). Le facteur initial non nul ne ramène pas \(P_t\)
+vers \(0\).
+
+L'énoncé réel de B37 est inchangé. Si une orbite positive est non
+bornée, ce produit réel tend vers une limite finie strictement
+supérieure à \(1\), tandis que \(|P_t|_3\) tend vers l'infini. Cette
+comparaison ne décide pas si une telle orbite existe, et elle
+n'exclut aucune trajectoire. Bell–Lagarias, équation
+(1.1), est cité par la revue et n'est pas ouvert. Le rectangle
+\(1\le n\le 128\), \(1\le t\le 64\), compte \(8065\) états après un
+premier pas impair. Il ne remplace pas la congruence.
+
+Le script donne \(12\) lignes `PASS`. Le cycle 032 n'est pas ouvert.
+
+## 8. Prochaine question, inchangée
+
+Axe **C**, cycle 032, non entamé. La question reste celle du §4 :
+lire seulement l'énoncé de Matthews et Watts, *Acta Arith.* 43
+(1984). Si, pour la carte du dépôt, il ne donne que l'incompatibilité
+déjà écrite en B6, classer ALREADY KNOWN et ne pas le redémontrer.
+Si le PDF n'est pas obtenu, écrire PRIOR ART UNVERIFIED et ne pas
+deviner. Ne pas rouvrir l'entrée 123 du fichier déjà empreinté.
+Ne pas ajouter un coefficient de valuation, ni une fonction du
+couple déjà fermée par B39. Ne pas rouvrir B17, B18, B19, Chang,
+H16, le §6, `math/0309224` pour la même phrase, le PDF de 1999,
+Terras, Tao, Korec, Everett, Steiner, Chamberland, Garcia–Tal, ni
+la série réelle de B37. Ne pas lire X82 comme une contrainte.
+Ne pas ouvrir le cycle 032 avant la relecture indépendante de ce
+correctif.

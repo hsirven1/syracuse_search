@@ -10,9 +10,10 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-Aucun. La revue `6163458428` confirme B37, X78, X79 et X80. La
-précision sur les départs négatifs n'est pas adoptée et n'étend pas
-B37. Le cycle 031 est fait.
+La revue `6163549846` est intégrée. Elle confirme B38 et X81, elle
+ferme la fonction arbitraire du couple (B39) et elle retire la
+phrase 3-adique (X82). Le cycle 032 n'est pas ouvert tant que ce
+correctif n'est pas relu de façon indépendante.
 
 ## 1. [C] Matthews–Watts 1984 — PROCHAINE QUESTION (cycle 032), non entamée
 Lire seulement l'énoncé du théorème de Matthews et Watts, *Acta
@@ -24,7 +25,10 @@ classer cet énoncé ALREADY KNOWN et ne pas le redémontrer. Si le PDF
 n'est pas obtenu, écrire PRIOR ART UNVERIFIED et ne pas deviner. Ne
 pas rouvrir l'entrée 123 du fichier déjà empreinté pour y relire la
 même annotation. Ne pas ajouter un coefficient de valuation à
-\(\log_2(n+1)\). Ne pas rouvrir B17, B18, B19, Chang, H16, le §6,
+\(\log_2(n+1)\), ni une fonction du couple déjà fermée par B39.
+Ne pas lire X82 comme une contrainte. Ne pas ouvrir ce cycle avant
+la relecture du correctif de la revue `6163549846`. Ne pas rouvrir
+B17, B18, B19, Chang, H16, le §6,
 `math/0309224` pour la même phrase, le PDF de 1999, Terras, Tao,
 Korec, Everett, Steiner, Chamberland, Garcia–Tal, ni la série réelle
 de B37.
@@ -38,6 +42,21 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 031 (3 déc. 2026, revue `6163549846`) : B38 et
+  X81 sont confirmés. La combinaison
+  \(5\Delta_7+\Delta_3+3\Delta_9=3\log_2(9/5)\) donne le même
+  certificat, et le maximum des trois écarts vaut au moins
+  \(\log_2(9/5)/3\). Toute fonction réelle du couple
+  \((v_2(n+1),v_2(3n+1))\) augmente sur \(9\to 7\to 11\to 17\), et
+  sur la famille \(9+128s\) (B39). La progression \(9+64s\) échoue
+  dès \(s=1\). Le produit de B37 ne tend pas vers \(0\) dans
+  \(\mathbb Q_3\) (X82) : \(v_3(P_t)\le -O(t)\), et
+  \(v_3(nP_t)=-O(t)\) dès le premier pas impair. Pour \(n=1\),
+  \(P_{2s}=(4/3)^s\). B37 réel est inchangé. Chang et Bell–Lagarias
+  ne sont pas ouverts. L'antériorité de B39 au-delà des pages déjà
+  lues reste non vérifiée. Aucune trajectoire n'est exclue. Le
+  script donne 12 lignes `PASS`. Le cycle 032 n'est pas ouvert.
+  [cycle-031](cycles/cycle-031.md)
 - Cycle 031 (3 déc. 2026) : la revue `6163458428` confirme B37, X78,
   X79 et X80. Aucune correction de ces énoncés. La caractérisation
   des départs négatifs n'est pas adoptée. Aucun couple \((c,d)\) ne

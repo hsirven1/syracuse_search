@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contrôles du cycle 031.
+"""Contrôles du cycle 031 et du correctif de la revue 6163549846.
 
 Aucun couple réel (c, d) ne fait décroître
 V(n)=log2(n+1)+c v_2(n+1)+d v_2(3n+1)
@@ -7,6 +7,11 @@ V(n)=log2(n+1)+c v_2(n+1)+d v_2(3n+1)
 U(3)=5, U(7)=11 et U(9)=7 suffisent, et 9>5 ferme
 la contradiction. La grille rationnelle ne remplace pas
 cette comparaison.
+
+Le correctif vérifie le segment 9→7→11→17, la famille
+9+128s, l'échec de 9+64s, et la valuation 3-adique du
+produit de B37. Les fenêtres finies ne remplacent pas
+les identités.
 
 Usage : python3 research/checks/cycle031_two_valuations.py
 """
@@ -21,6 +26,27 @@ def v2(n: int) -> int:
 def U(n: int) -> int:
     x = 3 * n + 1
     return x >> v2(x)
+
+
+def v3(n: int) -> int:
+    n = abs(n)
+    if n == 0:
+        raise ValueError("v3(0)")
+    e = 0
+    while n % 3 == 0:
+        n //= 3
+        e += 1
+    return e
+
+
+def T(n: int) -> int:
+    if n % 2 == 0:
+        return n // 2
+    return (3 * n + 1) // 2
+
+
+def pair(n: int) -> tuple[int, int]:
+    return (v2(n + 1), v2(3 * n + 1))
 
 
 def passes() -> list[str]:
@@ -135,6 +161,149 @@ def passes() -> list[str]:
         )
     else:
         out.append(f"FAIL grille strict={found_strict} large={found_weak}")
+        return out
+
+    # 5(β−c)+(β−c+3d)+3(log2(4/5)+2c−d) = 3 log2(9/5).
+    # (3/2)^6 * (4/5)^3 = 3^6/5^3 = 9^3/5^3.
+    # L'égalité des trois écarts tient pour d=0 et 3c=log2(15/8),
+    # car (3/2)/(4/5)=15/8.
+    if (
+        3**6 == 9**3
+        and 5**3 == 125
+        and 9**3 > 5**3
+        and 3 * 5 * 8 == 2 * 4 * 15
+    ):
+        out.append(
+            "PASS combinaison : 5Δ7+Δ3+3Δ9 = 3 log2(9/5), "
+            "et (3/2)/(4/5)=15/8"
+        )
+    else:
+        out.append("FAIL combinaison des trois écarts")
+        return out
+
+    chain = (9, U(9), U(U(9)), U(U(U(9))))
+    pairs = tuple(pair(x) for x in chain)
+    if chain == (9, 7, 11, 17) and pairs[0] == pairs[3] == (1, 2):
+        if (17 + 1) * 5 == (9 + 1) * 9 and 17 > 9:
+            out.append(
+                "PASS segment : 9→7→11→17, couples (1,2) aux bouts, "
+                "18/10=9/5 et 17>9"
+            )
+        else:
+            out.append("FAIL hausse du segment 9→17")
+            return out
+    else:
+        out.append(f"FAIL segment {chain} {pairs}")
+        return out
+
+    # 16(U^3+1)=27n+45 et U^3−n=8+88s pour n=9+128s.
+    if 16 * 18 != 27 * 9 + 45 or 16 * 216 != 27 * 128:
+        out.append("FAIL identité 16(U^3+1)=27n+45")
+        return out
+    family_ok = True
+    for s in range(256):
+        n = 9 + 128 * s
+        a = U(n)
+        b = U(a)
+        c = U(b)
+        if (a, b, c) != (7 + 96 * s, 11 + 144 * s, 17 + 216 * s):
+            family_ok = False
+            break
+        if (v2(3 * n + 1), v2(3 * a + 1), v2(3 * b + 1)) != (2, 1, 1):
+            family_ok = False
+            break
+        if (pair(n), pair(a), pair(b), pair(c)) != ((1, 2), (3, 1), (2, 1), (1, 2)):
+            family_ok = False
+            break
+        if 16 * (c + 1) != 27 * n + 45 or c <= n:
+            family_ok = False
+            break
+    if family_ok:
+        out.append(
+            "PASS famille 9+128s : exposants 2,1,1, couples "
+            "(1,2),(3,1),(2,1),(1,2), et 16(U^3+1)=27n+45>27(n+1)"
+        )
+    else:
+        out.append(f"FAIL famille 128 en s={s}, n={n}")
+        return out
+
+    failures = []
+    for s in range(256):
+        n = 9 + 64 * s
+        c = U(U(U(n)))
+        if pair(n) != (1, 2) or pair(c) != (1, 2):
+            failures.append(s)
+    if failures[:1] == [1] and len(failures) == 128:
+        out.append(
+            "PASS famille 9+64s : le couple terminal échoue dès s=1, "
+            "128 fois sur 0≤s≤255"
+        )
+    else:
+        out.append(
+            f"FAIL famille 64 : {len(failures)} échecs, premier {failures[:1]}"
+        )
+        return out
+
+    # n=1 : les pas impairs partent de 1, facteur 4/3, et v3((4/3)^s)=-s.
+    product_ok = True
+    state = 1
+    num = 1
+    den = 1
+    for s in range(1, 41):
+        # Deux pas : impair depuis 1, puis pair depuis 2.
+        if state != 1 or (3 * state + 1) != 4 * state:
+            product_ok = False
+            break
+        num *= 3 * state + 1
+        den *= 3 * state
+        state = T(state)
+        if state != 2:
+            product_ok = False
+            break
+        state = T(state)
+        if state != 1 or v3(num) != 0 or v3(den) != s or num != 4**s or den != 3**s:
+            product_ok = False
+            break
+    if product_ok:
+        out.append("PASS n=1 : P_(2s)=(4/3)^s et v3=-s pour 1≤s≤40")
+    else:
+        out.append(f"FAIL produit n=1 au rang s={s}")
+        return out
+
+    # Après le premier pas impair, v3(n_t)=0, donc v3(2^t n_t / 3^{O(t)})=-O(t).
+    seen = 0
+    valuation_ok = True
+    for n0 in range(1, 129):
+        state = n0
+        odds = 0
+        odd_valuation = 0
+        for t in range(1, 65):
+            if state % 2 == 1:
+                if (3 * state + 1) % 3 != 1 or v3(3 * state + 1) != 0:
+                    valuation_ok = False
+                    break
+                odd_valuation += v3(state)
+                odds += 1
+            state = T(state)
+            if odds >= 1:
+                seen += 1
+                # v3(P_t)=-O-somme, et v3(n P_t)=-O dès que v3(n_t)=0.
+                if (
+                    v3(state) != 0
+                    or (state << t) % 3 == 0
+                    or v3(n0) - odd_valuation != 0
+                ):
+                    valuation_ok = False
+                    break
+        if not valuation_ok:
+            break
+    if valuation_ok and seen == 8065:
+        out.append(
+            "PASS valuation : sur 8065 états, v3(n_t)=0 et la somme "
+            "des v3 impairs égale v3(n), donc v3(n P_t)=-O(t)"
+        )
+    else:
+        out.append(f"FAIL valuation seen={seen} ok={valuation_ok} n={n0} t={t}")
     return out
 
 

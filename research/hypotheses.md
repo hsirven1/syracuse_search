@@ -129,7 +129,7 @@ $\rho\le0$, aucune contraction n'existe.
 Le coefficient de tête reste sous Applegate–Lagarias 2003, (4) et théorème 1.1.
 L'existence d'un certificat n'est pas montrée. Ne pas relancer B13, ni B10, ni X21.
 
-## H7 — Potentiels $V(n)=\log_2(n+1)+c\,v_2(n+1)$ (axe A) — RÉFUTÉ (X31, B17, B38)
+## H7 — Potentiels $V(n)=\log_2(n+1)+c\,v_2(n+1)$ (axe A) — RÉFUTÉ (X31, B17, B38, B39)
 Pour tout réel $c$, $V$ n'est pas une fonction de Lyapunov stricte hors de
 $\{1,2\}$ (cycle 012 §2). Le pas impair diminue bien $V$ de $c-\beta$ lorsque
 $c>\beta$, mais $6\to 3$ l'augmente. Toute fonction réelle de la seule
@@ -137,8 +137,13 @@ valuation $v_2(n+1)$, ajoutée à $\log_2 n$ ou à $\log_2(n+1)$, échoue aussi
 sur $U$ en l'un des trois impairs $3$, $7$, $9$ (B17). Le second
 coefficient \(d\,v_2(3n+1)\) n'y échappe pas : sur \(7\to 11\) il
 s'annule, et les trois pas donnent \(9<5\) (B38, X81). Les formes
-larges donnent \(9\le 5\). Ne pas ajouter un autre coefficient de
-valuation. L'exception finie
+larges donnent \(9\le 5\). Toute fonction réelle du couple
+\((v_2(n+1),v_2(3n+1))\) échoue aussi : le segment
+\(9\to 7\to 11\to 17\) et la famille \(9+128s\) ont le couple
+\((1,2)\) aux extrémités (B39). Ne pas ajouter un autre coefficient
+de valuation, ni une autre fonction de ce couple. La phrase qui
+faisait tendre le produit de B37 vers \(0\) dans \(\mathbb Q_3\) est
+fausse (X82). L'exception finie
 et le couple $(n\bmod M, v_2(n+1))$, sans compteurs, sont fermés pour
 toute hauteur strictement croissante (B18, X32). La forme qui ajoute
 $\beta\omega+\gamma\Omega+R(\Omega-\omega)$ est le théorème 1 de la
