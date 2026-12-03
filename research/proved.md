@@ -1218,9 +1218,13 @@ somme \(9\), donc le maximum des trois écarts vaut au moins
 \(c=\log_2(15/8)/3\). Aucune correction de la comparaison \(9>5\).
 La revue `6163618686` confirme cet énoncé. La revue `6163681321`
 confirme B38, X81, B39 et X82. Aucune correction de ces énoncés.
-Le certificat compte \(8065\) couples \((n,t)\) admissibles pour
-chacun des \(128\) départs de chaque signe, et non \(8065\) départs.
-Le script donne 14 lignes `PASS`.
+Le certificat compte \(8065\) couples \((n,t)\) admissibles au total
+par signe, sur \(128\) départs par signe, et non \(8065\) départs.
+Pour un départ fixé, ce nombre vaut \(64-v_2(|n|)\), donc il est
+compris entre \(57\) et \(64\). Un départ impair en compte \(64\),
+et \(n=\pm 128\) en compte \(57\). La revue `6163715494` retire la
+lecture qui attribuait \(8065\) à chacun de ces départs. Le script
+donne 14 lignes `PASS`.
 
 **B39 — Aucune fonction réelle du couple de valuations n'est une
 fonction de Lyapunov stricte** (PROUVÉ, cycle 031 §7). Pour toute

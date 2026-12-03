@@ -15,8 +15,11 @@ coefficients 5, 1 et 3 ont pour somme 9, que les deux
 hauteurs partagent un pas sur 9+128s, et que la somme
 3-adique porte sur les états impairs. La revue
 6163681321 confirme ces énoncés. Le compte 8065 porte
-sur les couples (n, t) qui suivent un pas impair, parmi
-128 départs de chaque signe, et non sur 8065 départs.
+sur les couples (n, t) qui suivent un pas impair, au total
+par signe, sur 128 départs, et non sur 8065 départs ni sur
+8065 couples pour un seul départ. Chaque départ en compte
+64-v_2(|n|), entre 57 et 64. La revue 6163715494 retire
+cette seconde lecture.
 Les fenêtres finies ne remplacent pas les identités.
 
 Usage : python3 research/checks/cycle031_two_valuations.py
@@ -383,18 +386,25 @@ def passes() -> list[str]:
     prefix_pos = 0
     prefix_neg = 0
     valuation_ok = True
+    per_start_ok = True
+    count_one = None
+    count_minus_one = None
+    count_128 = None
+    count_minus_128 = None
     n0 = 0
     t = 0
     for n0 in list(range(-128, 0)) + list(range(1, 129)):
+        k = v2(n0)
         if n0 > 0:
             starts_pos += 1
-            prefix_pos += v2(n0)
+            prefix_pos += k
         else:
             starts_neg += 1
-            prefix_neg += v2(n0)
+            prefix_neg += k
         state = n0
         odds = 0
         odd_valuation = 0
+        count_n = 0
         for t in range(1, 65):
             if state % 2 == 1:
                 if (3 * state + 1) % 3 != 1 or v3(3 * state + 1) != 0:
@@ -402,8 +412,14 @@ def passes() -> list[str]:
                     break
                 odd_valuation += v3(state)
                 odds += 1
+            # O(t) compte les transitions 0..t-1. Le préfixe pair
+            # a la longueur k=v_2(|n|), donc O(t)≥1 équivaut à t≥k+1.
+            if (odds >= 1) != (t >= k + 1):
+                valuation_ok = False
+                break
             state = T(state)
             if odds >= 1:
+                count_n += 1
                 if n0 > 0:
                     seen_pos += 1
                 else:
@@ -415,12 +431,25 @@ def passes() -> list[str]:
                 ):
                     valuation_ok = False
                     break
+        else:
+            if count_n != 64 - k:
+                per_start_ok = False
+                valuation_ok = False
+        if n0 == 1:
+            count_one = count_n
+        elif n0 == -1:
+            count_minus_one = count_n
+        elif n0 == 128:
+            count_128 = count_n
+        elif n0 == -128:
+            count_minus_128 = count_n
         if not valuation_ok:
             break
     prefix_closed = sum(128 // (1 << k) for k in range(1, 8))
     pair_count = 128 * 64 - prefix_closed
     if (
         valuation_ok
+        and per_start_ok
         and starts_pos == 128
         and starts_neg == 128
         and prefix_pos == prefix_closed
@@ -429,11 +458,15 @@ def passes() -> list[str]:
         and pair_count == 8065
         and seen_pos == pair_count
         and seen_neg == pair_count
+        and count_one == 64
+        and count_minus_one == 64
+        and count_128 == 57
+        and count_minus_128 == 57
     ):
         out.append(
-            "PASS valuation : sur 8065 couples (n,t) admissibles "
-            "pour chaque signe, parmi 128 départs, "
-            "v3(P_t)=-O(t)-v3(n) et v3(n P_t)=-O(t)"
+            "PASS valuation : 8065 couples (n,t) au total par signe, "
+            "sur 128 départs ; chaque départ en compte 64-v2(|n|), "
+            "de 57 à 64 ; v3(P_t)=-O(t)-v3(n) et v3(n P_t)=-O(t)"
         )
     else:
         out.append(

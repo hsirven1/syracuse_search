@@ -453,4 +453,34 @@ une contrainte. Ne pas rouvrir B17, B18, B19, Chang, H16, le §6,
 `math/0309224` pour la même phrase, le PDF de 1999, Terras, Tao,
 Korec, Everett, Steiner, Chamberland, Garcia–Tal, ni la série réelle
 de B37. Ne pas ouvrir le cycle 032 avant la relecture indépendante
-du correctif de message de la revue `6163681321`.
+du correctif de quantificateur de la revue `6163715494`.
+
+## 12. Correctif de la revue `6163715494`
+
+La revue porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW` et le SHA
+`a2fce8c7fd78c180536c9eb4a251aeccd7bec500`, tête de la PR #27 au moment
+de cette relecture. Elle confirme le total. Pour un départ non nul,
+soit \(k=v_2(|n|)\). Les \(k\) premières transitions divisent par
+\(2\), et la transition d'indice \(k\) part d'un état impair. Comme
+\(O(t)\) compte les transitions d'indices \(0,\ldots,t-1\),
+\(O(t)\ge 1\) équivaut à \(t\ge k+1\). Sur \(1\le t\le 64\), ce départ
+contribue \(64-k\) couples. En sommant les valuations,
+\[
+\sum_{m=1}^{128}v_2(m)=\sum_{k\ge 1}\lfloor 128/2^k\rfloor=127,
+\]
+donc chaque signe a \(128\times 64-127=8065\) couples admissibles.
+Un départ impair en compte \(64\). Pour \(n=\pm 128\), \(k=7\), et
+les temps vont de \(t=8\) à \(t=64\), soit \(57\) couples. Les deux
+signes ont le même décompte, car les divisions par \(2\) précèdent
+le premier état impair.
+
+Le §10 écrivait déjà ce total. Le registre, lui, disait \(8065\)
+couples pour chacun des \(128\) départs. Pour un départ fixé, le
+nombre est compris entre \(57\) et \(64\), donc il ne vaut pas
+\(8065\). La phrase du registre devient : au total par signe, sur
+\(128\) départs par signe.
+
+B38, X81, B39 et X82 sont inchangés. Chang, théorème 3.1 et §4(2),
+déjà lus, ne sont pas rouverts. Bell–Lagarias, équation (1.1), est
+cité et n'est pas ouvert. Aucune trajectoire n'est exclue. Le script
+donne \(14\) lignes `PASS`. Le cycle 032 n'est pas ouvert.
