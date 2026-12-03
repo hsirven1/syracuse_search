@@ -936,6 +936,17 @@ cycle 023 confirmés. Aucune correction. Le cycle 024 vient ensuite.
 Le §2.7 du fac-similé de 1985 énonce (2.31) et (2.32), pas l'égalité.
 H16 reste ouverte. Le chapitre AMS 2010 n'est pas ouvert.
 
+Revue indépendante `6161663171` (PR #27, SHA
+`043a497ba65e7b79dcd3955c67dee5882e961217`) : lecture de (2.1), de
+(2.30), de (2.31) et équivalence B29 confirmées. (2.31) reste le sens
+\(\ge\). Correction : le test imprimé de \(U_D\) est signé. Si la
+trajectoire tend vers \(-\infty\), \(U_D\) est vide, et le compte
+(2.32) ne borne pas sa vitesse (X68). Sur une orbite positive non
+bornée, les minima stricts des queues sont infinis. L'inversion les
+indice par taille, pas par temps. Le §2.4 du fac-similé et la p. 60
+cités par la revue ne sont pas rouverts. H16 reste ouverte. B29 est
+inchangé. Le cycle 025 n'est pas ouvert.
+
 Revue indépendante `6094661090` (PR #27, SHA
 `2a62373e03faa22836505a759d7eebfc06f5be10`) : X47 confirmé. Aucune
 correction du cycle 017. Le cycle 018 vient ensuite.

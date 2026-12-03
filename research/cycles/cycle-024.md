@@ -8,7 +8,10 @@ cycle 023. Aucune correction. Le fac-similé de Lagarias, *Amer. Math.
 Monthly* 92 (1985), 3–23, est obtenu. Le §2.7, pages imprimées 15–16,
 énonce (2.30), l'inégalité (2.31) et le compte (2.32). Il n'énonce pas
 \(\liminf\log_2(n_t+1)/t=0\). H16 reste ouverte. Son antériorité hors
-des textes lus reste PRIOR ART UNVERIFIED. B29 est inchangé.
+des textes lus reste PRIOR ART UNVERIFIED. B29 est inchangé. La revue
+`6161663171` confirme cette lecture et B29. Le domaine de (2.32) est
+précisé au §6 : le test signé rend \(U_D\) vide si la trajectoire tend
+vers \(-\infty\) (X68).
 
 ## 0. Revue traitée et fenêtre
 
@@ -108,12 +111,16 @@ et (2.30) implique
 Le symbole est \(\ge\), pas \(=\). La constante imprimée n'est pas
 recalculée.
 
-Pour une trajectoire divergente \(D=\{T^{(k)}(n_0):k\ge 1\}\),
+Pour une trajectoire \(D=\{T^{(k)}(n_0):k\ge 1\}\), la définition
+imprimée est
 \[
 U_D=\{n:n\in D\text{ et }T^{(k)}(n)>n\text{ pour tout }k\ge 1\}.
 \]
-Le paragraphe dit que \(\sigma(n)=\infty\) pour tout \(n\in U_D\), puis
-que le théorème F implique
+L'inégalité est signée. (2.30) porte, elle, sur la valeur absolue. Si
+la trajectoire tend vers \(-\infty\), ce test rend \(U_D\) vide, et le
+compte est à introduire pour une trajectoire divergente positive
+(X68, §6). Le paragraphe dit que \(\sigma(n)=\infty\) pour tout
+\(n\in U_D\), puis que le théorème F implique
 \[
 (2.32)\qquad \lvert\{n\in U_D:n\le x\}\rvert\le c_1 x^{1-\eta},
 \]
@@ -132,12 +139,15 @@ La glose anglaise est du même type que celle du PDF de 2003, déjà
 
 H16 reste INCONCLUSIVE. Le §2.7 du fac-similé est maintenant lu : il
 ne contient pas l'égalité. Le chapitre AMS de 2010 reste non lu.
-Aucune trajectoire divergente n'est exclue. B29 est inchangé. X67 est
-inchangé.
+Aucune trajectoire divergente positive n'est exclue. B29 est inchangé.
+X67 est inchangé. Le domaine de (2.32) est corrigé au §6 (X68).
 
-Le contrôle donne 3 lignes `PASS`. Il ne lit pas le PDF. Il vérifie
+Le contrôle donne 8 lignes `PASS`. Il ne lit pas le PDF. Il vérifie
 que \((\log_2 3)^{-1}\) est dans \((1/2,2/3)\), par \(3<4\) et
-\(9>8\), et que (2.1) est la carte du dépôt.
+\(9>8\), que (2.1) est la carte du dépôt, que \(U_D\) est vide sur
+une suite qui tend vers \(-\infty\) et sur le cycle \(-5\), que
+l'indice de l'inversion n'est pas le rang temporel, et que les orbites
+de \(1\) à \(64\) atteignent \(1\) avec \(U_D\) vide.
 
 ## 5. Question suivante
 
@@ -157,7 +167,72 @@ ensemble de densité 1, ou une contrainte sur toute trajectoire
 divergente, copier les hypothèses et le quantificateur. Si le PDF
 n'est pas obtenu, le consigner et ne pas en deviner le contenu. Ne pas
 ouvrir Terras au-delà du théorème 1.2 déjà lu. Ne pas rouvrir H16, le
-§2.7, le nœud 9, le PDF de 2003, le chapitre AMS, B29, ni X64.
+§2.7, le nœud 9, le PDF de 2003, le chapitre AMS, B29, X64, ni le
+domaine de (2.32) corrigé au §6.
 
 Ne pas ouvrir ce cycle avant la relecture indépendante du présent
-cycle.
+correctif.
+
+## 6. Revue `6161663171`
+
+La revue `6161663171` porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW`
+et le SHA `043a497ba65e7b79dcd3955c67dee5882e961217`, tête de la PR #27
+au moment de cette relecture. Elle confirme la lecture de (2.1), de
+(2.30) et de (2.31), ainsi que l'équivalence B29. L'identité
+\[
+\liminf_{t\to\infty}\frac{\log_2(n_t+1)}{t}
+=(\log_2 3)\liminf_{k\to\infty}\frac{N^*(k)}{k}-1
+\]
+est celle du cycle 022 §3 : \(\delta=\log_2 3\), \(\beta=\delta-1\) et
+\(N^*(k)=O(k+1)\). (2.31) reste le sens \(\ge\), donc
+\(\liminf\log_2(n_t+1)/t\ge 0\), déjà dans B6. H16 reste ouverte.
+
+La revue dit avoir lu l'énoncé du théorème F au §2.4 du fac-similé, et
+la p. 60 du chapitre AMS. Un accès direct au fac-similé renvoie 403.
+Ces deux textes ne sont pas rouverts. Leur contenu n'est pas adopté.
+Le §2.4 reste non lu. La p. 60 reste non lue.
+
+Correction (X68). Le §3 introduisait (2.32) pour une trajectoire
+divergente au sens de (2.30). Cette limite porte sur la valeur
+absolue. Le test imprimé est l'inégalité signée
+\(T^{(k)}(n)>n\). Si \(T^{(k)}(n_0)\to-\infty\), alors pour chaque
+terme \(n\in D\) il existe un entier \(k\ge 1\) tel que
+\(T^{(k)}(n)<n\). Donc \(U_D\) est vide, le membre de gauche de
+(2.32) vaut \(0\), et ce compte ne borne pas la vitesse. Le témoin
+\(a_t=-t\) a déjà son successeur plus petit. Le témoin
+\(-5,-4,-10,-11,\ldots\) montre que l'itéré plus petit n'est pas
+forcément le suivant : \(-4>-5\), puis \(-10<-5\). Le cycle
+\(-5\to-7\to-10\to-5\) a le même ensemble vide. Ce n'est pas une
+trajectoire divergente.
+
+Sur une orbite positive non bornée, l'injectivité et
+\(n_t\to+\infty\) sont déjà celles de B24 et de B29 : une répétition
+rendrait la queue périodique, et une infinité de retours dans un
+intervalle fini répéterait une valeur. Pour chaque rang \(t\ge 1\),
+la queue \(\{n_s:s\ge t\}\) possède un minimum, atteint en un plus
+petit rang \(s\ge t\). L'injectivité le rend strict :
+\(n_{s+k}>n_s\) pour tout \(k\ge 1\), donc \(n_s\in U_D\). En
+recommençant après \(s\), on obtient une suite infinie de valeurs
+strictement croissantes. Ce sont les minima stricts des queues.
+
+Soit \(u_j\) la \(j\)-ième de ces valeurs en ordre croissant. Si
+\(c_1>0\), \(\eta<1\) et si (2.32) vaut en \(x=u_j\), alors
+\(j\le c_1 u_j^{1-\eta}\), donc
+\(u_j\ge(j/c_1)^{1/(1-\eta)}\). L'entier \(j\) compte ces minima. Ce
+n'est pas leur rang temporel. Dans la suite qui vaut \(100\) jusqu'au
+rang \(30\), vaut \(3\) au rang \(31\), puis vaut \(t\), le premier
+minimum strict est \(3\). Son ordre est \(1\) et son rang est \(31\).
+Pour \(c_1=1\) et \(\eta=0\), l'inversion demande \(3\ge 1\). La
+lecture par le rang demanderait \(3\ge 31\).
+
+Une orbite positive qui atteint \(1\) a aussi \(U_D\) vide. Le cycle
+\(1\to 2\to 1\) renvoie, au plus tard au second itéré de \(1\), un
+terme qui n'est pas strictement plus grand, et tout terme \(>1\) a
+\(1\) plus loin. Le relevé \(1\le n\le 64\) atteint \(1\) et donne
+cet ensemble vide. Ce relevé n'est pas la preuve : la preuve est le
+retour \(1\to 2\to 1\).
+
+Ce domaine ne change pas B29 et ne met pas l'égalité dans le §2.7.
+Aucune trajectoire divergente positive n'est exclue. Le chiffre
+\(\eta\approx .05004\) n'est pas recalculé. Le cycle 025 n'est pas
+ouvert. La question suivante reste l'énoncé d'Everett 1977.

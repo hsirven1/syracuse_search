@@ -10,10 +10,11 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-Le cycle 024 attend sa relecture indépendante. Ne pas ouvrir le cycle
-025 avant cette relecture. Au 3 décembre 2026, le cycle 023, commit
-`da8b0ba` à 00:12:39 UTC, est encore dans la fenêtre. Le cycle 024 est
-le second. La fenêtre ne lève pas l'attente de relecture.
+Le correctif du cycle 024, revue `6161663171`, attend sa relecture
+indépendante. Ne pas ouvrir le cycle 025 avant cette relecture. Au
+3 décembre 2026, le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est
+encore dans la fenêtre. Le cycle 024 est le second. Ce correctif n'est
+pas un cycle. La fenêtre ne lève pas l'attente de relecture.
 
 ## 1. [A] Énoncé d'Everett 1977 sur le temps d'arrêt presque sûr — PROCHAINE QUESTION (cycle 025), non entamée
 Everett, *Adv. Math.* 25 (1977), 42–45, est encore marqué [S]. Lire
@@ -25,11 +26,11 @@ densité 1, ou une contrainte sur toute trajectoire divergente, copier
 les hypothèses. Si le PDF n'est pas obtenu, le consigner et ne pas
 deviner. Ne pas ouvrir Terras au-delà du théorème 1.2. Ne pas rouvrir
 H16, le §2.7 du Monthly 1985, le nœud 9, le PDF de 2003, le chapitre
-AMS, B29, ni X64. Ne pas ouvrir ce cycle avant la fin du blocage
-ci-dessus. Les cycles 022 à 024 ont clos la comparaison de H16 aux
-affichages de (2.31) et (2.32). Le chapitre AMS 2010 reste non lu :
-cela maintient PRIOR ART UNVERIFIED hors des textes lus, et ce n'est
-pas ce cycle.
+AMS, B29, X64, ni le domaine de (2.32) corrigé par X68. Ne pas ouvrir
+ce cycle avant la fin du blocage ci-dessus. Les cycles 022 à 024 ont
+clos la comparaison de H16 aux affichages de (2.31) et (2.32). Le
+chapitre AMS 2010 reste non lu : cela maintient PRIOR ART UNVERIFIED
+hors des textes lus, et ce n'est pas ce cycle.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -40,6 +41,14 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 024 (3 déc. 2026, revue `6161663171`) : la
+  lecture de (2.1), (2.30), (2.31) et B29 est confirmée. (2.30) porte
+  sur la valeur absolue. Le test imprimé de \(U_D\) est signé. Si la
+  trajectoire tend vers \(-\infty\), \(U_D\) est vide (X68).
+  L'inversion indice les minima par taille : \(3\) au rang \(31\) a
+  l'ordre \(1\). Le §2.4 et la p. 60 cités ne sont pas rouverts.
+  H16 reste ouverte. Le cycle 025 n'est pas ouvert.
+  [cycle-024](cycles/cycle-024.md)
 - Cycle 024 (3 déc. 2026) : la revue `6161460326` confirme X67.
   Aucune correction. Le §2.7 du Monthly 1985, pages 15–16, énonce
   (2.31) avec \(\ge\) et le compte (2.32). Il n'énonce pas H16. Le
