@@ -1179,8 +1179,12 @@ somme 2-adique est \(n\). Sur une orbite bornée, un itéré entre dans
 un cycle, le rapport d'un tour \(2^p/3^o\) est \(>1\), et la série
 diverge vers \(-\infty\). Un cycle positif non trivial serait dans ce
 cas borné. L'équivalence est l'existence d'une orbite positive non
-bornée. Elle n'en exclut aucune. DIRECT COROLLARY. Le script donne 6
-lignes `PASS`.
+bornée. Elle n'en exclut aucune. DIRECT COROLLARY. La revue
+`6163338099` confirme cet énoncé. À \(n=0\), le rapport des restes
+successifs n'est pas défini (X79) ; la récurrence multiplicative et
+le produit le sont. La limite \(\tfrac12\log_2 3-1\) suppose
+\(E(t)/t\to 1/2\) et \(R(t)/t\to 0\). Elle forcerait \(n_t+1\to 0\),
+pas \(n_t\to 0\) (X78). Le script donne 7 lignes `PASS`.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

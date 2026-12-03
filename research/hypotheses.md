@@ -404,6 +404,9 @@ l'orbite est non bornée. La limite est alors strictement négative, et
 la somme 2-adique est l'entier de départ. Sur une orbite bornée, la
 série diverge vers \(-\infty\), que le cycle soit \(\{1,2\}\) ou un
 cycle positif non trivial. C'est l'existence d'une orbite non bornée.
-DIRECT COROLLARY de B36, B28 et B24. Ne pas tenter de prouver la
-divergence de toute série réelle, et ne pas la lire comme un lemme de
-descente.
+DIRECT COROLLARY de B36, B28 et B24. La revue `6163338099` confirme
+cet énoncé. À \(n=0\), le rapport des restes n'est pas défini (X79).
+La limite négative liée à l'équirépartition suppose aussi
+\(R(t)/t\to 0\), et elle forcerait \(n_t+1\to 0\), pas \(n_t\to 0\)
+(X78). Ne pas tenter de prouver la divergence de toute série réelle,
+et ne pas la lire comme un lemme de descente.

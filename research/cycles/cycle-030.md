@@ -3,14 +3,18 @@
 Date : 3 décembre 2026. Axe **B**.
 Branche : `research/memory`. Script : [`../checks/cycle030_real_series.py`](../checks/cycle030_real_series.py).
 
-**Verdict.** La revue `6163139743` confirme B36. Aucune correction de
-cette identité. Le rapport de deux restes successifs est le produit
-écrit par la revue. Sur une orbite positive, la série réelle converge
-si et seulement si l'orbite est non bornée, et la limite est alors
-strictement négative (B37). C'est une équivalence avec l'existence
-d'une orbite non bornée. Elle n'en exclut aucune. Le PDF de
-Letherman, Schleicher et Wood (1999) n'a pas été obtenu. La paraphrase
-de l'entrée 115 n'est pas adoptée. H16 n'est pas prouvée.
+**Verdict.** La revue `6163338099` confirme le produit et la dichotomie
+B37. Deux phrases sont corrigées. À \(n=0\), les restes sont nuls et
+leur rapport n'est pas défini (X79) ; la récurrence multiplicative
+l'est, et le produit avec le facteur initial \(n\) aussi. Une limite
+strictement négative de \(\log_2(n_t+1)/t\) forcerait \(n_t+1\to 0\),
+donc \(n_t\to -1\), et non \(n_t\to 0\) (X78). Cette constante
+négative est la conclusion de B6 sous \(E(t)/t\to 1/2\) et
+\(R(t)/t\to 0\). Le cycle \(\{1,2\}\) a la densité \(1/2\) et
+\(R(t)/t\not\to 0\). B37 reste l'équivalence avec l'existence
+d'une orbite positive non bornée. Elle n'en exclut aucune. Le corps
+des pages 241–251 n'est pas lu. L'équivalence conditionnelle proposée
+pour un domaine de Fatou n'est pas adoptée. H16 n'est pas prouvée.
 
 ## 0. Revue traitée
 
@@ -24,19 +28,24 @@ et \(70\) de l'orbite de \(27\) est revérifié. Aucune correction de B36.
 
 La phrase qui attribue à B35 la limite
 \(\tfrac12\log_2 3-1\) ne cite pas le bon énoncé. B35 identifie la
-densité critique \(\ln 2/\ln 3\) à H16. La valeur numérique, elle,
-sort de B6 et de \(R(t)/t\to 0\). Si \(E(t)/t\to 1/2\), alors
+densité critique \(\ln 2/\ln 3\) à H16. La valeur numérique sort de
+B6. Si \(E(t)/t\to 1/2\) et \(R(t)/t\to 0\), alors
 \[
 \frac{\log_2(n_t+1)}{t}\to\beta-\frac\delta2=\frac12\log_2 3-1,
 \]
 avec \(\beta=\log_2(3/2)\) et \(\delta=\log_2 3\). Leur différence vaut
 \(\log_2((3/2)\cdot 2/3)=\log_2 1\). Le signe est négatif
-parce que \(3<4\). Sur une orbite positive non bornée, cette limite
-est impossible : elle forcerait \(n_t\to 0\). L'équirépartition modulo
-\(2\) est donc incompatible avec une telle orbite. L'entrée 123 ne
-donne pas une loi de croissance pour ces orbites. Matthews–Watts n'est
-pas ouvert. Le fichier `math/0309224` n'est pas rouvert. Son empreinte
-reste celle du cycle 029.
+parce que \(3<4\). Sur une orbite positive, \(n_t\ge 1\), donc
+\(\log_2(n_t+1)\ge 1\) et le rapport est au moins \(1/t>0\). Une
+limite strictement négative est impossible : elle forcerait
+\(n_t+1\to 0\), donc \(n_t\to -1\), et non \(n_t\to 0\) (X78). La
+suite constante \(0\) donne le rapport \(0\). Le cycle \(\{1,2\}\)
+satisfait \(E(t)/t\to 1/2\) et \(R(t)/t\not\to 0\), donc il ne réalise
+pas les deux hypothèses. L'équirépartition modulo \(2\) jointe à
+\(R(t)/t\to 0\) est incompatible avec une orbite positive. L'entrée
+123 ne donne pas une loi de croissance pour ces orbites.
+Matthews–Watts n'est pas ouvert. Le fichier `math/0309224` n'est pas
+rouvert. Son empreinte reste celle du cycle 029.
 
 ## 1. Produit et dichotomie (B37)
 
@@ -46,10 +55,16 @@ n-\Phi_t
 =n\prod_{\substack{0\le j<t\\ n_j\text{ impair}}}
 \Bigl(1+\frac1{3n_j}\Bigr),
 \]
-le produit vide valant \(1\). En effet, B36 donne le rapport de deux
-restes successifs : il vaut \(1\) si \(n_t\) est pair, et
-\((3n_t+1)/(3n_t)\) si \(n_t\) est impair. Pour un impair entier,
-\(3n_t+1\neq 0\).
+le produit vide valant \(1\). On pose \(A_t=n-\Phi_t\). La récurrence
+est multiplicative : \(A_0=n\), \(A_{t+1}=A_t\) si \(n_t\) est pair, et
+\(A_{t+1}=A_t(3n_t+1)/(3n_t)\) si \(n_t\) est impair. Un entier impair
+n'est pas nul, donc ce dénominateur ne s'annule pas. Pour \(n=0\),
+\(T(0)=0\), donc \(A_t=0\) pour tout \(t\), et le rapport
+\(A_{t+1}/A_t\) n'est pas défini (X79). Le produit avec le facteur
+initial \(n\) reste valable : les deux membres sont nuls. Si \(n\neq 0\),
+aucun itéré entier n'est nul. En effet, \(n/2=0\) force \(n=0\), et
+\((3n+1)/2=0\) ne donne pas un entier. Donc \(A_t\neq 0\), et le
+rapport vaut alors le facteur du pas.
 
 Soit maintenant \(n>0\).
 
@@ -181,12 +196,15 @@ n'est calculée.
 
 ## 4. Statut
 
-B36 est confirmé. B37 est l'équivalence réelle. H16 reste une
-conséquence annoncée de (14), à preuve non vérifiée. Le §6 de
+B36 est confirmé. B37 est l'équivalence réelle. La revue
+`6163338099` confirme cette équivalence et corrige le rapport en
+\(n=0\) (X79) ainsi que l'implication \(n_t\to 0\) (X78). H16 reste
+une conséquence annoncée de (14), à preuve non vérifiée. Le §6 de
 López–Stoll n'est pas adopté. La phrase de 1999 sur \(f_0\) reste non
-lue. Aucune orbite divergente n'est exclue.
+lue. L'équivalence conditionnelle de domaine errant n'est pas
+adoptée. Aucune orbite divergente n'est exclue.
 
-Le script donne \(6\) lignes `PASS`. Le cycle 031 n'est pas ouvert.
+Le script donne \(7\) lignes `PASS`. Le cycle 031 n'est pas ouvert.
 
 ## 5. Prochaine question
 
@@ -209,4 +227,48 @@ Si les trois pas \(U(3)=5\), \(U(7)=11\) et \(U(9)=7\) imposent déjà
 une contradiction pour tout couple \((c,d)\), classer l'obstruction
 comme celle de B17 et ne pas chercher d'autres coefficients. Ne pas
 rouvrir Chang au-delà du théorème 3.1 déjà lu. Ne pas ouvrir le cycle
-031 avant la relecture indépendante de ce cycle.
+031 avant la relecture indépendante du correctif de la revue
+`6163338099`.
+
+## 6. Correctif de la revue `6163338099`
+
+La revue porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW` et le SHA
+`e6f5bccf772749c652c92aa592914bdb9943b581`, tête de la PR #27 au moment
+de cette relecture. Elle confirme le produit et la dichotomie. Le
+produit croisé du script, y compris en \(n=0\), vérifie la récurrence
+multiplicative, pas un quotient. Aucune correction de l'énoncé de B37
+sur les orbites positives. La dépendance de la sommabilité à B28 est
+confirmée par la revue, qui dit avoir lu la proposition 1, la preuve
+du théorème 1, (6) et le corollaire 1 de Garcia–Tal. Ce PDF n'est pas
+rouvert ici. Le rectangle du script n'est pas la preuve.
+
+X79 retire la phrase qui donnait le rapport \(A_{t+1}/A_t\) pour tout
+entier. À \(n=0\), ce rapport n'existe pas. La récurrence et le
+produit restent.
+
+X78 retire la phrase qui faisait tendre \(n_t\) vers \(0\). Pour
+\(1\le t\le 40\), \(a_t=2^{-t}-1\) vérifie \(a_t+1=2^{-t}\), donc
+\(\log_2(a_t+1)/t=-1\), et \(a_t-(-1)=2^{-t}\). Pour \(t\ge 2\),
+\(2^t\lvert a_t\rvert=2^t-1>1\), donc \(a_t\) ne tend pas vers \(0\).
+La suite constante \(0\) donne \(\log_2(1)/t=0\). Sur une orbite
+positive, \(n_t\ge 1\) et le rapport est au moins \(1/t\).
+
+Le cycle \(\{1,2\}\) sépare les deux hypothèses de la limite. Depuis
+\(1\), deux pas ramènent à \(1\). Sur \(t=2s\) pas, il y a \(s\) pas
+pairs, tous issus de \(2\), et le produit des facteurs
+\(1+1/(n+1)\) vaut \((4/3)^s\). Comme \(4^5=1024>486=2\cdot 3^5\),
+\((4/3)^{5m}>2^m\). Pour \(t=10m\), la somme \(R(t)\) dépasse \(t/10\).
+Donc \(E(t)/t=1/2\) et \(R(t)/t\not\to 0\). La hauteur reste \(1\) ou
+\(\log_2 3\), et son rapport à \(t\) tend vers \(0\), pas vers la
+constante négative.
+
+La revue lit le résumé du DOI
+`10.1080/10586458.1999.10504402`. Elle propose une équivalence
+conditionnelle : si l'implication annoncée vaut pour la fonction
+considérée, un entier positif non ultimement périodique est dans un
+domaine errant, et une orbite entière bornée répète un point. Le
+corps des pages 241–251 et l'application à \(f_0\) restent non lus.
+Cette équivalence n'est pas adoptée. L'entrée 115 ne l'est pas non
+plus. Le PDF n'est pas redemandé.
+
+Le script donne \(7\) lignes `PASS`. Le cycle 031 n'est pas ouvert.

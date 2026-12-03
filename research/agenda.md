@@ -10,13 +10,16 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6163139743` confirme B36. Aucune correction de cette
-identité. B37 est l'équivalence entre la convergence réelle du mot de
-parité et une orbite positive non bornée. Le PDF de Letherman,
-Schleicher et Wood (1999) n'a pas été obtenu. Ce cycle attend sa
-relecture indépendante. Ne pas ouvrir le cycle 031 avant cette
-relecture. Ne pas tenter de prouver que toute série réelle diverge,
-et ne pas adopter le §6.
+La revue `6163338099` confirme B37. À \(n=0\), le rapport des restes
+n'est pas défini (X79) ; la récurrence multiplicative et le produit
+le sont. Une limite strictement négative de \(\log_2(n_t+1)/t\)
+forcerait \(n_t+1\to 0\), pas \(n_t\to 0\) (X78). Elle suppose
+\(E(t)/t\to 1/2\) et \(R(t)/t\to 0\). Le cycle \(\{1,2\}\) a la
+densité \(1/2\) sans la seconde hypothèse. Le corps des pages
+241–251 reste non lu, et l'équivalence conditionnelle de domaine
+errant n'est pas adoptée. Ce correctif attend sa relecture. Ne pas
+ouvrir le cycle 031 avant cette relecture. Ne pas tenter de prouver
+que toute série réelle diverge, et ne pas adopter le §6.
 
 ## 1. [A] Valuation jointe — PROCHAINE QUESTION (cycle 031), non entamée
 Existe-t-il des réels \(c,d\) tels que
@@ -39,6 +42,17 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 030 (3 déc. 2026, revue `6163338099`) : le
+  produit et la dichotomie B37 sont confirmés. À \(n=0\), les restes
+  sont nuls et leur rapport n'est pas défini (X79). La récurrence
+  multiplicative et le produit avec le facteur initial restent. Une
+  limite strictement négative forcerait \(n_t+1\to 0\), donc
+  \(n_t\to -1\), et non \(n_t\to 0\) (X78). Le cycle \(\{1,2\}\)
+  sépare \(E(t)/t\to 1/2\) de \(R(t)/t\to 0\). Le PDF de 1999 n'est
+  pas obtenu. L'équivalence conditionnelle de domaine errant n'est
+  pas adoptée. Le script donne 7 lignes `PASS`. Le cycle 031 n'est
+  pas ouvert.
+  [cycle-030](cycles/cycle-030.md)
 - Cycle 030 (3 déc. 2026) : la revue `6163139743` confirme B36.
   Aucune correction de l'identité. Le produit des restes est celui de
   la revue. La série réelle d'une orbite positive converge si et
