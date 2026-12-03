@@ -11,7 +11,9 @@ Monthly* 92 (1985), 3–23, est obtenu. Le §2.7, pages imprimées 15–16,
 des textes lus reste PRIOR ART UNVERIFIED. B29 est inchangé. La revue
 `6161663171` confirme cette lecture et B29. Le domaine de (2.32) est
 précisé au §6 : le test signé rend \(U_D\) vide si la trajectoire tend
-vers \(-\infty\) (X68).
+vers \(-\infty\) (X68). La revue `6161861879` confirme X68. Le
+commentaire du script nommait la majoration ; le test est
+l'infériorité stricte (§7).
 
 ## 0. Revue traitée et fenêtre
 
@@ -236,3 +238,57 @@ Ce domaine ne change pas B29 et ne met pas l'égalité dans le §2.7.
 Aucune trajectoire divergente positive n'est exclue. Le chiffre
 \(\eta\approx .05004\) n'est pas recalculé. Le cycle 025 n'est pas
 ouvert. La question suivante reste l'énoncé d'Everett 1977.
+
+## 7. Revue `6161861879`
+
+La revue `6161861879` porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW`
+et le SHA `cc8966fbab7fc071b0ca56803d5359dc70fabd89`, tête de la PR #27
+au moment de cette relecture. Elle confirme X68, le domaine signé de
+\(U_D\) et l'inversion de (2.32) par l'ordre des minima. H16 reste
+ouverte. (2.31) reste le sens \(\ge\). L'identité du cycle 022 §3 est
+inchangée. B29 est inchangé. La preuve du théorème F n'est pas
+auditée ici non plus.
+
+La revue dit avoir lu, dans le fac-similé, que (2.32) compte \(U_D\)
+et que le théorème F porte sur les entiers positifs de temps d'arrêt
+infini. Un accès direct au même URL renvoie 403. Le §2.4 n'est pas
+rouvert. L'énoncé du théorème F n'est pas adopté. Le §2.7 déjà lu
+reste la source de (2.32).
+
+Correction de formulation. `_has_strict_future_min` calcule
+`later > value` : le terme est strictement inférieur à tous les
+termes suivants. La docstring et le commentaire du cycle \(-5\)
+disaient qu'il majore strictement sa queue. Sur \(-5,-7,-10\), les
+deux prédicats sont faux, donc l'ancienne phrase était vraie et
+nommait l'autre comparaison. Le témoin \((1,2,2,2,\ldots)\) les
+sépare : \(1\) est strictement inférieur à toute la queue, et \(2\)
+n'est pas strictement plus petit que \(1\). Le sens du code n'est pas
+changé.
+
+La revue donne aussi une suite injective, avec un exposant
+strictement dans \(\eta<1\). Pour \(1\le t\le 30\), \(a_t=100+2t\),
+puis \(a_{30+j}=2j^2+1\). La tête vaut \(102,104,\ldots,160\) : elle
+est paire et croît de \(2\). La queue est impaire, car
+\(2j^2+1-2j^2=1\), et
+\[
+\bigl(2(j+1)^2+1\bigr)-(2j^2+1)=4j+2.
+\]
+Les deux coefficients de \(4j+2\) sont positifs, donc la queue est
+strictement croissante pour \(j\ge 0\). La suite est injective et
+tend vers \(+\infty\). Elle n'est pas une orbite :
+\(T(102)=51\neq 104\). Chaque terme de tête est plus grand que
+\(a_{31}=3\), donc disqualifié. Les minima stricts de queue sont
+\(u_j=2j^2+1\). Si \(2j^2+1\le x\) et \(x\ge 1\), alors
+\(j^2\le(x-1)/2\). L'inégalité \((x-1)/2\le x\) équivaut à \(x\ge-1\).
+Donc \(j^2\le x\), et le nombre de ces minima jusqu'à \(x\) est au
+plus \(\sqrt x\). La borne de type (2.32) vaut avec \(c_1=1\) et
+\(\eta=1/2\). L'inversion donne \(u_j\ge j^2\). Pour \(j=1\),
+\(3\ge 1\). Remplacer cet ordre par le rang \(31\) donnerait
+\(3\ge 31^2\). Le contrôle \(1\le x\le 10000\) reproduit celui de la
+revue. Il n'est pas la comparaison ci-dessus. Le témoin du §6, qui
+répète \(100\) et prend \(\eta=0\), reste une séparation de l'ordre et
+du rang. X68 est inchangé. Aucune trajectoire divergente positive
+n'est exclue.
+
+Le script donne 10 lignes `PASS`. Le cycle 025 n'est pas ouvert. La
+question suivante reste l'énoncé d'Everett 1977.

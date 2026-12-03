@@ -947,6 +947,16 @@ indice par taille, pas par temps. Le §2.4 du fac-similé et la p. 60
 cités par la revue ne sont pas rouverts. H16 reste ouverte. B29 est
 inchangé. Le cycle 025 n'est pas ouvert.
 
+Revue indépendante `6161861879` (PR #27, SHA
+`cc8966fbab7fc071b0ca56803d5359dc70fabd89`) : X68, le domaine signé de
+\(U_D\) et l'inversion par l'ordre sont confirmés. H16 reste ouverte.
+B29 est inchangé. Correction de formulation : le test du script est
+l'infériorité stricte, pas la majoration. Sur le cycle \(-5\), les
+deux prédicats sont faux. La suite \(1,2,2,\ldots\) les sépare. La
+suite injective \(100+2t\), puis \(2j^2+1\), sépare les mêmes indices
+avec \(\eta=1/2\), et \(T(102)=51\neq 104\). Le §2.4 cité n'est pas
+rouvert. X68 est inchangé. Le cycle 025 n'est pas ouvert.
+
 Revue indépendante `6094661090` (PR #27, SHA
 `2a62373e03faa22836505a759d7eebfc06f5be10`) : X47 confirmé. Aucune
 correction du cycle 017. Le cycle 018 vient ensuite.

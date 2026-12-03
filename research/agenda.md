@@ -10,7 +10,9 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-Le correctif du cycle 024, revue `6161663171`, attend sa relecture
+La revue `6161861879` confirme X68, le domaine de (2.32) et le statut
+de H16. Le commentaire du script nommait la majoration à la place de
+l'infériorité stricte. Ce correctif de formulation attend sa relecture
 indépendante. Ne pas ouvrir le cycle 025 avant cette relecture. Au
 3 décembre 2026, le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est
 encore dans la fenêtre. Le cycle 024 est le second. Ce correctif n'est
@@ -41,6 +43,16 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif de formulation du cycle 024 (3 déc. 2026, revue
+  `6161861879`) : X68, le domaine signé de \(U_D\) et l'inversion par
+  l'ordre sont confirmés. H16 reste ouverte. B29 est inchangé. Le test
+  du script est l'infériorité stricte. L'ancienne phrase nommait la
+  majoration. Sur le cycle \(-5\), les deux prédicats sont faux. La
+  suite \(1,2,2,2,\ldots\) les sépare. La suite injective
+  \(100+2t\), puis \(2j^2+1\), a le même écart d'indices avec
+  \(\eta=1/2\). \(T(102)=51\neq 104\). Le §2.4 cité n'est pas rouvert.
+  Le script donne 10 lignes `PASS`. Le cycle 025 n'est pas ouvert.
+  [cycle-024](cycles/cycle-024.md)
 - Correctif du cycle 024 (3 déc. 2026, revue `6161663171`) : la
   lecture de (2.1), (2.30), (2.31) et B29 est confirmée. (2.30) porte
   sur la valeur absolue. Le test imprimé de \(U_D\) est signé. Si la
