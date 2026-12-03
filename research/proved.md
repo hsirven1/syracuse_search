@@ -1163,6 +1163,25 @@ réelle diverge. Cette identité ne prouve pas H16. La revue
 `6163035843` l'écrit pour les préfixes d'une orbite positive. ÉLÉMENTAIRE.
 Aucune orbite divergente n'est exclue.
 
+Revue indépendante `6163139743` (PR #27, SHA
+`09a2728985ec620baec983789a8006af887a61e2`) : l'identité, le cas
+\(n=0\), la valuation et la divergence après \(1\) sont confirmés.
+Aucune correction. Le rapport \((4/3)^{10}\) est revérifié. La limite
+numérique \(\tfrac12\log_2 3-1\) vient de B6, pas de B35.
+
+**B37 — Convergence réelle et orbite non bornée** (PROUVÉ, corollaire
+de B36, B28 et B24, cycle 030). Pour tout entier \(n\) et tout
+\(t\ge 0\), le reste \(n-\Phi_t\) est \(n\) multiplié par le produit
+des facteurs \(1+1/(3n_j)\) sur les indices impairs \(j<t\). Pour
+\(n>0\), cette série réelle converge si et seulement si l'orbite est
+non bornée. La limite est alors strictement négative, tandis que la
+somme 2-adique est \(n\). Sur une orbite bornée, un itéré entre dans
+un cycle, le rapport d'un tour \(2^p/3^o\) est \(>1\), et la série
+diverge vers \(-\infty\). Un cycle positif non trivial serait dans ce
+cas borné. L'équivalence est l'existence d'une orbite positive non
+bornée. Elle n'en exclut aucune. DIRECT COROLLARY. Le script donne 6
+lignes `PASS`.
+
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 
 Preuves écrites, relues par leurs auteurs successifs, **non revues ni fusionnées**.

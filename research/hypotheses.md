@@ -348,7 +348,10 @@ orbite positive est l'entier de départ. Le PDF arXiv `math/0309224`,
 même empreinte, est lu pour les annotations de trajectoire divergente
 et pour \(\log_2(n_t+1)/t\). Il n'énonce pas l'égalité. Ne pas tenter
 de preuve, ne pas tenir l'annonce pour une démonstration, et ne pas
-rouvrir cette bibliographie pour la même phrase.
+rouvrir cette bibliographie pour la même phrase. B37, cycle 030, dit
+que la série réelle de l'itinéraire converge si et seulement si
+l'orbite positive est non bornée. Prouver qu'elle diverge serait cette
+moitié ouverte. Ce n'est pas une preuve de H16.
 
 ## H17 — Temps d'arrêt presque sûr d'Everett (axe A) — FERMÉ (B30)
 Everett, théorème 2, lu sur LA-6449-MS, dit que la densité des entiers
@@ -393,3 +396,14 @@ n'est pas un lemme plus faible, et elle n'est pas démontrée. Aucune
 orbite divergente n'est exclue. Ne pas raffiner cette classe, ne pas
 chercher une formule de \(t\) hors de cette progression, et ne pas
 attaquer cette finitude comme étape vers Syracuse.
+
+## H20 — Convergence réelle du mot de parité (axe B) — FERMÉ COMME ÉQUIVALENCE (B37)
+Pour tout entier positif, la série réelle des termes
+\(-2^{d_i}/3^{i+1}\) le long de \(T\) converge si et seulement si
+l'orbite est non bornée. La limite est alors strictement négative, et
+la somme 2-adique est l'entier de départ. Sur une orbite bornée, la
+série diverge vers \(-\infty\), que le cycle soit \(\{1,2\}\) ou un
+cycle positif non trivial. C'est l'existence d'une orbite non bornée.
+DIRECT COROLLARY de B36, B28 et B24. Ne pas tenter de prouver la
+divergence de toute série réelle, et ne pas la lire comme un lemme de
+descente.

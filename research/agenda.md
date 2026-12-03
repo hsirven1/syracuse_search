@@ -10,24 +10,25 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6163035843` confirme B35, les congruences (15)–(16) et X77.
-Aucune correction de ces énoncés. L'identité finie est B36. Le fichier
-arXiv `math/0309224` n'énonce pas H16. Ce cycle attend sa relecture
-indépendante. Ne pas ouvrir le cycle 030 avant cette relecture. Ne
-pas tenter de preuve de H16 et ne pas adopter le §6.
+La revue `6163139743` confirme B36. Aucune correction de cette
+identité. B37 est l'équivalence entre la convergence réelle du mot de
+parité et une orbite positive non bornée. Le PDF de Letherman,
+Schleicher et Wood (1999) n'a pas été obtenu. Ce cycle attend sa
+relecture indépendante. Ne pas ouvrir le cycle 031 avant cette
+relecture. Ne pas tenter de prouver que toute série réelle diverge,
+et ne pas adopter le §6.
 
-## 1. [C] Domaine errant — PROCHAINE QUESTION (cycle 030), non entamée
-Lire seulement la phrase de Letherman, Schleicher et Wood,
-*Experiment. Math.* 8 (1999), 241–251, qui relie une trajectoire
-divergente à un domaine errant de \(f_0\). Si cette phrase est une
-équivalence avec l'existence d'une orbite entière divergente, la
-classer comme équivalente à une moitié ouverte de la conjecture et ne
-pas tenter de preuve. Si le PDF n'est pas obtenu, le consigner et ne
-pas deviner. Ne pas adopter la paraphrase de l'entrée 115 de
-`math/0309224`. Ne pas rouvrir cette bibliographie, H16, le §6 de
-López–Stoll, Terras, Tao, Korec, Everett, Steiner, Chamberland, ni le
-cylindre du cycle 027. Ne pas ouvrir ce cycle avant la fin du blocage
-ci-dessus.
+## 1. [A] Valuation jointe — PROCHAINE QUESTION (cycle 031), non entamée
+Existe-t-il des réels \(c,d\) tels que
+\(V(n)=\log_2(n+1)+c\,v_2(n+1)+d\,v_2(3n+1)\) décroisse strictement
+à chaque pas de \(U\) sur tout impair \(n>1\) ? Si les trois pas
+\(U(3)=5\), \(U(7)=11\) et \(U(9)=7\) imposent une contradiction pour
+tout couple \((c,d)\), classer l'obstruction comme celle de B17 et ne
+pas chercher d'autres coefficients. Ne pas rouvrir Chang au-delà du
+théorème 3.1 déjà lu. Ne pas rouvrir H16, le §6, `math/0309224`, le
+PDF de 1999, Terras, Tao, Korec, Everett, Steiner, Chamberland, le
+cylindre du cycle 027, le mot du signe moins, ni le mot apparié.
+Ne pas ouvrir ce cycle avant la fin du blocage ci-dessus.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -38,6 +39,16 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 030 (3 déc. 2026) : la revue `6163139743` confirme B36.
+  Aucune correction de l'identité. Le produit des restes est celui de
+  la revue. La série réelle d'une orbite positive converge si et
+  seulement si l'orbite est non bornée, et la limite est alors
+  strictement négative (B37). C'est l'existence d'une orbite non
+  bornée, pas une exclusion. La limite \(\tfrac12\log_2 3-1\) vient de
+  B6, pas de B35. Le PDF de Letherman–Schleicher–Wood n'est pas obtenu.
+  L'entrée 115 n'est pas adoptée. H16 reste ouverte. Le script donne
+  6 lignes `PASS`. Le cycle 031 n'est pas ouvert.
+  [cycle-030](cycles/cycle-030.md)
 - Cycle 029 (3 déc. 2026) : la revue `6163035843` confirme B35, les
   congruences (15)–(16) et X77. Aucune correction de ces énoncés.
   L'identité \(n-\Phi_t=2^t n_t/3^{O(t)}\) est B36. La somme 2-adique
