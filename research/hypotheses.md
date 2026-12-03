@@ -140,10 +140,13 @@ s'annule, et les trois pas donnent \(9<5\) (B38, X81). Les formes
 larges donnent \(9\le 5\). Toute fonction réelle du couple
 \((v_2(n+1),v_2(3n+1))\) échoue aussi : le segment
 \(9\to 7\to 11\to 17\) et la famille \(9+128s\) ont le couple
-\((1,2)\) aux extrémités (B39). Ne pas ajouter un autre coefficient
-de valuation, ni une autre fonction de ce couple. La phrase qui
-faisait tendre le produit de B37 vers \(0\) dans \(\mathbb Q_3\) est
-fausse (X82). L'exception finie
+\((1,2)\) aux extrémités (B39). Sur cette famille, un même pas
+augmente les deux hauteurs de plus de \(\log_2(27/16)/3\). Ne pas
+ajouter un autre coefficient de valuation, ni une autre fonction de
+ce couple. La phrase qui faisait tendre le produit de B37 vers \(0\)
+dans \(\mathbb Q_3\) est fausse (X82) : la somme porte sur les états
+impairs, et \(|P_t|_3\) tend vers l'infini pour tout départ non nul.
+L'exception finie
 et le couple $(n\bmod M, v_2(n+1))$, sans compteurs, sont fermés pour
 toute hauteur strictement croissante (B18, X32). La forme qui ajoute
 $\beta\omega+\gamma\Omega+R(\Omega-\omega)$ est le théorème 1 de la

@@ -10,10 +10,12 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6163549846` est intégrée. Elle confirme B38 et X81, elle
-ferme la fonction arbitraire du couple (B39) et elle retire la
-phrase 3-adique (X82). Le cycle 032 n'est pas ouvert tant que ce
-correctif n'est pas relu de façon indépendante.
+La revue `6163618686` est intégrée. Elle confirme B38, X81, B39 et
+X82. Les coefficients \(5\), \(1\) et \(3\) ont pour somme \(9\). Un
+même pas de la famille \(9+128s\) augmente les deux hauteurs. La
+somme 3-adique porte sur les états impairs, y compris l'indice \(0\).
+Le cycle 032 n'est pas ouvert tant que ce correctif n'est pas relu
+de façon indépendante.
 
 ## 1. [C] Matthews–Watts 1984 — PROCHAINE QUESTION (cycle 032), non entamée
 Lire seulement l'énoncé du théorème de Matthews et Watts, *Acta
@@ -27,7 +29,7 @@ pas rouvrir l'entrée 123 du fichier déjà empreinté pour y relire la
 même annotation. Ne pas ajouter un coefficient de valuation à
 \(\log_2(n+1)\), ni une fonction du couple déjà fermée par B39.
 Ne pas lire X82 comme une contrainte. Ne pas ouvrir ce cycle avant
-la relecture du correctif de la revue `6163549846`. Ne pas rouvrir
+la relecture du correctif de la revue `6163618686`. Ne pas rouvrir
 B17, B18, B19, Chang, H16, le §6,
 `math/0309224` pour la même phrase, le PDF de 1999, Terras, Tao,
 Korec, Everett, Steiner, Chamberland, Garcia–Tal, ni la série réelle
@@ -42,6 +44,24 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 031 (3 déc. 2026, revue `6163618686`) : B38,
+  X81, B39 et X82 sont confirmés. Les coefficients \(5\), \(1\) et
+  \(3\) ont pour somme \(9\), donc le maximum des trois écarts vaut
+  au moins \(\log_2(9/5)/3\). Sur \(9+128s\), le produit des trois
+  minima de hauteur dépasse \(27/16\), et un même pas augmente les
+  deux fonctions de plus de \(\log_2(27/16)/3\). Pour \(9+64s\), le
+  couple terminal est \((1,2)\) exactement lorsque \(s\) est pair ;
+  \(73\mapsto 125\) a le couple \((1,3)\). La somme de X82 porte sur
+  les indices \(j\) tels que \(n_j\) est impair. Pour \(n=3\), \(t=1\),
+  l'indice est \(j=0\) et \(P_1=10/9\). Pour \(n\neq 0\) et
+  \(O(t)\ge 1\), \(v_3(P_t)=-O(t)-v_3(n)\) et \(v_3(nP_t)=-O(t)\).
+  Toute orbite entière non nulle a une infinité de pas impairs, donc
+  \(|P_t|_3\to\infty\). À \(n=0\), \(P_t=1\). B37 réel est inchangé.
+  Chang et Bell–Lagarias ne sont pas ouverts. L'antériorité de B39
+  reste non vérifiée au-delà des pages déjà lues. Aucune trajectoire
+  n'est exclue. Le script donne 14 lignes `PASS`. Le cycle 032 n'est
+  pas ouvert.
+  [cycle-031](cycles/cycle-031.md)
 - Correctif du cycle 031 (3 déc. 2026, revue `6163549846`) : B38 et
   X81 sont confirmés. La combinaison
   \(5\Delta_7+\Delta_3+3\Delta_9=3\log_2(9/5)\) donne le même

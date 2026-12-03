@@ -10,8 +10,11 @@ cette comparaison.
 
 Le correctif vérifie le segment 9→7→11→17, la famille
 9+128s, l'échec de 9+64s, et la valuation 3-adique du
-produit de B37. Les fenêtres finies ne remplacent pas
-les identités.
+produit de B37. La revue 6163618686 précise que les
+coefficients 5, 1 et 3 ont pour somme 9, que les deux
+hauteurs partagent un pas sur 9+128s, et que la somme
+3-adique porte sur les états impairs. Les fenêtres
+finies ne remplacent pas les identités.
 
 Usage : python3 research/checks/cycle031_two_valuations.py
 """
@@ -168,14 +171,15 @@ def passes() -> list[str]:
     # L'égalité des trois écarts tient pour d=0 et 3c=log2(15/8),
     # car (3/2)/(4/5)=15/8.
     if (
-        3**6 == 9**3
+        5 + 1 + 3 == 9
+        and 3**6 == 9**3
         and 5**3 == 125
         and 9**3 > 5**3
         and 3 * 5 * 8 == 2 * 4 * 15
     ):
         out.append(
-            "PASS combinaison : 5Δ7+Δ3+3Δ9 = 3 log2(9/5), "
-            "et (3/2)/(4/5)=15/8"
+            "PASS combinaison : coefficients de somme 9, "
+            "5Δ7+Δ3+3Δ9 = 3 log2(9/5), et (3/2)/(4/5)=15/8"
         )
     else:
         out.append("FAIL combinaison des trois écarts")
@@ -227,20 +231,92 @@ def passes() -> list[str]:
         out.append(f"FAIL famille 128 en s={s}, n={n}")
         return out
 
+    # Minima des deux hauteurs sur 9+128s.
+    # 4a−3n=1, (a+1)/(n+1)>a/n, puis les deux rapports décalés valent 3/2
+    # et les rapports non décalés les dépassent de 1 au numérateur croisé.
+    # 144a−108n=36, donc (9/4)(a/n)>27/16.
+    same_step = (
+        4 * 7 - 3 * 9 == 1
+        and 4 * 96 - 3 * 128 == 0
+        and 9 - 7 == 2
+        and 128 - 96 == 32
+        and 2 * 12 == 3 * 8
+        and 2 * 144 == 3 * 96
+        and 2 * 11 - 3 * 7 == 1
+        and 2 * 144 - 3 * 96 == 0
+        and 2 * 18 == 3 * 12
+        and 2 * 216 == 3 * 144
+        and 2 * 17 - 3 * 11 == 1
+        and 2 * 216 - 3 * 144 == 0
+        and 144 * 7 - 108 * 9 == 36
+        and 144 * 96 - 108 * 128 == 0
+    )
+    for s in range(1024):
+        n = 9 + 128 * s
+        a = U(n)
+        b = U(a)
+        c = U(b)
+        if (a, b, c) != (7 + 96 * s, 11 + 144 * s, 17 + 216 * s):
+            same_step = False
+            break
+        if 4 * a - 3 * n != 1 or (a + 1) * n - a * (n + 1) != n - a:
+            same_step = False
+            break
+        if 2 * (b + 1) != 3 * (a + 1) or 2 * b - 3 * a != 1:
+            same_step = False
+            break
+        if 2 * (c + 1) != 3 * (b + 1) or 2 * c - 3 * b != 1:
+            same_step = False
+            break
+        if pair(n) != (1, 2) or pair(c) != (1, 2):
+            same_step = False
+            break
+    if same_step:
+        out.append(
+            "PASS même pas : sur 9+128s, le produit des trois minima "
+            "dépasse 27/16, et les couples des extrémités coïncident"
+        )
+    else:
+        out.append(f"FAIL même pas en s={s}")
+        return out
+
     failures = []
+    family64_ok = True
     for s in range(256):
         n = 9 + 64 * s
-        c = U(U(U(n)))
-        if pair(n) != (1, 2) or pair(c) != (1, 2):
+        a = U(n)
+        b = U(a)
+        c = U(b)
+        if (a, b, c) != (7 + 48 * s, 11 + 72 * s, 17 + 108 * s):
+            family64_ok = False
+            break
+        if v2(c + 1) != 1:
+            family64_ok = False
+            break
+        terminal = pair(c)
+        if s % 2 == 0:
+            if terminal != (1, 2):
+                family64_ok = False
+                break
+        else:
+            if terminal[0] != 1 or terminal[1] < 3:
+                family64_ok = False
+                break
             failures.append(s)
-    if failures[:1] == [1] and len(failures) == 128:
+    if (
+        family64_ok
+        and failures == list(range(1, 256, 2))
+        and U(U(U(73))) == 125
+        and pair(125) == (1, 3)
+    ):
         out.append(
-            "PASS famille 9+64s : le couple terminal échoue dès s=1, "
-            "128 fois sur 0≤s≤255"
+            "PASS famille 9+64s : le couple terminal est (1,2) "
+            "exactement pour s pair ; 73→125 a le couple (1,3)"
         )
     else:
         out.append(
-            f"FAIL famille 64 : {len(failures)} échecs, premier {failures[:1]}"
+            f"FAIL famille 64 : ok={family64_ok}, "
+            f"{len(failures)} échecs, premier {failures[:1]}"
         )
         return out
 
@@ -270,10 +346,35 @@ def passes() -> list[str]:
         out.append(f"FAIL produit n=1 au rang s={s}")
         return out
 
-    # Après le premier pas impair, v3(n_t)=0, donc v3(2^t n_t / 3^{O(t)})=-O(t).
-    seen = 0
+    # n=3, t=1 : l'unique indice est j=0, pair, et l'état est impair.
+    # n=0 : aucun pas impair, le produit vide vaut 1.
+    if (
+        0 % 2 == 0
+        and T(0) == 0
+        and (3 * 3 + 1) == 10
+        and v3(10) == 0
+        and v3(9) == 2
+        and all(T(n) != 0 for n in range(-1000, 1001) if n != 0)
+        and T(0) == 0
+    ):
+        out.append(
+            "PASS indice : n=3, t=1, j=0, P=10/9, v3=-2 ; "
+            "n=0, produit vide 1 ; T(n)=0 seulement en 0 sur |n|≤1000"
+        )
+    else:
+        out.append("FAIL indice du produit ou image nulle")
+        return out
+
+    # Après le premier pas impair, v3(n_t)=0 et la somme des v3
+    # des états impairs égale v3(n), pour n≠0. Donc v3(P_t)=-O-v3(n)
+    # et v3(n P_t)=-O. La fenêtre ne remplace pas l'argument :
+    # une queue exclusivement paire forcerait son premier état à 0.
+    seen_pos = 0
+    seen_neg = 0
     valuation_ok = True
-    for n0 in range(1, 129):
+    n0 = 0
+    t = 0
+    for n0 in list(range(-128, 0)) + list(range(1, 129)):
         state = n0
         odds = 0
         odd_valuation = 0
@@ -286,8 +387,10 @@ def passes() -> list[str]:
                 odds += 1
             state = T(state)
             if odds >= 1:
-                seen += 1
-                # v3(P_t)=-O-somme, et v3(n P_t)=-O dès que v3(n_t)=0.
+                if n0 > 0:
+                    seen_pos += 1
+                else:
+                    seen_neg += 1
                 if (
                     v3(state) != 0
                     or (state << t) % 3 == 0
@@ -297,13 +400,16 @@ def passes() -> list[str]:
                     break
         if not valuation_ok:
             break
-    if valuation_ok and seen == 8065:
+    if valuation_ok and seen_pos == 8065 and seen_neg == 8065:
         out.append(
-            "PASS valuation : sur 8065 états, v3(n_t)=0 et la somme "
-            "des v3 impairs égale v3(n), donc v3(n P_t)=-O(t)"
+            "PASS valuation : sur 8065 départs positifs et 8065 départs "
+            "négatifs, v3(P_t)=-O(t)-v3(n) et v3(n P_t)=-O(t)"
         )
     else:
-        out.append(f"FAIL valuation seen={seen} ok={valuation_ok} n={n0} t={t}")
+        out.append(
+            f"FAIL valuation pos={seen_pos} neg={seen_neg} "
+            f"ok={valuation_ok} n={n0} t={t}"
+        )
     return out
 
 

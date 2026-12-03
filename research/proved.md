@@ -1172,7 +1172,10 @@ numérique \(\tfrac12\log_2 3-1\) vient de B6, pas de B35.
 **B37 — Convergence réelle et orbite non bornée** (PROUVÉ, corollaire
 de B36, B28 et B24, cycle 030). Pour tout entier \(n\) et tout
 \(t\ge 0\), le reste \(n-\Phi_t\) est \(n\) multiplié par le produit
-des facteurs \(1+1/(3n_j)\) sur les indices impairs \(j<t\). Pour
+des facteurs \(1+1/(3n_j)\) sur les indices \(0\le j<t\) tels que
+\(n_j\) est impair. Pour \(n=3\) et \(t=1\), le seul indice est \(j=0\).
+La revue `6163618686` fixe cette lecture. La dichotomie réelle est
+inchangée. Pour
 \(n>0\), cette série réelle converge si et seulement si l'orbite est
 non bornée. La limite est alors strictement négative, tandis que la
 somme 2-adique est \(n\). Sur une orbite bornée, un itéré entre dans
@@ -1209,10 +1212,12 @@ pas. Le théorème 3.1 de Chang et son §4(2), déjà lus, ne contiennent
 pas ce second terme. Aucune trajectoire n'est exclue. La revue
 `6163549846` confirme cet énoncé et X81. La combinaison
 \(5\Delta_7+\Delta_3+3\Delta_9=3\log_2(9/5)>0\) donne la même
-incompatibilité. Le maximum des trois écarts vaut au moins
+incompatibilité. Les coefficients \(5\), \(1\) et \(3\) ont pour
+somme \(9\), donc le maximum des trois écarts vaut au moins
 \(\log_2(9/5)/3\), borne atteinte pour \(d=0\) et
 \(c=\log_2(15/8)/3\). Aucune correction de la comparaison \(9>5\).
-Le script donne 12 lignes `PASS`.
+La revue `6163618686` confirme cet énoncé. Le script donne 14 lignes
+`PASS`.
 
 **B39 — Aucune fonction réelle du couple de valuations n'est une
 fonction de Lyapunov stricte** (PROUVÉ, cycle 031 §7). Pour toute
@@ -1222,9 +1227,14 @@ sur tout impair \(n>1\). Le segment \(9\to 7\to 11\to 17\) a le couple
 \((1,2)\) aux deux extrémités, et \(\log_2(18/10)>0\). Pour
 \(n=9+128s\), \(s\ge 0\), les exposants sont \(2,1,1\), les couples
 sont \((1,2)\), \((3,1)\), \((2,1)\), \((1,2)\), et
-\((U^3(n)+1)/(n+1)=(27n+45)/(16(n+1))>27/16\). La progression
-\(9+64s\) ne garde pas le couple terminal : \(U^3(73)=125\). Aucun
-ensemble fini de départs ne rétablit la décroissance. Le théorème
+\((U^3(n)+1)/(n+1)=(27n+45)/(16(n+1))>27/16\). Sur cette famille,
+les trois minima des deux rapports de hauteur ont un produit
+strictement supérieur à \(27/16\), et \(g\) se télescope : un même
+pas augmente les deux hauteurs de plus de \(\log_2(27/16)/3\). Pour
+\(9+64s\), le couple terminal est \((1,2)\) exactement lorsque \(s\)
+est pair ; \(U^3(73)=125\) a le couple \((1,3)\). Aucun
+ensemble fini de départs ne rétablit la décroissance. La revue
+`6163618686` confirme cet énoncé. Le théorème
 3.1 de Chang et le §4(2), déjà lus, ne sont pas rouverts et ne
 disent pas cet énoncé. L'antériorité au-delà de ces pages est
 PRIOR ART UNVERIFIED. Aucune nouveauté n'est revendiquée. Aucune

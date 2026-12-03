@@ -15,7 +15,9 @@ l'incompatibilité est \(9>5\). C'est l'obstruction de B17, avec un
 second coefficient qui s'annule sur \(7\to 11\). Aucune trajectoire
 n'est exclue. Aucun autre coefficient n'est cherché. La revue
 `6163549846` confirme B38 et X81. Le §7 enregistre B39 et retire la
-phrase fausse sur \(\mathbb Q_3\) (X82).
+phrase fausse sur \(\mathbb Q_3\) (X82). La revue `6163618686`
+confirme ces énoncés. Le §9 précise la somme des coefficients, le
+pas commun aux deux hauteurs, et les indices du produit 3-adique.
 
 ## 0. Revue traitée
 
@@ -179,8 +181,9 @@ déjà empreinté pour y relire la même annotation.
 python3 research/checks/cycle031_two_valuations.py
 ```
 
-Sortie attendue : 12 lignes `PASS`. Les six premières couvrent B38.
-Les six suivantes couvrent le certificat de la revue, B39 et X82.
+Sortie attendue : 14 lignes `PASS`. Les six premières couvrent B38.
+Les huit suivantes couvrent le certificat de la revue, B39, le pas
+commun, la famille \(9+64s\) et X82.
 
 ## 7. Correctif de la revue `6163549846`
 
@@ -194,7 +197,8 @@ de cette relecture. Elle confirme B38 et X81. Les écarts sont
 Comme \(9^3=729>125=5^3\), cette somme est strictement positive, donc
 l'un des trois écarts l'est. Si les trois étaient strictement
 inférieurs à \(\log_2(9/5)/3\), la combinaison, dont les coefficients
-valent \(9\), serait strictement inférieure à \(3\log_2(9/5)\). Le
+\(5\), \(1\) et \(3\) ont pour somme \(9\), serait strictement
+inférieure à \(3\log_2(9/5)\). Le
 maximum vaut donc au moins \(\log_2(9/5)/3\). Pour \(d=0\) et
 \(c=\log_2(15/8)/3\), les trois écarts sont égaux, car
 \((3/2)/(4/5)=15/8\) et \(3\cdot 5\cdot 8=2\cdot 4\cdot 15\). La
@@ -238,11 +242,14 @@ L'écart \(16(U^3(n)+1)-27(n+1)\) vaut \(18\). Donc
 La hausse de \(\log_2(n+1)+g\) dépasse \(\log_2(27/16)\), et l'un
 des trois pas augmente de plus de \(\log_2(27/16)/3\). Comme
 \(U^3(n)-n=8+88s>0\), la même annulation augmente \(\log_2 n+g\).
-Les départs \(9+128s\) sont impairs et supérieurs à \(1\), et il y
-en a une infinité. Retirer un ensemble fini de départs en laisse.
-La progression \(9+64s\) ne convient pas : pour \(s=1\), \(n=73\) et
-\(U^3(73)=125\), le couple terminal est \((1,3)\). Sur
-\(0\le s\le 255\), ce couple échoue \(128\) fois.
+Le §9 montre qu'un même pas porte cette borne pour les deux
+hauteurs. Les départs \(9+128s\) sont impairs et supérieurs à \(1\),
+et il y en a une infinité. Retirer un ensemble fini de départs en
+laisse. La progression \(9+64s\) ne convient pas pour tout \(s\).
+Sa troisième image est \(17+108s\), et le couple terminal est
+\((1,2)\) exactement lorsque \(s\) est pair. Pour \(s=1\), \(n=73\)
+et \(U^3(73)=125\), ce couple est \((1,3)\). Les termes pairs sont
+la famille \(9+128s\) déjà retenue.
 
 B39 est cette obstruction. Le résultat le plus proche est B17, qui
 ferme la seule valuation \(v_2(n+1)\), puis B38, qui ferme le cas
@@ -268,7 +275,10 @@ tout entier \(n_j\), \(3n_j+1\equiv 1\pmod 3\), donc
 \(v_3(3n_j+1)=0\) et
 \(v_3((3n_j+1)/(3n_j))=-1-v_3(n_j)\le -1\). Ainsi
 \(v_3(P_t)=-O(t)-\sum v_3(n_j)\le -O(t)\), la somme portant sur les
-indices impairs \(j<t\). Si \(O(t)\to\infty\), alors
+indices \(0\le j<t\) tels que \(n_j\) est impair. Le §9 montre que,
+pour \(n\neq 0\) et \(O(t)\ge 1\), cette somme vaut \(v_3(n)\), donc
+\(v_3(P_t)=-O(t)-v_3(n)\) et \(v_3(nP_t)=-O(t)\). Toute orbite
+entière non nulle a une infinité de pas impairs, donc
 \(|P_t|_3\to\infty\). C'est \(P_t^{-1}\) qui tend vers \(0\) dans
 \(\mathbb Q_3\). Le témoin le plus court est \(n=1\) : l'orbite
 alterne \(1,2\), chaque facteur impair vaut \(4/3\), et
@@ -299,7 +309,7 @@ n'exclut aucune trajectoire. Bell–Lagarias, équation
 \(1\le n\le 128\), \(1\le t\le 64\), compte \(8065\) états après un
 premier pas impair. Il ne remplace pas la congruence.
 
-Le script donne \(12\) lignes `PASS`. Le cycle 032 n'est pas ouvert.
+Le script donne \(14\) lignes `PASS`. Le cycle 032 n'est pas ouvert.
 
 ## 8. Prochaine question, inchangée
 
@@ -314,5 +324,89 @@ couple déjà fermée par B39. Ne pas rouvrir B17, B18, B19, Chang,
 H16, le §6, `math/0309224` pour la même phrase, le PDF de 1999,
 Terras, Tao, Korec, Everett, Steiner, Chamberland, Garcia–Tal, ni
 la série réelle de B37. Ne pas lire X82 comme une contrainte.
-Ne pas ouvrir le cycle 032 avant la relecture indépendante de ce
-correctif.
+Ne pas ouvrir le cycle 032 avant la relecture indépendante du
+correctif de la revue `6163618686`.
+
+## 9. Correctif de la revue `6163618686`
+
+La revue porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW` et le SHA
+`d6cd705f334afadacf05a836a9422279a89211ed`, tête de la PR #27 au moment
+de cette relecture. Elle confirme B38, X81, B39 et la correction X82.
+Aucune de ces conclusions n'est retirée. Chang, théorème 3.1 et §4(2),
+déjà lus, ne sont pas rouverts : ils ne fournissent pas de prémisse de
+B39. L'antériorité de B39 au-delà de ces pages reste PRIOR ART
+UNVERIFIED. Bell–Lagarias, équation (1.1), est cité et n'est pas
+ouvert. Aucune trajectoire n'est exclue.
+
+Les coefficients de \(5\Delta_7+\Delta_3+3\Delta_9\) sont \(5\), \(1\)
+et \(3\). Leur somme est \(9\). Si les trois écarts étaient
+strictement inférieurs à \(\log_2(9/5)/3\), la combinaison serait
+strictement inférieure à \(9\cdot\log_2(9/5)/3=3\log_2(9/5)\). Le §7
+disait que ces coefficients « valent \(9\) ». Cette lecture en ferait
+trois coefficients égaux à \(9\), et le facteur \(3\) de la comparaison
+ne suivrait plus. La phrase dit maintenant que leur somme est \(9\).
+L'égalité des trois écarts, pour \(d=0\) et \(c=\log_2(15/8)/3\), est
+inchangée : elle réalise exactement \(\log_2(9/5)/3\). La comparaison
+\(9>5\) reste la preuve de B38.
+
+Sur \(n=9+128s\), notons \(a=7+96s\), \(b=11+144s\) et \(c=17+216s\).
+Le premier rapport non décalé est le plus petit des deux hauteurs :
+\(4a-3n=1\), donc \(a/n>3/4\), et
+\((a+1)n-a(n+1)=n-a=2+32s>0\), donc \((a+1)/(n+1)>a/n\). Aux deux pas
+suivants, le rapport décalé vaut \(3/2\) :
+\(2(b+1)=3(a+1)\) et \(2(c+1)=3(b+1)\). Les rapports non décalés sont
+strictement plus grands : \(2b-3a=1\) et \(2c-3b=1\). Le produit des
+trois minima est \((9/4)\,a/n\). Comme \(144a-108n=36\),
+\[
+\frac{9}{4}\cdot\frac{a}{n}
+=\frac{27}{16}\left(1+\frac{36}{108n}\right)
+>\frac{27}{16}.
+\]
+Les corrections \(g\) se télescopent, car les extrémités ont le même
+couple. La somme des trois minima corrigés dépasse donc
+\(\log_2(27/16)\). Un même pas augmente les deux hauteurs, avec le
+même \(g\), de plus de \(\log_2(27/16)/3\). Les trois départs du
+segment tendent vers l'infini avec \(s\), donc tout ensemble fini
+d'exceptions est évité. Le contrôle \(0\le s\le 1023\) ne remplace pas
+ces identités.
+
+Pour \(n=9+64s\), les trois images sont \(7+48s\), \(11+72s\) et
+\(17+108s\). Alors \(U^3(n)+1=18+108s=2\cdot 9(1+6s)\) avec \(1+6s\)
+impair, donc \(v_2(U^3(n)+1)=1\). Et \(3U^3(n)+1=4(13+81s)\). L'entier
+\(13+81s\) est impair exactement lorsque \(s\) est pair, donc le couple
+terminal est \((1,2)\) exactement dans ce cas. Pour \(s\) impair, la
+valuation de \(3U^3(n)+1\) est au moins \(3\). Le témoin \(s=1\) donne
+\(73\mapsto 125\) et le couple \((1,3)\). Sur \(0\le s\le 255\), les
+\(128\) échecs sont exactement les \(s\) impairs. Les \(s\) pairs sont
+la famille \(9+128s\).
+
+Dans le produit \(P_t\), l'indice peut être pair. Pour \(n=3\)
+et \(t=1\), le seul indice est \(j=0\), l'état \(n_0=3\) est impair, et
+\(P_1=10/9\) a la valuation \(-2=-1-v_3(3)\). À \(n=0\), aucun pas
+n'est impair, \(P_t=1\) et \(nP_t=0\).
+
+Pour \(n\neq 0\), écrivons \(n=2^v m\) avec \(m\) impair. Diviser par
+\(2\) conserve \(v_3\), donc \(v_3(m)=v_3(n)\). Dès que \(O(t)\ge 1\),
+\(m\) figure dans le produit. L'image d'un impair par \(T\) a un
+numérateur congru à \(1\) modulo \(3\), et les deux branches conservent
+la valuation nulle. La somme des \(v_3(n_j)\) sur les états impairs
+\(j<t\) vaut donc \(v_3(n)\). Il suit
+\(v_3(P_t)=-O(t)-v_3(n)\) et \(v_3(nP_t)=-O(t)\). Le cas \(n>0\) du §7
+est cette égalité. Elle vaut aussi pour \(n<0\).
+
+Une queue exclusivement paire, partant d'un entier non nul, exigerait
+que cet entier soit divisible par toute puissance de \(2\). Or
+\(T(n)=0\) seulement pour \(n=0\) : si \(n\) est pair, \(n/2=0\) force
+\(n=0\) ; si \(n\) est impair, \(3n+1=0\) n'a pas de solution entière.
+L'orbite d'un entier non nul ne rencontre donc pas \(0\), et elle a
+une infinité de pas impairs. Ainsi \(|P_t|_3\to\infty\), et
+\(P_t^{-1}\to 0\) dans \(\mathbb Q_3\). L'hypothèse séparée
+\(O(t)\to\infty\) est automatique sur ces orbites. L'énoncé réel de
+B37 est inchangé : une limite réelle finie, strictement supérieure à
+\(1\), reste conditionnée à une orbite positive non bornée et à la
+sommabilité de B28. Cette valuation n'exclut aucune trajectoire.
+
+Le rectangle \(|n|\le 128\), \(1\le t\le 64\), compte \(8065\) états
+après un premier pas impair de chaque côté du signe. Il ne remplace
+pas la congruence. Le script donne \(14\) lignes `PASS`. Le cycle 032
+n'est pas ouvert.
