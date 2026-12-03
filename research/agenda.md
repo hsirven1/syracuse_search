@@ -10,13 +10,14 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162790612` confirme B33. Le cycle 028 est écrit : B34
-identifie la finitude de \(t\) à l'atteinte de \(1\), et les phrases
-déjà extraites n'énoncent pas H16. Il attend sa relecture indépendante.
-Ne pas ouvrir le cycle 029 avant cette relecture. Au 3 décembre 2026,
-le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est encore dans la
-fenêtre. Les cycles 024 à 028 sont les cinq suivants. La fenêtre ne
-lève pas l'attente de relecture.
+La revue `6162901975` confirme B34. Le §7 du cycle 028 corrige le
+successeur de \(2^t-1\) (X76), lit le quantificateur de Dubickas et
+identifie (14) à H16 sur les orbites positives non bornées (B35). La
+preuve de López–Stoll n'est pas adoptée. Ce correctif attend sa
+relecture indépendante. Ne pas ouvrir le cycle 029 avant cette
+relecture. Au 3 décembre 2026, le cycle 023, commit `da8b0ba` à
+00:12:39 UTC, est encore dans la fenêtre. Les cycles 024 à 028 sont
+les cinq suivants. La fenêtre ne lève pas l'attente de relecture.
 
 ## 1. [B] H16 dans la bibliographie annotée — PROCHAINE QUESTION (cycle 029), non entamée
 Le PDF arXiv `math/0309224`, empreinte
@@ -24,12 +25,14 @@ Le PDF arXiv `math/0309224`, empreinte
 lu pour l'entrée 53 seulement. Lire seulement les annotations de ce
 fichier qui parlent d'une trajectoire divergente ou de
 \(\log_2(n_t+1)/t\). Si l'une d'elles énonce l'égalité pour toute
-orbite positive divergente, classer H16 ALREADY KNOWN. Sinon,
-enregistrer que ce fichier ne l'énonce pas et laisser H16 PRIOR ART
-UNVERIFIED. Si l'empreinte diffère, le consigner et ne pas deviner.
-Ne pas tenter de preuve. Ne pas rouvrir le fac-similé du Monthly,
-Chamberland, Tao, Korec, Everett, Steiner, Terras, ni le cylindre du
-cycle 027. Ne pas ouvrir ce cycle avant la fin du blocage ci-dessus.
+orbite positive divergente, l'enregistrer comme une autre annonce.
+Sinon, enregistrer que ce fichier ne l'énonce pas. H16 reste la
+conséquence annoncée de (14), à preuve non vérifiée. Si l'empreinte
+diffère, le consigner et ne pas deviner. Ne pas tenter de preuve. Ne
+pas adopter le §6 de López–Stoll. Ne pas rouvrir le fac-similé du
+Monthly, Chamberland, Tao, Korec, Everett, Steiner, Terras, ni le
+cylindre du cycle 027. Ne pas ouvrir ce cycle avant la fin du blocage
+ci-dessus.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -40,6 +43,16 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 028 (3 déc. 2026, revue `6162901975`) : B34 est
+  confirmé. \(T(3)=5\neq 4\) ne teste pas \(2^t-1\) (X76) : le
+  successeur de \(3\) dans cette suite est \(7\). Le théorème 5 de
+  Dubickas, lu, borne la complexité des facteurs pour tout \(n\) assez
+  grand. L'équation (14) de López–Stoll, lue, annonce la densité
+  \(\ln 2/\ln 3\). Sur une orbite positive non bornée, elle est H16
+  (B35). La preuve du §6 n'est pas adoptée. H16 reste une conséquence
+  annoncée, à preuve non vérifiée. Le script donne 11 lignes `PASS`.
+  Le cycle 029 n'est pas ouvert.
+  [cycle-028](cycles/cycle-028.md)
 - Cycle 028 (3 déc. 2026) : la revue `6162790612` confirme B33, le
   résidu \(-5\), le temps fini \(q+1\) et X75. Aucune correction de
   ces énoncés. La finitude de \(t\) pour tout impair \(n>1\) équivaut

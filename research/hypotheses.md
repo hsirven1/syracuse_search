@@ -331,12 +331,16 @@ valent \(59\), \(70\) et \(4616\). La phrase divergente du PDF est
 \(\sigma_\infty(n)=h(n)=\infty\). Elle ne décide pas l'égalité.
 La préface du volume dit que le chapitre de 2010 révise cet article.
 Cette phrase ne classe pas le chapitre. Hors des textes lus,
-l'antériorité est PRIOR ART UNVERIFIED. Le cycle 028 compare les
-phrases déjà extraites à l'égalité : aucune ne l'énonce. Le corps de
-Chamberland 2010 reste non obtenu. La bibliographie arXiv
-`math/0309224` reste lue pour l'entrée 53 seulement. Ne pas tenter de
-preuve à partir de ce constat, et ne pas tenir l'égalité pour un
-théorème nouveau.
+l'antériorité d'une preuve vérifiée reste non établie. Le cycle 028
+lit (14) : López–Stoll annoncent l'égalité de la densité de parité
+pour toute orbite infinie de \(Q_{\mathrm{odd}}\). Sur une orbite
+positive non bornée, cette égalité est H16 (B35). La preuve du §6
+n'est pas adoptée, à cause de (15) et (16). H16 reste une conséquence
+annoncée, à preuve non vérifiée. Le témoin \(2^t-1\) se sépare de
+l'orbite par \(T(3)=5\neq 7\) (X76). Le corps de Chamberland 2010
+reste non obtenu. La bibliographie arXiv `math/0309224` reste lue
+pour l'entrée 53 seulement. Ne pas tenter de preuve, et ne pas tenir
+l'annonce pour une démonstration.
 
 ## H17 — Temps d'arrêt presque sûr d'Everett (axe A) — FERMÉ (B30)
 Everett, théorème 2, lu sur LA-6449-MS, dit que la densité des entiers

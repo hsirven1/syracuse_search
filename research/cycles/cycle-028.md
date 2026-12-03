@@ -1,4 +1,4 @@
-# Cycle 028 — Les phrases déjà extraites n'énoncent pas H16
+# Cycle 028 — L'annonce (14) est H16 sur les entiers positifs
 
 Date : 3 décembre 2026. Axe **B**.
 Branche : `research/memory`. Script : [`../checks/cycle028_h16_gate.py`](../checks/cycle028_h16_gate.py).
@@ -7,9 +7,13 @@ Branche : `research/memory`. Script : [`../checks/cycle028_h16_gate.py`](../chec
 le temps fini \(q+1\). X75 reste la réfutation de la borne uniforme,
 y compris parmi les temps finis. La finitude de \(t\) pour tout impair
 \(n>1\) équivaut à l'atteinte de \(1\) (B34) et n'est pas démontrée.
-Aucune phrase déjà extraite dans `prior_art.md` n'énonce
-\(\liminf\log_2(n_t+1)/t=0\) pour toute orbite positive divergente.
-H16 reste PRIOR ART UNVERIFIED. Aucune preuve de cette égalité n'est
+La revue `6162901975` confirme B34. La comparaison \(T(3)=5\neq 4\) ne
+teste pas la suite \(2^t-1\) (X76). Le théorème 1 de López–Stoll,
+équation (14), lu sur le HTML v1, annonce
+\(\liminf h/\ell=\ln 2/\ln 3\) pour toute trajectoire divergente de
+\(Q_{\mathrm{odd}}\). Sur une orbite positive non bornée, cette
+égalité est H16 (B35). La preuve du §6 n'est pas adoptée. H16 reste
+une conséquence annoncée, à preuve non vérifiée. Aucune preuve n'est
 tentée. Aucune orbite divergente n'est exclue.
 
 ## 0. Revue traitée
@@ -69,17 +73,19 @@ inégalité pour une orbite rationnelle divergente. López–Stoll
 annoncent l'égalité de cette densité avec \(\ln 2/\ln 3\) ; l'énoncé
 général reste non vérifié, et le dernier pas du §6 n'est pas accepté.
 
-**Écart.** Aucune de ces phrases n'est
-\(\liminf\log_2(n_t+1)/t=0\) pour toute orbite positive entière
-divergente de \(T\). L'annonce de López–Stoll porte sur une densité de
-parité, et sa preuve n'est pas adoptée. Le chapitre de Chamberland
-2010, pp. 57–78, n'est toujours pas obtenu. La bibliographie annotée
-arXiv `math/0309224` n'est lue que pour l'entrée 53.
+**Écart.** Aucune phrase extraite n'écrit le symbole
+\(\liminf\log_2(n_t+1)/t=0\). L'annonce de López–Stoll est une densité
+de parité. La revue `6162901975` montre que cette séparation de
+formulation est insuffisante : le §7 identifie (14) à H16 sur les
+orbites positives non bornées. La preuve du §6 n'est pas adoptée. Le
+chapitre de Chamberland 2010, pp. 57–78, n'est toujours pas obtenu. La
+bibliographie annotée arXiv `math/0309224` n'est lue que pour
+l'entrée 53.
 
-**Classification.** PRIOR ART UNVERIFIED. Confiance haute pour le
-constat sur les phrases extraites. Confiance moyenne pour l'absence
-d'un théorème publié hors de ces phrases : une recherche incomplète
-n'est pas une preuve de nouveauté.
+**Classification.** Conséquence annoncée, preuve non vérifiée.
+Confiance haute pour l'équivalence B35 et pour le refus du pas
+(15)–(16). Confiance moyenne pour l'absence d'une autre preuve
+publiée : une recherche incomplète n'est pas une preuve de nouveauté.
 
 **Décision.** NO-GO pour une preuve de H16. Les cycles 024 à 027 ont
 lu des énoncés connus ou un corollaire élémentaire, sans exclure
@@ -100,12 +106,13 @@ rouvrir les PDF.
   l'extrait donne l'inégalité sur \(\kappa_n\).
 - Monks–Yazinski, théorème 2.7(b), est l'inégalité
   \(\liminf\kappa_n/n\ge\ln 2/\ln 3\).
-- López–Stoll annoncent l'égalité de cette densité. Le fichier dit que
-  l'énoncé général reste non vérifié.
-- Dubickas, théorème 5, est copié comme
-  \(p(L)>1{,}70951129\,L\) pour une trajectoire positive qui tend vers
-  l'infini. Le PDF n'est pas rouvert. La constante copiée est
-  \(1/\log_2(3/2)\), la pente déjà notée pour C1, pas l'égalité de H16.
+- López–Stoll annoncent l'égalité de cette densité. Le §7 lit (14) :
+  le liminf vaut \(\ln 2/\ln 3\). L'énoncé général reste non vérifié.
+- Dubickas, théorème 5, est lu au §7. Pour la carte raccourcie, si la
+  suite positive tend vers l'infini, la complexité des facteurs du mot
+  de parités satisfait \(P(X,n)>1{,}70951129\,n\) pour tout \(n\) assez
+  grand. La constante imprimée est une troncature inférieure de
+  \(1/\log_2(3/2)\). Ce n'est pas l'égalité de H16.
 - Garcia–Tal, corollaire 1, est la densité de Banach nulle de chaque
   orbite. Le PDF n'écrit pas le rapport logarithmique. B28 sépare déjà
   la somme des réciproques de la limite de \(E(t)/t\).
@@ -119,12 +126,15 @@ déjà contenu dans B6, via B29. Elles ne sont pas le sens manquant.
 
 ## 3. Un compte logarithmique n'est pas l'égalité
 
-La suite \(a_t=2^t-1\) vérifie \(\log_2(a_t+1)/t=1\). Pour \(x=2^k\),
-les termes \(\le x\) sont exactement \(t=1,\ldots,k\). Le compte est
-logarithmique, donc aussi \(O(\sqrt x)\). \(T(3)=5\neq 4\), donc cette
-suite n'est pas une orbite. C'est le témoin de X64, revérifié. Il
-sépare à nouveau un majorant de comptage, du type de (2.32) ou de la
-glose de 2003, de l'égalité sur une orbite.
+La suite \(a_t=2^t-1\), \(t\ge 1\), vérifie \(\log_2(a_t+1)/t=1\). Pour
+tout entier \(x\ge 1\), les termes \(\le x\) sont
+\(t=1,\ldots,\lfloor\log_2(x+1)\rfloor\). Le compte est exactement
+\(\lfloor\log_2(x+1)\rfloor\), donc logarithmique, et aussi
+\(O(\sqrt x)\). On a \(a_2=3\) et \(a_3=7\). Comme \(T(3)=5\neq 7\),
+cette suite n'est pas une orbite. La comparaison à \(4\) ne teste pas
+ce successeur (X76). C'est le témoin de X64 pour cette suite. Il sépare
+un majorant de comptage, du type de (2.32) ou de la glose de 2003, de
+l'égalité sur une orbite. Il ne réfute pas H16.
 
 ## 4. Équivalence (B34)
 
@@ -193,12 +203,13 @@ cycle 027. Pour \(q=1\), \(u=5\) donne \(n=75\).
 
 ## 5. Statut
 
-H16 reste INCONCLUSIVE et PRIOR ART UNVERIFIED hors des phrases
-extraites. B29, B6 et X64 sont inchangés. B33 est inchangé dans son
-énoncé de non-bornitude. La phrase résiduelle sur la finitude est
-désormais B34. Les cycles 024 à 027 ne sont pas réécrits.
+H16 reste ouverte. Sur les orbites positives non bornées, elle est
+l'égalité annoncée par (14), et la preuve de cette annonce n'est pas
+vérifiée (B35). B29, B6 et X64 sont inchangés dans leur énoncé. B33 est
+inchangé dans son énoncé de non-bornitude. B34 est confirmé par la
+revue `6162901975`. Les cycles 024 à 027 ne sont pas réécrits.
 
-Le script donne 9 lignes `PASS`.
+Le script donne 11 lignes `PASS`.
 
 ## 6. Prochaine question
 
@@ -209,9 +220,95 @@ Axe **B**, cycle 029, non entamée. Le PDF de Lagarias, arXiv
 annotations de ce fichier qui parlent d'une trajectoire divergente ou
 de \(\log_2(n_t+1)/t\). Si l'une d'elles énonce l'égalité pour toute
 orbite positive divergente, classer H16 ALREADY KNOWN. Sinon,
-enregistrer que ce fichier ne l'énonce pas et laisser H16 PRIOR ART
-UNVERIFIED. Si le fichier obtenu n'a pas cette empreinte, le consigner
-et ne pas deviner. Ne pas tenter de preuve. Ne pas rouvrir le
-fac-similé du Monthly, Chamberland, Tao, Korec, Everett, Steiner,
-Terras, ni le cylindre du cycle 027. Ne pas ouvrir le cycle 029 avant
-la relecture indépendante de ce cycle.
+enregistrer que ce fichier ne l'énonce pas. H16 reste la conséquence
+annoncée de (14), à preuve non vérifiée, que le fichier le dise ou
+non. Si le fichier obtenu n'a pas cette empreinte, le consigner et ne
+pas deviner. Ne pas tenter de preuve. Ne pas adopter le §6 de
+López–Stoll. Ne pas rouvrir le fac-similé du Monthly, Chamberland,
+Tao, Korec, Everett, Steiner, Terras, ni le cylindre du cycle 027. Ne
+pas ouvrir le cycle 029 avant la relecture indépendante du §7.
+
+## 7. Revue `6162901975`
+
+La revue porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW` et le SHA
+`d7f1111a221c9a6f0467433bac76882c6b4acf52`, tête de la PR #27 au moment
+de cette relecture. Elle confirme B34. Pour un circuit issu d'un impair
+\(x\), la montée reste \(\ge x\) et la descente est strictement
+décroissante jusqu'à \(S(x)\), donc le minimum du circuit est le
+minimum de ses deux extrémités. La restriction \(n>1\) reste
+nécessaire : \(S(1)=1\) et \(t(1)=\infty\). Aucune correction de
+l'énoncé. Le contrôle ancien ne vérifiait que la divisibilité de
+\(3^i(n+1)\) par \(2^i\). Il compare maintenant l'état parcouru :
+\(2^i(y_i+1)=3^i(x+1)\) à chaque rang de la montée.
+
+### Successeur (X76)
+
+Le §3 comparait \(T(3)=5\) à \(4\). Pour \(a_t=2^t-1\), on a \(a_2=3\)
+et \(a_3=7\). La valeur \(4\) n'est pas le terme suivant, donc cette
+inégalité ne montre pas que la suite quitte l'orbite de \(T\). Le bon
+témoin est \(T(3)=5\neq 7\). Pour tout entier \(x\ge 1\), le nombre de
+termes \(\le x\) est \(\lfloor\log_2(x+1)\rfloor\), et le rapport
+étudié vaut \(1\). Ce compte réfute l'inférence qui lirait un majorant
+de comptage comme l'égalité, pour une suite quelconque. Il ne réfute
+pas H16, qui demande une orbite de \(T\). X64 séparait déjà \(7\) et
+\(4\) pour les deux suites ; la phrase fausse était locale à ce cycle.
+
+### Dubickas, théorème 5
+
+Le PDF Cambridge, DOI `10.1017/S0017089508004655`, SHA-256
+`69d2adbc28a61873bfc95b15d57916329ac243da492ae166a454ddc63acb03bf`,
+10 pages, n'est pas redistribué. Le théorème 5 est lu, pas redémontré.
+La carte est \(U(x)=x/2\) si \(x\) est pair et \((3x+1)/2\) si \(x\) est
+impair, donc \(T\). Si \(x_n\to\infty\), et si \(X_n=x_n\bmod 2\), alors
+la complexité des facteurs \(P(X,n)\) du mot \(X\) vérifie
+\(P(X,n)>1{,}70951129\,n\) pour tout \(n\) assez grand. La preuve
+compare cette borne à \(\log 2/\log(3/2)\). La constante imprimée est
+strictement inférieure à \(1/\log_2(3/2)\), d'environ \(1{,}35\cdot
+10^{-9}\). Le corollaire 4 porte la même forme de borne sur l'autre
+carte \(x\mapsto\lceil 3x/2\rceil\), elle aussi pour les grands \(n\).
+Ce théorème ne nomme pas \(\log_2(n_t+1)/t\).
+
+### Équivalence (B35)
+
+Dans López–Stoll, arXiv:2101.12747v1, le HTML
+`https://arxiv.org/html/2101.12747v1` est lu pour le théorème 1, les
+affichages (14), (15) et (16), et la dernière phrase du §6. Le PDF de
+la même version, SHA-256
+`e4c5bccec262d8fdb001d7970dee56c347c03d789796c165e79a18dc2d584b9a`,
+51 pages, n'est pas redistribué ; sa couche texte n'a pas été extraite
+au-delà de la page 18. Le théorème 1 dit : si \(\zeta\in Q_{\mathrm{odd}}\)
+a une orbite infinie, alors
+\(\liminf_{\ell\to\infty}h/\ell=\ln 2/\ln 3\), où \(h\) est le nombre
+de chiffres \(1\) parmi les \(\ell\) premiers chiffres du vecteur de
+parité. Le HTML écrit ce liminf avec un trait sous le symbole. La
+carte du texte est celle du dépôt.
+
+Sur une orbite positive, les \(\ell\) premiers chiffres sont les
+parités de \(n_0,\ldots,n_{\ell-1}\). Leur nombre de uns est \(O(\ell)\),
+le nombre de pas impairs du cycle 022 §3. Donc
+\(\liminf h/\ell=\liminf O(t)/t=\liminf N^*(k)/k\). B29 dit que cette
+limite inférieure vaut \((\log_2 3)^{-1}=\ln 2/\ln 3\) si et seulement
+si \(\liminf\log_2(n_t+1)/t=0\). L'identité écrite par la revue est
+celle de ce paragraphe :
+\(\log_2(n_t+1)=\log_2(n_0+1)+\beta t-\delta E(t)+R(t)\). Elle n'est
+pas refaite. Sur le domaine des orbites positives non bornées,
+l'égalité (14) est donc H16, et réciproquement. Hors de ce domaine,
+(14) parle aussi des rationnels de dénominateur impair : B35 ne
+l'étend pas.
+
+La preuve du §6 n'est pas adoptée. Dans le cas où le liminf dépasse
+\(\ln 2/\ln 3\), elle conclut que la somme réelle n'est pas dans
+\(Q_{\mathrm{odd}}\), puis que le \(\Phi\) 2-adique est apériodique, par
+(15) et (16). Ces deux affichages identifient la réduction modulo
+\(2^\ell\) des sommes partielles réelles à la somme 2-adique. La
+convergence des mêmes termes ne justifie pas cette identification.
+Pour \(n\ge 1\), \(2^n/(1+2^n)\) dépasse \(1/2\) dans \(\mathbb R\), et
+sa valuation 2-adique vaut \(n\), car \(1+2^n\) est impair. C'est le
+témoin déjà noté. H16 n'est pas prouvée.
+
+Le contrôle des chaînes de `prior_art.md` vérifie la rédaction du
+fichier. Il ne voit pas qu'une densité de parité déjà extraite est
+H16. B35 est cette identification. Elle est un corollaire de B29.
+DIRECT COROLLARY. Aucune orbite divergente n'est exclue.
+
+Le script donne 11 lignes `PASS`. Le cycle 029 n'est pas ouvert.

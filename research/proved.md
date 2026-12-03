@@ -1123,8 +1123,22 @@ strictement inférieur à \(n\) si et seulement si \(t(n)<\infty\). La
 montée d'un circuit issu de \(x\) reste \(\ge x\), et la descente est
 strictement décroissante jusqu'à \(S(x)\). Le point \(1\) a
 \(t(1)=\infty\). Aucune des deux phrases n'est démontrée. Aucune orbite
-divergente n'est exclue. DIRECT COROLLARY. Le script du cycle 028 donne
-9 lignes `PASS`.
+divergente n'est exclue. DIRECT COROLLARY. La revue `6162901975` confirme cet énoncé. Le
+minimum d'un circuit est le minimum de ses deux extrémités. Le script
+compare maintenant l'état parcouru à \(2^i(y_i+1)=3^i(x+1)\). Il donne
+11 lignes `PASS`.
+
+**B35 — (14) sur les entiers positifs est H16** (PROUVÉ, corollaire de
+B29, cycle 028 §7). Pour une orbite positive, le nombre de uns parmi
+les \(\ell\) premiers chiffres du vecteur de parité est \(O(\ell)\).
+Donc \(\liminf h/\ell=\liminf N^*(k)/k\). Par B29, cette limite
+inférieure vaut \(\ln 2/\ln 3\) si et seulement si
+\(\liminf\log_2(n_t+1)/t=0\). Le théorème 1 de López–Stoll, équation
+(14), lu sur le HTML arXiv v1, annonce l'égalité pour toute orbite
+infinie de \(Q_{\mathrm{odd}}\). Sur les orbites positives non bornées,
+l'annonce est donc H16. La preuve du §6 n'est pas adoptée : (15) et
+(16) identifient la somme réelle et la somme 2-adique. H16 n'est pas
+prouvée. Aucune orbite divergente n'est exclue. DIRECT COROLLARY.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

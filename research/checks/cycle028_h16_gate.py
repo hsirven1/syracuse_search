@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Contrôles du cycle 028.
+"""Contrôles du cycle 028, après la revue 6162901975.
 
-Les phrases déjà extraites ne sont pas l'égalité de H16. Le témoin
-2^t-1 a un liminf strictement positif et un compte logarithmique.
-Le lemme de circuit est contrôlé sur les impairs jusqu'à 4000 : ce
-contrôle n'est pas la preuve de B34.
+Le témoin 2^t-1 a le successeur 7, pas 4. Le lemme de circuit compare
+l'état parcouru à 2^i(y_i+1)=3^i(x+1). Ce contrôle n'est pas la preuve
+de B34, ni celle de H16.
 
 Usage : python3 research/checks/cycle028_h16_gate.py
 """
@@ -71,7 +70,8 @@ def passes() -> list[str]:
         r"\ln 2/\ln 3\le\liminf\kappa_n/n",
         r"\liminf \kappa_n/n\ge\ln2/\ln3",
         "L'énoncé général reste non vérifié",
-        r"$p(L)>1{,}70951129\,L$",
+        r"P(X,n)>1{,}70951129\,n",
+        "assez grand",
         "Le §1.2 ne considère pas les suites non bornées",
         "le corps n'est pas obtenu",
     ]
@@ -104,44 +104,57 @@ def passes() -> list[str]:
         out.append(f"FAIL constante {inv} {ratio}")
 
     slope = 1 / math.log2(1.5)
-    if 1.709511 < slope < 1.709512 and abs(slope - inv) > 1:
+    printed = 1.70951129
+    if (
+        1.709511 < slope < 1.709512
+        and abs(slope - inv) > 1
+        and printed < slope < printed + 1e-8
+    ):
         out.append(
-            "PASS pente de Dubickas : 1/log2(3/2) vaut "
-            f"{slope:.8f}, distincte de (log2 3)^{{-1}}"
+            "PASS pente de Dubickas : 1.70951129 < 1/log2(3/2) = "
+            f"{slope:.12f}, distincte de (log2 3)^{{-1}}"
         )
     else:
         out.append(f"FAIL pente {slope}")
 
-    # 2^t-1 croît exponentiellement et reste de compte logarithmique.
+    # 2^t-1 : le successeur de a_2=3 est a_3=7, pas 4.
     witness_ok = True
     for t in range(1, 41):
         a = 2**t - 1
-        if a + 1 != 2**t:
+        if a + 1 != 2**t or math.log2(a + 1) != t:
             witness_ok = False
     count_ok = True
-    for k in range(1, 31):
-        x = 2**k
-        terms = [2**t - 1 for t in range(1, 80) if 2**t - 1 <= x]
-        if terms != [2**t - 1 for t in range(1, k + 1)]:
+    for x in range(1, 257):
+        terms = [t for t in range(1, 20) if 2**t - 1 <= x]
+        if terms != list(range(1, math.floor(math.log2(x + 1)) + 1)):
             count_ok = False
-    if witness_ok and count_ok and T(3) == 5 and T(3) != 4:
+    if (
+        witness_ok
+        and count_ok
+        and T(3) == 5
+        and 2**2 - 1 == 3
+        and 2**3 - 1 == 7
+        and T(3) != 7
+    ):
         out.append(
-            "PASS 2^t-1 : log2(a_t+1)/t=1, compte logarithmique, et T(3)=5 n'est pas 4"
+            "PASS 2^t-1 : rapport 1, compte floor(log2(x+1)), et T(3)=5 n'est pas 7"
         )
     else:
         out.append("FAIL témoin 2^t-1")
+
+    # 2^n/(1+2^n) : valuation n, et valeur réelle > 1/2.
+    padic_ok = all((1 + 2**n) % 2 == 1 and 2 * 2**n > 1 + 2**n for n in range(1, 41))
+    if padic_ok:
+        out.append(
+            "PASS 2^n/(1+2^n) : valuation 2-adique n, et la valeur réelle dépasse 1/2"
+        )
+    else:
+        out.append("FAIL témoin réel et 2-adique")
 
     # Identité de montée et lemme de circuit, pour chaque impair jusqu'à 4000.
     lemma_ok = True
     ascent_ok = True
     for n in range(1, 4001, 2):
-        k = v2(n + 1)
-        for i in range(k + 1):
-            if 3**i * (n + 1) != (3**i * (n + 1) // 2**i) * 2**i:
-                ascent_ok = False
-                break
-        if not ascent_ok:
-            break
         x = n
         dropped = False
         for _ in range(10000):
@@ -151,6 +164,12 @@ def passes() -> list[str]:
                 break
             first_even = next(i for i, term in enumerate(terms) if term % 2 == 0)
             ascent = terms[:first_even]
+            for i, term in enumerate(terms[: first_even + 1]):
+                if (term + 1) * 2**i != 3**i * (x + 1):
+                    ascent_ok = False
+                    break
+            if not ascent_ok:
+                break
             if any(term < x for term in ascent):
                 ascent_ok = False
                 break
@@ -168,7 +187,7 @@ def passes() -> list[str]:
             break
     if lemma_ok and ascent_ok and S(1) == 1 and T(1) == 2 and T(2) == 1:
         out.append(
-            "PASS lemme : pour chaque impair n≤4000, la montée reste ≥ son départ, et la première valeur < n force l'extrémité impaire < n"
+            "PASS lemme : pour chaque impair n≤4000, 2^i(y_i+1)=3^i(x+1) sur la montée parcourue, et la première valeur < n force l'extrémité impaire < n"
         )
         out.append("PASS S(1)=1, T(1)=2, T(2)=1, et 1 ne passe pas sous 1")
     else:
@@ -187,6 +206,23 @@ def passes() -> list[str]:
         out.append("PASS q=1 : u=5 donne n=75 et t=2")
     else:
         out.append("FAIL progression q=1")
+
+    # Sur l'orbite de 27, h(ℓ) est le nombre de pas impairs O(ℓ).
+    n = 27
+    odds = 0
+    align = True
+    for step in range(1, 71):
+        if n % 2:
+            odds += 1
+        n = T(n)
+        if step == 70 and n != 1:
+            align = False
+    if align and odds == 41 and T(27) == 41:
+        out.append(
+            "PASS préfixe de 27 : 41 états impairs parmi les 70 premiers, et T^70(27)=1"
+        )
+    else:
+        out.append(f"FAIL alignement {odds} {n}")
 
     return out
 
