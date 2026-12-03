@@ -1084,14 +1084,28 @@ Barina (2025) ne sont pas ouverts.
 **B33 — Le nombre de circuits n'est pas borné** (PROUVÉ, corollaire
 élémentaire, cycle 027). Pour un impair positif \(n\), \(S\) est le
 passage au premier impair du run suivant, et
-\(t(n)=\min\{t\ge 1:S^t(n)<n\}\). Si \(n>1\) et \(n\equiv 1\pmod 4\),
-alors \(k=1\) et \(t(n)=1\), par X40. Si \(n\equiv 11\pmod{16}\), le
-premier circuit monte. Pour chaque \(q\ge 1\), un résidu modulo
-\(2^{4+3(q-1)}\) force \(q\) circuits strictement ascendants, donc
-\(t\ge q+1\). La borne uniforme est fausse (X75). C'est le glissement
+\(t(n)=\min\{t\ge 1:S^t(n)<n\}\), avec la valeur \(+\infty\) si
+l'ensemble est vide. Si \(n>1\) et \(n\equiv 1\pmod 4\), alors \(k=1\)
+et \(t(n)=1\), par X40. Si \(n\equiv 11\pmod{16}\), le premier circuit
+monte. Pour chaque \(q\ge 1\), les \(q\) premiers départs de circuit
+sont congrus à \(11\) modulo \(16\) si et seulement si
+\(n\equiv -5\pmod{2^{3q+1}}\). Sur cette classe, \(S^j(n)>n\) pour
+\(1\le j\le q\), donc \(t(n)\ge q+1\). Si de plus \(u>0\) et
+\(3^{2q+1}u\equiv 7\pmod{2^{q+2}}\), le départ
+\(n=2^{3q+1}u-5\) satisfait \(t(n)=q+1\). La borne uniforme est fausse,
+y compris parmi les temps finis (X75). La finitude de \(t(n)\) pour
+tout impair \(n>1\) reste ouverte. C'est le glissement
 \(n\equiv 3\pmod 4\), du même type que le cylindre d'A3. Sur les
-exemples d'A3, \(t=1\). Aucune formule close du résidu n'est écrite.
-Aucune trajectoire hors du cylindre n'est exclue. DIRECT COROLLARY.
+exemples d'A3, \(t=1\). Aucune trajectoire hors du cylindre n'est
+exclue. DIRECT COROLLARY.
+
+Revue indépendante `6162683641` (PR #27, SHA
+`6d860e0d3ea49e7ae02ea5969f6d76f45f26a344`) : le relèvement, le cas
+\(1\pmod 4\) et le segment de B15 sont confirmés. La convention
+\(t=+\infty\) manquait dans cet énoncé ; elle est celle du cycle 027
+§1. Le résidu du cylindre est \(-5\). La progression ci-dessus donne
+le temps fini \(q+1\). Le théorème 1.2 de Terras, cité par la revue,
+n'est pas rouvert. Le script donne 10 lignes `PASS`.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

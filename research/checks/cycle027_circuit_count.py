@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Contrôles du cycle 027.
 
-La borne uniforme sur le nombre de circuits est fausse. Ces contrôles
-ne sont pas la preuve. Ils vérifient le pas 11 mod 16, le relèvement
-de la classe, le temps t=1 sur 1 mod 4, et t=1 sur les exemples d'A3.
+La borne uniforme sur le nombre de circuits est fausse, y compris
+parmi les temps finis. Ces contrôles ne sont pas la preuve. Ils
+vérifient le pas 11 mod 16, le résidu -5, la progression de temps
+q+1, le mot de parités, le temps t=1 sur 1 mod 4, et t=1 sur A3.
 
 Usage : python3 research/checks/cycle027_circuit_count.py
 """
@@ -143,22 +144,143 @@ def passes() -> list[str]:
     # mais le temps de circuits reste petit sur ce segment.
     b15_above = True
     b15_t = []
+    b15_val = True
+    for k in range(1, 31):
+        if v2(5 * 3**k - 1) != (1 if k % 2 else 2):
+            b15_val = False
+            break
     for k in range(3, 12):
         n = 5 * 2**k - 1
         if S(n) <= n:
             b15_above = False
             break
         b15_t.append(t_circuit(n))
-    if b15_above and max(b15_t) < 12 and b15_t[2] == t_circuit(159):
+    if (
+        b15_above
+        and b15_val
+        and max(b15_t) < 12
+        and b15_t[2] == t_circuit(159)
+    ):
         out.append(
             "PASS 5·2^k-1, 3≤k≤11 : S(n)>n et t reste ≤"
-            f"{max(b15_t)} sur ce segment"
+            f"{max(b15_t)} ; v_2(5·3^k-1) vaut 1 ou 2 pour 1≤k≤30"
         )
 
     # Le témoin 27 est dans la classe, et sa première descente de circuit
     # n'est pas le premier pas accéléré.
     if 27 % 16 == 11 and S(27) == 31 and t_circuit(27) == 15:
         out.append("PASS 27≡11 mod 16, S(27)=31, t(27)=15")
+
+    # Le résidu du relèvement est -5. Le représentant positif construit
+    # par le script coïncide avec 2^{3q+1}-5.
+    residue_ok = True
+    residue = 11
+    residue_mod = 16
+    for q in range(1, 13):
+        if residue != residue_mod - 5 or v2(residue + 5) != 3 * q + 1:
+            residue_ok = False
+            break
+        image = residue
+        for _ in range(q):
+            image = (9 * image + 5) // 8
+        delta = (11 - image) % 16
+        if delta % 2:
+            residue_ok = False
+            break
+        step = (delta // 2) % 8
+        residue = residue + residue_mod * step
+        residue_mod *= 8
+    if residue_ok and (2 ** 7 - 5) == 123:
+        out.append(
+            "PASS résidu : pour 1≤q≤12, le représentant vaut 2^{3q+1}-5"
+        )
+
+    # Temps fini exact q+1 sur la progression de la revue 6162683641.
+    finite_ok = True
+    finite_seen = []
+    for q in range(1, 33):
+        mod_u = 2 ** (q + 2)
+        unit = pow(3, 2 * q + 1, mod_u)
+        u0 = (7 * pow(unit, -1, mod_u)) % mod_u
+        if u0 % 2 == 0:
+            finite_ok = False
+            break
+        for extra in range(4):
+            u = u0 + extra * mod_u
+            n = 2 ** (3 * q + 1) * u - 5
+            x = n
+            for _ in range(q):
+                if x % 16 != 11:
+                    finite_ok = False
+                    break
+                nxt = (9 * x + 5) // 8
+                if nxt != S(x) or nxt <= n:
+                    finite_ok = False
+                    break
+                x = nxt
+            if not finite_ok:
+                break
+            if x % 4 != 1 or S(x) >= n or t_circuit(n) != q + 1:
+                finite_ok = False
+                break
+            if S(x) * 2 ** (q + 3) >= 6 * 9**q * u:
+                finite_ok = False
+                break
+        if not finite_ok:
+            break
+        if q in (1, 2, 8):
+            finite_seen.append((q, 2 ** (3 * q + 1) * u0 - 5))
+    if finite_ok and finite_seen[0] == (1, 75) and t_circuit(75) == 2:
+        out.append(
+            "PASS progression : 1≤q≤32, quatre départs, t(n)=q+1 ; t(75)=2"
+        )
+
+    # Un seul résidu impair réalise les q départs 11 mod 16.
+    unique_ok = True
+    for q in range(1, 7):
+        modulus = 2 ** (3 * q + 1)
+        found = []
+        for r in range(1, modulus, 2):
+            x = r
+            good = True
+            for _ in range(q):
+                if x % 16 != 11:
+                    good = False
+                    break
+                x = S(x)
+            if good:
+                found.append(r)
+        if found != [modulus - 5]:
+            unique_ok = False
+            break
+    if unique_ok:
+        out.append(
+            "PASS unicité : pour 1≤q≤6, le seul résidu impair est -5"
+        )
+
+    # Mot de parités (110)^q 1, lu sur T, pour le premier départ de chaque q.
+    def T(n: int) -> int:
+        if n % 2 == 0:
+            return n // 2
+        return (3 * n + 1) // 2
+
+    word_ok = True
+    for q in range(1, 9):
+        mod_u = 2 ** (q + 2)
+        u0 = (7 * pow(pow(3, 2 * q + 1, mod_u), -1, mod_u)) % mod_u
+        n = 2 ** (3 * q + 1) * u0 - 5
+        bits = []
+        x = n
+        for _ in range(3 * q + 1):
+            bits.append(1 if x % 2 else 0)
+            x = T(x)
+        if bits != [1, 1, 0] * q + [1]:
+            word_ok = False
+            break
+    if word_ok:
+        out.append(
+            "PASS mot (110)^q 1 de longueur 3q+1, pour 1≤q≤8, lu sur T"
+        )
 
     return out
 
@@ -167,8 +289,8 @@ def main() -> None:
     rows = passes()
     for row in rows:
         print(row)
-    if len(rows) != 6 or any(not row.startswith("PASS") for row in rows):
-        raise SystemExit(f"attendu 6 PASS, obtenu {rows}")
+    if len(rows) != 10 or any(not row.startswith("PASS") for row in rows):
+        raise SystemExit(f"attendu 10 PASS, obtenu {rows}")
 
 
 if __name__ == "__main__":

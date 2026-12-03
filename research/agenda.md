@@ -10,12 +10,14 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162585788` confirme B32 et X74. Aucune correction du
-cycle 026 n'est en attente. Le cycle 027 est écrit. Il attend sa
-relecture indépendante. Ne pas ouvrir le cycle 028 avant cette
-relecture. Au 3 décembre 2026, le cycle 023, commit `da8b0ba` à
-00:12:39 UTC, est encore dans la fenêtre. Les cycles 024 à 027 sont
-les quatre suivants. La fenêtre ne lève pas l'attente de relecture.
+La revue `6162683641` confirme le relèvement du cycle 027 et demande
+le temps fini. Le correctif est écrit : \(t=+\infty\) si l'ensemble
+est vide, le résidu est \(-5\), et une progression a le temps
+\(t=q+1\). Il attend sa relecture indépendante. Ne pas ouvrir le
+cycle 028 avant cette relecture. Au 3 décembre 2026, le cycle 023,
+commit `da8b0ba` à 00:12:39 UTC, est encore dans la fenêtre. Les
+cycles 024 à 027 sont les quatre suivants. La fenêtre ne lève pas
+l'attente de relecture.
 
 ## 1. [B] H16, porte sur les pages déjà lues — PROCHAINE QUESTION (cycle 028), non entamée
 H16 demande \(\liminf\log_2(n_t+1)/t=0\) pour une orbite positive non
@@ -25,9 +27,9 @@ et les PDF déjà empreintés. Si l'une de ces pages énonce la borne
 supérieure pour toute orbite divergente positive, classer ALREADY
 KNOWN. Sinon, enregistrer PRIOR ART UNVERIFIED et ne pas tenter de
 preuve. Ne pas rouvrir le fac-similé du Monthly, Chamberland, Tao,
-Korec, Everett, Steiner, ni le cylindre du cycle 027. Ne pas écrire
-la formule du résidu \(a_q\). Ne pas ouvrir ce cycle avant la fin du
-blocage ci-dessus.
+Korec, Everett, Steiner, Terras, ni le cylindre du cycle 027. Le
+résidu de ce cylindre est déjà \(-5\). Ne pas ouvrir ce cycle avant
+la fin du blocage ci-dessus.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -38,6 +40,18 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 027 (3 déc. 2026, revue `6162683641`) : le
+  relèvement, le cas \(n\equiv 1\pmod 4\) et le segment de B15 sont
+  confirmés. La convention \(t=+\infty\) est reprise dans B33. Les
+  \(q\) départs congrus à \(11\) modulo \(16\) sont la classe
+  \(n\equiv -5\pmod{2^{3q+1}}\). Si
+  \(3^{2q+1}u\equiv 7\pmod{2^{q+2}}\) et \(n=2^{3q+1}u-5\), alors
+  \(t(n)=q+1\). La borne uniforme est fausse parmi les temps finis
+  (X75). La finitude pour tout impair \(n>1\) reste ouverte. Le
+  théorème 1.2 de Terras n'est pas rouvert. DIRECT COROLLARY.
+  Aucune trajectoire hors du cylindre n'est exclue. Le script donne
+  10 lignes `PASS`. Le cycle 028 n'est pas ouvert.
+  [cycle-027](cycles/cycle-027.md)
 - Cycle 027 (3 déc. 2026) : la revue `6162585788` confirme B32 et
   X74. Aucune correction. L'argument proposé pour l'exposant \(\ell\)
   n'est pas adopté. Le nombre de circuits avant la première descente

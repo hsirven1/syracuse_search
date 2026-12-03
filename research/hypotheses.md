@@ -366,10 +366,12 @@ l'exposant \(\ell\) n'est pas adopté.
 
 ## H19 — Nombre uniforme de circuits avant la première descente (axe A) — FERMÉ (B33, X75)
 Pour un impair \(n>1\), \(t(n)\) est le plus petit \(t\ge 1\) tel que
-le \(t\)-ième départ de run soit strictement inférieur à \(n\). Ce
-temps vaut \(1\) sur tout \(n\equiv 1\pmod 4\), \(n>1\). Il est non
-borné sur \(n\equiv 11\pmod{16}\), par un relèvement de cylindres.
-C'est le glissement des \(n\equiv 3\pmod 4\), du même type qu'A3.
-Aucune formule close du résidu n'est écrite. Aucune orbite divergente
-n'est exclue. Ne pas raffiner cette classe et ne pas en écrire la
-formule.
+le \(t\)-ième départ de run soit strictement inférieur à \(n\), et
+\(+\infty\) si cet ensemble est vide. Ce temps vaut \(1\) sur tout
+\(n\equiv 1\pmod 4\), \(n>1\). Sur \(n\equiv -5\pmod{2^{3q+1}}\), il
+vaut au moins \(q+1\). La progression \(n=2^{3q+1}u-5\) liée à
+\(3^{2q+1}u\equiv 7\pmod{2^{q+2}}\) a le temps fini \(q+1\). C'est le
+glissement des \(n\equiv 3\pmod 4\), du même type qu'A3. La finitude
+pour tout impair \(n>1\) reste ouverte. Aucune orbite divergente n'est
+exclue. Ne pas raffiner cette classe, et ne pas chercher une formule
+de \(t\) hors de cette progression.
