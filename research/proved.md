@@ -1136,9 +1136,18 @@ inférieure vaut \(\ln 2/\ln 3\) si et seulement si
 \(\liminf\log_2(n_t+1)/t=0\). Le théorème 1 de López–Stoll, équation
 (14), lu sur le HTML arXiv v1, annonce l'égalité pour toute orbite
 infinie de \(Q_{\mathrm{odd}}\). Sur les orbites positives non bornées,
-l'annonce est donc H16. La preuve du §6 n'est pas adoptée : (15) et
-(16) identifient la somme réelle et la somme 2-adique. H16 n'est pas
-prouvée. Aucune orbite divergente n'est exclue. DIRECT COROLLARY.
+l'annonce est donc H16. Ici \(O(k)\) compte les indices
+\(0,\ldots,k-1\), et \(N^*(k)=O(k+1)\), donc l'écart vaut \(0\) ou
+\(1\). Le passage aux limites inférieures est inchangé. La preuve du §6 n'est
+pas adoptée. (15) et (16) définissent \(\Phi(v)\) par les résidus des
+sommes partielles : après un préfixe de longueur \(\ell\), la queue
+est divisible par \(2^\ell\) dans \(\mathbb Z_2\). La phrase qui suit
+(15), reprise au dernier paragraphe du §6, déduit l'apériodicité
+2-adique de l'irrationalité réelle. Cette inférence générale est
+fausse (X77) et ne réfute pas le théorème 1. H16 n'est pas prouvée.
+Aucune orbite divergente n'est exclue. DIRECT COROLLARY. La revue
+`6162974590` confirme l'équivalence sur les entiers positifs non
+bornés. Le script donne 14 lignes `PASS`.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

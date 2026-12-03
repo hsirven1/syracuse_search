@@ -334,9 +334,13 @@ Cette phrase ne classe pas le chapitre. Hors des textes lus,
 l'antériorité d'une preuve vérifiée reste non établie. Le cycle 028
 lit (14) : López–Stoll annoncent l'égalité de la densité de parité
 pour toute orbite infinie de \(Q_{\mathrm{odd}}\). Sur une orbite
-positive non bornée, cette égalité est H16 (B35). La preuve du §6
-n'est pas adoptée, à cause de (15) et (16). H16 reste une conséquence
-annoncée, à preuve non vérifiée. Le témoin \(2^t-1\) se sépare de
+positive non bornée, cette égalité est H16 (B35). La revue
+`6162974590` confirme cette équivalence. (15) et (16) définissent
+\(\Phi(v)\) par les résidus : la queue après un préfixe de longueur
+\(\ell\) est divisible par \(2^\ell\). La phrase qui suit (15) n'est
+pas adoptée. L'inférence générale qu'elle énonce est fausse (X77) et
+ne réfute pas le théorème 1. H16 reste une conséquence annoncée, à
+preuve non vérifiée. Le témoin \(2^t-1\) se sépare de
 l'orbite par \(T(3)=5\neq 7\) (X76). Le corps de Chamberland 2010
 reste non obtenu. La bibliographie arXiv `math/0309224` reste lue
 pour l'entrée 53 seulement. Ne pas tenter de preuve, et ne pas tenir

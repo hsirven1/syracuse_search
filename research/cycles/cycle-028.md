@@ -12,9 +12,13 @@ teste pas la suite \(2^t-1\) (X76). Le théorème 1 de López–Stoll,
 équation (14), lu sur le HTML v1, annonce
 \(\liminf h/\ell=\ln 2/\ln 3\) pour toute trajectoire divergente de
 \(Q_{\mathrm{odd}}\). Sur une orbite positive non bornée, cette
-égalité est H16 (B35). La preuve du §6 n'est pas adoptée. H16 reste
-une conséquence annoncée, à preuve non vérifiée. Aucune preuve n'est
-tentée. Aucune orbite divergente n'est exclue.
+égalité est H16 (B35). La revue `6162974590` confirme cette
+équivalence, X76, Dubickas et B34. (15) et (16) définissent
+\(\Phi(v)\) par les résidus. La phrase qui suit (15) n'est pas
+adoptée : l'inférence générale est fausse (X77) et ne réfute pas le
+théorème 1. H16 reste une conséquence annoncée, à preuve non
+vérifiée. Aucune preuve n'est tentée. Aucune orbite divergente n'est
+exclue.
 
 ## 0. Revue traitée
 
@@ -209,7 +213,8 @@ vérifiée (B35). B29, B6 et X64 sont inchangés dans leur énoncé. B33 est
 inchangé dans son énoncé de non-bornitude. B34 est confirmé par la
 revue `6162901975`. Les cycles 024 à 027 ne sont pas réécrits.
 
-Le script donne 11 lignes `PASS`.
+Le script, avant la revue `6162974590`, donnait 11 lignes `PASS`.
+Le compte actuel est au §8.
 
 ## 6. Prochaine question
 
@@ -226,7 +231,7 @@ non. Si le fichier obtenu n'a pas cette empreinte, le consigner et ne
 pas deviner. Ne pas tenter de preuve. Ne pas adopter le §6 de
 López–Stoll. Ne pas rouvrir le fac-similé du Monthly, Chamberland,
 Tao, Korec, Everett, Steiner, Terras, ni le cylindre du cycle 027. Ne
-pas ouvrir le cycle 029 avant la relecture indépendante du §7.
+pas ouvrir le cycle 029 avant la relecture indépendante du §8.
 
 ## 7. Revue `6162901975`
 
@@ -296,19 +301,127 @@ l'égalité (14) est donc H16, et réciproquement. Hors de ce domaine,
 (14) parle aussi des rationnels de dénominateur impair : B35 ne
 l'étend pas.
 
-La preuve du §6 n'est pas adoptée. Dans le cas où le liminf dépasse
-\(\ln 2/\ln 3\), elle conclut que la somme réelle n'est pas dans
-\(Q_{\mathrm{odd}}\), puis que le \(\Phi\) 2-adique est apériodique, par
-(15) et (16). Ces deux affichages identifient la réduction modulo
-\(2^\ell\) des sommes partielles réelles à la somme 2-adique. La
-convergence des mêmes termes ne justifie pas cette identification.
-Pour \(n\ge 1\), \(2^n/(1+2^n)\) dépasse \(1/2\) dans \(\mathbb R\), et
-sa valuation 2-adique vaut \(n\), car \(1+2^n\) est impair. C'est le
-témoin déjà noté. H16 n'est pas prouvée.
+La preuve du §6 n'est pas adoptée. Le premier texte de ce paragraphe
+disait que la convergence des mêmes termes ne justifie pas
+l'identification des résidus modulo \(2^\ell\) à la somme 2-adique.
+La revue `6162974590` corrige ce point au §8 : ces résidus définissent
+\(\Phi(v)\). Le pas non justifié est la phrase qui suit (15). Pour
+\(n\ge 1\), \(2^n/(1+2^n)\) dépasse \(1/2\) dans \(\mathbb R\), et sa
+valuation 2-adique vaut \(n\), car \(1+2^n\) est impair. Ce témoin
+sépare les deux limites. Il ne porte pas sur les résidus d'un mot.
+H16 n'est pas prouvée.
 
 Le contrôle des chaînes de `prior_art.md` vérifie la rédaction du
 fichier. Il ne voit pas qu'une densité de parité déjà extraite est
 H16. B35 est cette identification. Elle est un corollaire de B29.
 DIRECT COROLLARY. Aucune orbite divergente n'est exclue.
 
-Le script donne 11 lignes `PASS`. Le cycle 029 n'est pas ouvert.
+Le script donnait alors 11 lignes `PASS`. Le cycle 029 n'est pas ouvert.
+
+## 8. Revue `6162974590`
+
+La revue porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW` et le SHA
+`bf17b3e6db65436f2db266632183279b7bc99159`, tête de la PR #27 au moment
+de cette relecture. Elle confirme B35 sur le domaine des entiers
+positifs non bornés. Le \(h\) de (14) compte les uns aux indices
+\(0,\ldots,\ell-1\), donc \(h=O(\ell)\). La définition lue au cycle 022
+est \(N^*(k)=O(k+1)\), qui compte aussi l'indice \(k\). L'écart
+\(N^*(k)-O(k)\) vaut donc \(0\) ou \(1\), et
+\[
+\frac{N^*(k)}{k}=\frac{O(k+1)}{k+1}\cdot\frac{k+1}{k}.
+\]
+Les deux limites inférieures coïncident. L'identité du cycle 022 §3
+s'écrit aussi, pour chaque pas,
+\[
+\frac{n_{j+1}+1}{n_j+1}=\frac32
+\]
+si \(n_j\) est impair, et
+\[
+\frac{n_{j+1}+1}{n_j+1}=\frac12\Bigl(1+\frac1{n_j+1}\Bigr)
+\]
+si \(n_j\) est pair. Le produit donne
+\[
+\frac{\log_2(n_t+1)}{t}
+=\log_2(3)\frac{O(t)}{t}-1
++\frac{\log_2(n_0+1)+\sum_{j<t,\ n_j\text{ pair}}\log_2(1+1/(n_j+1))}{t}.
+\]
+Sur une orbite entière positive non bornée, aucun état ne se répète,
+sinon la suite serait périodique et bornée. Elle tend donc vers
+\(+\infty\). Le terme logarithmique tend vers \(0\), et sa moyenne
+aussi. Ainsi \(\liminf\log_2(n_t+1)/t=0\) si et seulement si
+\(\liminf O(t)/t=\ln 2/\ln 3\). C'est B35, restreinte à ce domaine.
+(14) parle aussi des rationnels de dénominateur impair : l'équivalence
+ne les couvre pas. Aucune correction de B35.
+
+X76 est confirmé : \(a_2=3\), \(a_3=7\) et \(T(3)=5\neq 7\). Le
+théorème 5 de Dubickas, déjà lu, borne la complexité des facteurs
+pour tout \(n\) assez grand. Cette hypothèse vaut sur le domaine de
+B35, et la conclusion n'est pas H16. B34 est confirmé : le minimum
+d'un circuit est le minimum de ses deux extrémités. Aucune correction
+de ces énoncés.
+
+### Le pas (15)–(16)
+
+Le HTML v1, déjà ouvert au §7, est relu pour (15), (16), la phrase
+qui suit (15) et le dernier paragraphe du §6. Le PDF n'est pas
+rouvert. La série est
+\(\Phi(v)=-\sum_{i\ge 0}2^{d_i}/3^{i+1}\), avec \(0\le d_0<d_1<\cdots\).
+Pour un préfixe de longueur \(\ell\), les termes retenus sont ceux
+dont l'indice \(d_i\) est \(<\ell\). Chaque terme ultérieur a
+\(d_i\ge\ell\), et \(3^{i+1}\) est impair, donc sa valuation 2-adique
+vaut au moins \(\ell\). La queue est divisible par \(2^\ell\) dans
+\(\mathbb Z_2\). Les sommes partielles sont des rationnels de
+dénominateur une puissance de \(3\), donc leurs résidus modulo
+\(2^\ell\) sont définis. Ils sont exactement les chiffres de
+\(\Phi(v)\). Les affichages (15) et (16) énoncent cette égalité. Elle
+est justifiée, que la série réelle converge ou non. Le préfixe
+\(100101\) du HTML donne \(-65/27\), et \(-65/27\equiv 45\pmod{64}\).
+
+La phrase qui suit (15) dit que, si la limite réelle est irrationnelle,
+alors cette limite inverse est un entier 2-adique apériodique, parce
+qu'un irrationnel n'admet pas de développement 2-adique ultimement
+périodique. Le dernier paragraphe du §6 reprend ce pas : lorsque le
+liminf dépasse \(\ln 2/\ln 3\), la limite réelle existe et n'est pas
+dans \(Q_{\mathrm{odd}}\), puis « (15) et (16) entraînent que le
+\(\Phi\) 2-adique est apériodique ». La congruence modulo \(2^\ell\)
+identifie \(\Phi(v)\) aux résidus. Elle n'identifie pas ces résidus au
+développement 2-adique de la limite réelle. Le témoin
+\(2^n/(1+2^n)\) séparait déjà les deux limites. Il ne montrait pas que
+les résidus échouent à définir \(\Phi(v)\).
+
+### Inférence générale (X77)
+
+Pour \(j\ge 2\), poser
+\[
+b_j=\Bigl(\frac23\Bigr)^j\Bigl(2-\Bigl\lfloor\Bigl(\frac32\Bigr)^j\sqrt 2\Bigr\rfloor\Bigr).
+\]
+L'entier \(\alpha_j\) de cette partie entière est le quotient de la
+racine carrée entière de \(2\cdot 3^{2j}\) par \(2^j\). Alors
+\(b_j=2^j(2-\alpha_j)/3^j\). Le dénominateur réduit est une puissance
+de \(3\), donc impair, et la valuation 2-adique est au moins \(j\).
+La suite tend vers \(0\) dans \(\mathbb Q_2\). L'entier \(0\) est
+périodique. L'encadrement de la partie entière donne
+\[
+2\Bigl(\frac23\Bigr)^j\le b_j+\sqrt 2<3\Bigl(\frac23\Bigr)^j.
+\]
+Le bord supérieur au rang \(j+1\) égale le bord inférieur au rang
+\(j\), car \(3(2/3)^{j+1}=2(2/3)^j\). L'écart positif décroît donc
+strictement et tend vers \(0\), d'où \(b_j\to-\sqrt 2\) dans
+\(\mathbb R\). Ce nombre est irrationnel : si \(\sqrt 2=p/q\) en
+termes premiers entre eux, alors \(p^2=2q^2\). Le carré d'un impair
+est impair, donc \(p=2r\), puis \(2r^2=q^2\), donc \(q\) est pair. Pour \(j=2\), \(\alpha_2=3\) et
+\(b_2=-4/9\), de valuation \(2\).
+
+Cette suite réfute l'inférence générale qui lirait, dans la seule
+convergence des mêmes termes, le caractère apériodique de la limite
+2-adique à partir de l'irrationalité réelle. Elle n'est pas une suite
+de sommes partielles d'un mot de parité. Elle ne réfute pas le
+théorème 1, ni H16. Le §6 n'est pas adopté. Aucune preuve de H16
+n'est tentée.
+
+Le contrôle des chaînes de `prior_art.md` vérifie la rédaction. Il
+exige maintenant la divisibilité par \(2^\ell\) et le témoin X77.
+B35 reste le corollaire de B29. DIRECT COROLLARY. Aucune orbite
+divergente n'est exclue.
+
+Le script donne 14 lignes `PASS`. Le cycle 029 n'est pas ouvert.

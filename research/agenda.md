@@ -10,14 +10,16 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162901975` confirme B34. Le §7 du cycle 028 corrige le
-successeur de \(2^t-1\) (X76), lit le quantificateur de Dubickas et
-identifie (14) à H16 sur les orbites positives non bornées (B35). La
-preuve de López–Stoll n'est pas adoptée. Ce correctif attend sa
-relecture indépendante. Ne pas ouvrir le cycle 029 avant cette
-relecture. Au 3 décembre 2026, le cycle 023, commit `da8b0ba` à
-00:12:39 UTC, est encore dans la fenêtre. Les cycles 024 à 028 sont
-les cinq suivants. La fenêtre ne lève pas l'attente de relecture.
+La revue `6162974590` confirme B35, X76, le théorème 5 de Dubickas et
+B34. Le §8 du cycle 028 précise que (15) et (16) définissent
+\(\Phi(v)\) par les résidus, et que la phrase qui suit (15) n'est pas
+justifiée (X77). H16 reste une conséquence annoncée, à preuve non
+vérifiée. Ce correctif attend sa relecture indépendante. Ne pas
+ouvrir le cycle 029 avant cette relecture. Ne pas tenter de preuve
+de H16 et ne pas adopter le §6. Au 3 décembre 2026, le cycle 023,
+commit `da8b0ba` à 00:12:39 UTC, est encore dans la fenêtre. Les
+cycles 024 à 028 sont les cinq suivants. La fenêtre ne lève pas
+l'attente de relecture.
 
 ## 1. [B] H16 dans la bibliographie annotée — PROCHAINE QUESTION (cycle 029), non entamée
 Le PDF arXiv `math/0309224`, empreinte
@@ -43,6 +45,17 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 028 (3 déc. 2026, revue `6162974590`) : B35,
+  X76, le théorème 5 de Dubickas et B34 sont confirmés.
+  \(N^*(k)-O(k)\) vaut \(0\) ou \(1\). (15) et (16) définissent
+  \(\Phi(v)\) : après un préfixe de longueur \(\ell\), la queue est
+  divisible par \(2^\ell\). La phrase qui suit (15), reprise au §6,
+  déduit l'apériodicité 2-adique de l'irrationalité réelle. Cette
+  inférence générale est fausse (X77). Pour \(j=2\), \(b_2=-4/9\).
+  Elle ne réfute pas le théorème 1. H16 reste une conséquence
+  annoncée, à preuve non vérifiée. Le script donne 14 lignes `PASS`.
+  Le cycle 029 n'est pas ouvert.
+  [cycle-028](cycles/cycle-028.md)
 - Correctif du cycle 028 (3 déc. 2026, revue `6162901975`) : B34 est
   confirmé. \(T(3)=5\neq 4\) ne teste pas \(2^t-1\) (X76) : le
   successeur de \(3\) dans cette suite est \(7\). Le théorème 5 de

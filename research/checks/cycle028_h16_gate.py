@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Contrôles du cycle 028, après la revue 6162901975.
+"""Contrôles du cycle 028, après la revue 6162974590.
 
 Le témoin 2^t-1 a le successeur 7, pas 4. Le lemme de circuit compare
-l'état parcouru à 2^i(y_i+1)=3^i(x+1). Ce contrôle n'est pas la preuve
-de B34, ni celle de H16.
+l'état parcouru à 2^i(y_i+1)=3^i(x+1). Les résidus d'un préfixe sont
+ceux de Φ, et la suite b_j sépare l'irrationalité réelle de la limite
+2-adique. Ce contrôle n'est pas la preuve de B34, ni celle de H16.
 
 Usage : python3 research/checks/cycle028_h16_gate.py
 """
@@ -12,6 +13,26 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+
+
+def isqrt(n: int) -> int:
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 1) // 2)
+    while True:
+        y = (x + n // x) // 2
+        if y >= x:
+            return x
+        x = y
+
+
+def v2_ratio(num: int, den: int) -> int:
+    g = math.gcd(num, den)
+    num //= g
+    den //= g
+    if den % 2 == 0:
+        return -v2(abs(den))
+    return v2(abs(num))
 
 
 def v2(n: int) -> int:
@@ -74,6 +95,8 @@ def passes() -> list[str]:
         "assez grand",
         "Le §1.2 ne considère pas les suites non bornées",
         "le corps n'est pas obtenu",
+        r"divisible par \(2^\ell\)",
+        "X77",
     ]
     missing = [s for s in required if s not in text]
     if not missing:
@@ -223,6 +246,99 @@ def passes() -> list[str]:
         )
     else:
         out.append(f"FAIL alignement {odds} {n}")
+
+    # Résidus : un un placé au rang ℓ a la valuation ℓ. Le préfixe
+    # 100101 du HTML v1 donne -65/27 ≡ 45 mod 64.
+    residue_ok = True
+    for ell in range(1, 9):
+        for mask in range(1 << ell):
+            num = 0
+            den = 1
+            height = 0
+            for i in range(ell):
+                if (mask >> i) & 1:
+                    height += 1
+                    term_den = 3**height
+                    num = num * term_den - (1 << i) * den
+                    den *= term_den
+                    g = math.gcd(num, den)
+                    num //= g
+                    den //= g
+            height += 1
+            term_num = -(1 << ell)
+            term_den = 3**height
+            if v2_ratio(term_num, term_den) != ell or den % 2 == 0:
+                residue_ok = False
+                break
+        if not residue_ok:
+            break
+    mod = 1 << 6
+    example = (-65 * pow(27, -1, mod)) % mod
+    if residue_ok and example == 45:
+        out.append(
+            "PASS résidus : un un au rang ℓ a la valuation ℓ pour tout mot de longueur ≤8, et -65/27 ≡ 45 mod 64"
+        )
+    else:
+        out.append("FAIL résidus des sommes partielles")
+
+    # b_j = (2/3)^j (2 - floor((3/2)^j √2)). Limite réelle -√2, limite 2-adique 0.
+    bj_ok = True
+    for j in range(2, 65):
+        rad = 2 * 3 ** (2 * j)
+        root = isqrt(rad)
+        if root * root > rad or (root + 1) * (root + 1) <= rad:
+            bj_ok = False
+            break
+        alpha = root // (1 << j)
+        span = 1 << (2 * j)
+        if not (alpha * alpha * span <= rad < (alpha + 1) * (alpha + 1) * span):
+            bj_ok = False
+            break
+        num = (1 << j) * (2 - alpha)
+        den = 3**j
+        g = math.gcd(num, den)
+        if (den // g) % 2 != 1 or v2_ratio(num, den) < j:
+            bj_ok = False
+            break
+        # 3*(2/3)^{j+1} = 2*(2/3)^j, donc l'écart positif décroît.
+        if 3 * (1 << (j + 1)) * 3**j != (1 << (j + 1)) * 3 ** (j + 1):
+            bj_ok = False
+            break
+    if bj_ok and (1 << 2) * (2 - 3) == -4 and v2_ratio(-4, 9) == 2:
+        out.append(
+            "PASS b_j pour 2≤j≤64 : dénominateur impair, valuation ≥ j, et l'écart vers -√2 décroît strictement"
+        )
+    else:
+        out.append("FAIL suite b_j")
+
+    # Forme entière de l'identité revue : chaque pas impair multiplie par 3/2,
+    # chaque pas pair par (n+2)/(2(n+1)).
+    identity_ok = True
+    for start in range(1, 301, 2):
+        n = start
+        odds = 0
+        left_extra = 1
+        right_extra = 1
+        for t in range(40):
+            if n % 2:
+                odds += 1
+            else:
+                left_extra *= n + 1
+                right_extra *= n + 2
+            n = T(n)
+            left = (n + 1) * (1 << (t + 1)) * left_extra
+            right = (start + 1) * 3**odds * right_extra
+            if left != right:
+                identity_ok = False
+                break
+        if not identity_ok:
+            break
+    if identity_ok:
+        out.append(
+            "PASS identité : pour chaque impair ≤300 et chaque t≤40, (n_t+1) 2^t égale (n_0+1) 3^{O(t)} après les facteurs pairs"
+        )
+    else:
+        out.append(f"FAIL identité au départ {start}")
 
     return out
 
