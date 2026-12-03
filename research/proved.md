@@ -913,6 +913,14 @@ la tranche \(2^k\le y<2^{k+1}\), l'échec est exactement
 reste ouverte. Les pages de Chamberland citées à nouveau ne sont pas
 ouvertes. Le cycle 023 n'est pas ouvert.
 
+Revue indépendante `6095403015` (PR #27, SHA
+`700968bf36ac156d6c33e2f998d493bd4765056c`) : X66, la suite
+\(t+\lceil(5/4)^t\rceil\) et B29 confirmés. Aucune correction du
+comptage. Pour \(k<0\), toute la tranche positive échoue ; le compte
+du cycle 022 reste à \(y\ge 64\). Le cycle 023 vient ensuite. Le
+chapitre AMS 2010 n'est pas obtenu. Le PDF de 2003 ne contient pas
+l'égalité. H16 reste ouverte.
+
 Revue indépendante `6094661090` (PR #27, SHA
 `2a62373e03faa22836505a759d7eebfc06f5be10`) : X47 confirmé. Aucune
 correction du cycle 017. Le cycle 018 vient ensuite.

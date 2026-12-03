@@ -10,31 +10,25 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-Le correctif du cycle 022, revue `6095375601` sur le SHA
-`33f8dc71f352494cefe5285a6652768de49e7ad9`, attend sa relecture
-indépendante. Ne pas ouvrir le cycle 023 avant cette relecture. Au
-début du cycle 022, après 03:01 UTC le 28 novembre 2026, les cycles
-013 à 021 étaient dans la fenêtre : neuf cycles. Le cycle 012, commit
-`41cced5`, du 27 novembre 2026 à 02:59:54 UTC, était sorti. Le plus
-ancien encore dans la fenêtre est le cycle 013, commit `9e26d12`, du
-27 novembre 2026 à 20:16:39 UTC. Ce correctif n'est pas un cycle. La
-fenêtre ne lève pas l'attente de relecture.
+Le cycle 023 attend sa relecture indépendante. Ne pas ouvrir le cycle
+024 avant cette relecture. Au 3 décembre 2026, le commit de cycle
+`6ab73385` du 28 novembre 2026 à 03:05:15 UTC et le correctif
+`700968bf` du même jour à 03:19:49 UTC sont sortis de la fenêtre. Ce
+cycle est le seul des vingt-quatre heures. La fenêtre ne lève pas
+l'attente de relecture.
 
-## 1. [C] Chamberland 2010, trajectoires divergentes — PROCHAINE QUESTION (cycle 023), non entamée
-Obtenir Marc Chamberland, « A \(3x+1\) survey: number theory and
-dynamical systems », dans Lagarias (éd.), *The Ultimate Challenge: the
-\(3x+1\) Problem*, AMS, 2010, pp. 57–78, et lire seulement les
-paragraphes sur les trajectoires divergentes et leur croissance. Si ce
-texte énonce déjà \(\liminf_k\log|T^{(k)}(n)|/k=0\) pour une
-trajectoire divergente, reclasser H16 comme déjà connue. S'il ne
-l'énonce pas, H16 reste PRIOR ART UNVERIFIED hors de (2.30)–(2.32).
-Si le chapitre n'est pas obtenu, le consigner comme non obtenu et ne pas en deviner le contenu.
-
-Ne pas rouvrir le nœud 9 de Lagarias, le théorème F, H1, la suite
-synthétique du cycle 021, Garcia–Tal, Heppner, \(61344/65\), l'ordre
-de \(3\), les cylindres, les progressions de raison fixe, H3,
-\(P(2)\), le signe moins, ni B27. Ne pas refaire la preuve de B29.
-Ne pas ouvrir ce cycle avant la fin du blocage ci-dessus.
+## 1. [B] Fac-similé du Monthly 1985, compte des orbites divergentes — PROCHAINE QUESTION (cycle 024), non entamée
+Obtenir Lagarias, *Amer. Math. Monthly* 92 (1985), 3–23, à l'URL citée
+par les revues `6095335839` et `6095375601`, et lire seulement le
+paragraphe qui borne les orbites divergentes ou qui affiche le compte
+des entiers de temps d'arrêt infini. Si ce paragraphe énonce
+\(\liminf\log_2(n_t+1)/t=0\), reclasser H16 comme déjà connue. S'il
+n'énonce qu'une inégalité ou un compte, H16 reste PRIOR ART UNVERIFIED
+hors des textes lus. Si le PDF n'est pas obtenu, le consigner et ne
+pas en deviner le contenu. Ne pas ouvrir un autre survey. Ne pas
+rouvrir le chapitre AMS manquant, le nœud 9, le texte de Chamberland
+2003, B29, X64, X65, X66, ni Garcia–Tal. Ne pas ouvrir ce cycle avant
+la fin du blocage ci-dessus.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -45,6 +39,13 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 023 (3 déc. 2026) : la revue `6095403015` confirme X66, la
+  suite \(t+\lceil(5/4)^t\rceil\) et B29. Aucune correction du
+  comptage. Pour \(k<0\), toute la tranche positive échoue ; le
+  comptage reste à \(k\ge 6\). Le chapitre AMS 2010, pp. 57–78, n'est
+  pas obtenu. Le PDF d'auteur cité est l'article de 2003. Ses phrases
+  nettes sur les trajectoires divergentes ne contiennent pas H16.
+  [cycle-023](cycles/cycle-023.md)
 - Correctif du cycle 022 (28 nov. 2026, revue `6095375601`) : X65, le
   témoin \(t+\lceil(5/4)^t\rceil\) et B29 sont confirmés. Le résumé
   faisait échouer \(y+1\le 2^{k+1}\) dès que \(y\) n'est pas entier.
