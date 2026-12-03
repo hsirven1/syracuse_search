@@ -2,10 +2,10 @@
 """Contrôles du cycle 026.
 
 Le scan de Steiner n'est pas dans le dépôt. Ces contrôles ne le relisent
-pas. Ils vérifient l'identité diophantienne au point (1, 1, 1), le fait
-que les deux exposants y coïncident, le témoin T(1)=2, et le circuit
-7 → 13, qui monte et ne boucle pas. Aucun de ces contrôles n'est la
-preuve du théorème 4.
+pas. Ils vérifient l'identité de montée, l'équation de fermeture d'exposant
+k, le point (1, 1, 1), les témoins 1 et 7, et deux paires où l'exposant
+affiché l ne peut pas remplacer k. La recherche jusqu'à 1024 n'est pas
+une preuve d'unicité.
 
 Usage : python3 research/checks/cycle026_steiner_scope.py
 """
@@ -48,15 +48,85 @@ def passes() -> list[str]:
     gap = 2 ** (k + ell) - 3**k
     if 0 < gap <= 2**ell - 1:
         out.append("PASS (3) tient en (1,1,1), avec égalité à droite")
-    if T(1) == 2 and T(2) == 1:
-        out.append("PASS T(1)=2 et T(2)=1")
+    if T(1) == 2 and T(2) == 1 and circuit(1) == (1, 1, 2, 1):
+        out.append("PASS T(1)=2, T(2)=1 et S(1)=1")
     ck, ch, cm, cn = circuit(7)
     if (ck, ch, cm, cn) == (3, 1, 26, 13) and cn > 7:
         out.append("PASS le circuit de 7 vaut 13, strictement au-dessus")
     if cn != 7:
         out.append("PASS le circuit de 7 n'est pas un cycle")
+    orbit = [7]
+    x = 7
+    for _ in range(4):
+        x = T(x)
+        orbit.append(x)
+    if orbit == [7, 11, 17, 26, 13] and cm + 1 == 27 == 3**ck * ch and 3**1 * ch == 3:
+        out.append("PASS l'orbite de 7 est 7,11,17,26,13 et m+1=3^k h")
     if (2 ** (2 + 1) - 3**2) * 1 != 2**1 - 1:
         out.append("PASS (2,1,1) ne résout pas l'équation de la preuve")
+    # (2, 3) : l'inégalité d'exposant l tient, (3) non, et 5 ne divise pas 7.
+    if 0 < 2**5 - 3**3 <= 2**3 - 1 and 2**5 - 3**2 > 2**3 - 1 and (2**3 - 1) % (2**5 - 3**3):
+        out.append("PASS (2,3) sépare l'exposant l de l'inégalité (3)")
+    # (3, 5) : 0 < 256-243=13 ≤ 31, tandis que 256-27=229 > 31.
+    if 0 < 2**8 - 3**5 <= 2**5 - 1 and 2**8 - 3**3 > 2**5 - 1 and (2**5 - 1) % (2**8 - 3**5):
+        out.append("PASS (3,5) sépare l'exposant l de l'inégalité (3)")
+
+    identity_ok = True
+    for n in range(1, 65536, 2):
+        kk = v2(n + 1)
+        hh = (n + 1) // 2**kk
+        x = n
+        for j in range(1, kk + 1):
+            x = T(x)
+            if x + 1 != 3**j * 2 ** (kk - j) * hh:
+                identity_ok = False
+                break
+            if (j < kk and x % 2 == 0) or (j == kk and x % 2 == 1):
+                identity_ok = False
+                break
+        if not identity_ok:
+            break
+        m = 3**kk * hh - 1
+        ee = v2(m)
+        s = m // 2**ee
+        if x != m or s % 2 == 0:
+            identity_ok = False
+            break
+        eq = (2 ** (kk + ee) - 3**kk) * hh == 2**ee - 1
+        if (s == n) != eq:
+            identity_ok = False
+            break
+    if identity_ok:
+        out.append("PASS l'identité et l'équation de fermeture tiennent pour les impairs jusqu'à 65535")
+
+    k_ineq = []
+    k_sol = []
+    l_ineq = []
+    l_sol = []
+    coeffs_odd = True
+    for ell in range(1, 1025):
+        rhs = 2**ell - 1
+        for kk in range(1, 1025):
+            d = 2 ** (kk + ell) - 3**kk
+            if d % 2 == 0:
+                coeffs_odd = False
+            if 0 < d <= rhs:
+                k_ineq.append((kk, ell))
+                if rhs % d == 0:
+                    k_sol.append((kk, ell, rhs // d))
+            d2 = 2 ** (kk + ell) - 3**ell
+            if 0 < d2 <= rhs:
+                l_ineq.append((kk, ell))
+                if rhs % d2 == 0:
+                    l_sol.append((kk, ell, rhs // d2))
+    if (
+        coeffs_odd
+        and k_ineq == [(1, 1)]
+        and k_sol == [(1, 1, 1)]
+        and l_sol == [(1, 1, 1)]
+        and l_ineq == [(1, 1), (2, 3), (3, 5)]
+    ):
+        out.append("PASS jusqu'à 1024, (3) et les deux équations ne donnent que (1,1,1), hors les deux paires")
     return out
 
 
@@ -64,8 +134,8 @@ def main() -> None:
     rows = passes()
     for row in rows:
         print(row)
-    if len(rows) != 8 or any(not row.startswith("PASS") for row in rows):
-        raise SystemExit(f"attendu 8 PASS, obtenu {rows}")
+    if len(rows) != 13 or any(not row.startswith("PASS") for row in rows):
+        raise SystemExit(f"attendu 13 PASS, obtenu {rows}")
 
 
 if __name__ == "__main__":

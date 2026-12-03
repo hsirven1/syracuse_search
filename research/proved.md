@@ -1021,17 +1021,34 @@ confirmés. Aucune correction. Les deux précisions proposées ne sont
 pas adoptées. Le majorant de Hoeffding n'est pas substitué à \(49\).
 
 **B32 — Steiner exclut un circuit qui boucle** (PROVED VIA PUBLISHED
-THEOREM, cycle 026). Le théorème 4, lu, dit que la seule solution de
-l'équation (2) en entiers positifs est \(k=\ell=h=1\). La phrase
-finale dit que (3) et (2) n'ont pas d'autre solution positive que
-\((1,1,1)\), donc qu'aucun circuit sous \(f\) n'est un cycle. La
-preuve, le lemme de Baker et la table ne sont pas reproduits.
-L'affichage de (2) porte l'exposant \(\ell\) sur le \(3\) ; la preuve
-écrit \(k\). Au point \((1,1,1)\) les deux coïncident, avec \(n=1\) et
-\(m=2\). La carte imprimée fixe \(f(1)=1\). La carte \(T\) du dépôt
-envoie \(1\) sur \(2\) (X73). Le circuit de \(7\) vaut \(13>7\). Aucune
-trajectoire non bornée n'est exclue. ALREADY KNOWN. NO-GO pour
-redémontrer le théorème 4.
+THEOREM pour la phrase finale lue sur le scan ; l'identité de
+fermeture est élémentaire, cycle 026 §8). Pour un impair positif \(n\),
+\(k=v_2(n+1)\), \(h=(n+1)/2^k\) et \(m=3^k h-1\), le premier terme pair
+de \(T\) est \(m\), et \(S(n)=m/2^{v_2(m)}\). On a \(S(n)=n\) si et
+seulement si \((2^{k+\ell}-3^k)h=2^\ell-1\). L'inégalité (3),
+\(0<2^{k+\ell}-3^k\le 2^\ell-1\), est nécessaire et ne fournit pas \(h\)
+sans la divisibilité. Cette identité ne prouve pas l'unicité.
+\(S(1)=1\) code \(1\to 2\to 1\). Pour \(7\), \(S(7)=13>7\) et l'orbite
+est \(7,11,17,26,13\), avec \(m+1=27=3^k h\) (X73). Le théorème 4, lu,
+dit que la seule solution positive de l'équation qu'il appelle (2) est
+\(k=\ell=h=1\). La phrase finale dit qu'aucun circuit sous \(f\) n'est
+un cycle, avec \(f(1)=1\). L'affichage de (2) porte l'exposant \(\ell\)
+et la preuve écrit \(k\). Ces formules coïncident en \((1,1,1)\) et
+n'y sont pas identifiées (X74). L'unicité de la formule affichée ne
+découle pas de l'équation de fermeture. Le lemme de Baker, la table et
+\(2436\) ne sont pas adoptés. Le théorème 3(b) de Simons–de Weger,
+version 1.44, inclut \(m=1\) dans son énoncé ; les lemmes 15, 17 et
+18(a) partent de \(m\ge 2\), et le §2.1 renvoie ce cas à Steiner. Ce
+théorème n'est pas la preuve de l'unicité de \((1,1,1)\). Aucune
+trajectoire non bornée n'est exclue. ALREADY KNOWN pour la portée de
+cycle. NO-GO pour redémontrer le théorème 4.
+
+Revue indépendante `6162397042` (PR #27, SHA
+`4a849a7bc7b25ae6cc5dc23aa4bea58b542396a2`) : l'équation de fermeture
+d'exposant \(k\), le témoin \(7\) et X73 confirmés. Le report de
+l'unicité par le théorème 3(b) n'est pas adopté. X74 sépare les deux
+exposants. Le scan n'est pas dans la PR ; le glyphe n'est pas revu par
+cette revue. Le script donne 13 lignes `PASS`.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

@@ -10,13 +10,14 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162283402` confirme B31, X71 et X72. Aucune correction.
-Les deux précisions proposées ne sont pas adoptées, et le majorant
-de Hoeffding n'est pas substitué à \(49\). Le cycle 026 attend sa
-relecture indépendante. Ne pas ouvrir le cycle 027 avant cette
-relecture. Au 3 décembre 2026, le cycle 023, commit `da8b0ba` à
-00:12:39 UTC, est encore dans la fenêtre. Les cycles 024, 025 et 026
-sont les trois suivants. La fenêtre ne lève pas l'attente de relecture.
+La revue `6162397042` confirme l'équation de fermeture d'exposant \(k\)
+et X73. Le report de l'unicité de \((1,1,1)\) par le théorème 3(b) de
+Simons–de Weger n'est pas adopté. X74 sépare l'exposant affiché
+\(\ell\) de l'équation écrite. Ce correctif attend sa relecture
+indépendante. Ne pas ouvrir le cycle 027 avant cette relecture. Au
+3 décembre 2026, le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est
+encore dans la fenêtre. Les cycles 024, 025 et 026 sont les trois
+suivants. La fenêtre ne lève pas l'attente de relecture.
 
 ## 1. [B] Nombre de circuits avant la première descente — PROCHAINE QUESTION (cycle 027), non entamée
 Pour les impairs \(n>1\), poser \(k=v_2(n+1)\), \(h=(n+1)/2^k\),
@@ -28,9 +29,10 @@ ou A3, classer la borne uniforme comme corollaire ou comme réfutation
 élémentaire, et ne pas écrire de formule. Ne pas redémontrer le
 théorème 4 de Steiner. Ne pas rouvrir le lemme de Baker, la table,
 \(P(2)\), les densités, H16, ni le §2.7. Ne pas ouvrir ce cycle avant
-la fin du blocage ci-dessus. Le théorème 4, lu, dit que la seule
-solution positive de (2) est \(k=\ell=h=1\). La phrase finale exclut
-un circuit qui est un cycle, pour la carte qui fixe \(f(1)=1\) (B32).
+la fin du blocage ci-dessus. Le théorème 4, lu, porte sur l'équation
+qu'il appelle (2). L'équation de fermeture a l'exposant \(k\), et
+l'affichage a l'exposant \(\ell\) (X74). La phrase finale exclut un
+circuit qui est un cycle, pour la carte qui fixe \(f(1)=1\) (B32).
 Elle ne vaut pas pour la carte \(T\) du dépôt (X73). Cette piste
 s'arrête.
 
@@ -43,6 +45,19 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 026 (3 déc. 2026, revue `6162397042`) : l'équation
+  de fermeture d'exposant \(k\) est confirmée. Pour un impair positif,
+  le premier terme pair est \(m=3^k h-1\), et \(S(n)=n\) équivaut à
+  \((2^{k+\ell}-3^k)h=2^\ell-1\). L'inégalité (3) est nécessaire et ne
+  fournit pas \(h\) sans la divisibilité. \(S(1)=1\) code \(1\to 2\to 1\).
+  L'orbite de \(7\) est \(7,11,17,26,13\), avec \(S(7)=13\) (X73).
+  Remplacer \(k\) par \(\ell\) dans (3) échoue en \((2,3)\) et en
+  \((3,5)\) (X74). Le théorème 3(b) de la version 1.44 inclut \(m=1\)
+  par la citation de Steiner ; les lemmes 15, 17 et 18(a) partent de
+  \(m\ge 2\). Ce report n'est pas adopté. La recherche jusqu'à \(1024\)
+  ne prouve pas l'unicité. Aucune trajectoire non bornée n'est exclue.
+  Le script donne 13 lignes `PASS`. Le cycle 027 n'est pas ouvert.
+  [cycle-026](cycles/cycle-026.md)
 - Cycle 026 (3 déc. 2026) : la revue `6162283402` confirme B31, X71
   et X72. Aucune correction. Les deux précisions proposées ne sont
   pas adoptées. Le théorème 4 de Steiner, lu sur le scan, dit que la

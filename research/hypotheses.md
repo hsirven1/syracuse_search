@@ -350,7 +350,11 @@ tardive : \(\sigma(5)=2\le 3\) et le premier \(1\) est au rang \(4\)
 
 ## H18 — Circuit qui boucle, Steiner 1977 (axe A) — FERMÉ (B32)
 Le théorème 4, lu sur le scan, dit que la seule solution positive de
-(2) est \(k=\ell=h=1\). La phrase finale dit qu'aucun circuit sous
-\(f\) n'est un cycle. C'est une exclusion de cycle. \(f(1)=1\), donc
-cette phrase n'est pas un énoncé sur la carte \(T\) (X73). Le circuit
-de \(7\) vaut \(13\) et ne boucle pas. Ne pas redémontrer le théorème 4.
+l'équation qu'il appelle (2) est \(k=\ell=h=1\). La phrase finale dit
+qu'aucun circuit sous \(f\) n'est un cycle. C'est une exclusion de
+cycle. \(f(1)=1\), donc cette phrase n'est pas un énoncé sur la carte
+\(T\) (X73). L'équation de fermeture dérivée de \(T\) a l'exposant
+\(k\). L'affichage a l'exposant \(\ell\). Les deux coïncident en
+\((1,1,1)\) et ne s'identifient pas (X74). Le circuit de \(7\) vaut
+\(13\) et ne boucle pas. Le théorème 3(b) de Simons–de Weger ne prouve
+pas l'unicité de \((1,1,1)\). Ne pas redémontrer le théorème 4.
