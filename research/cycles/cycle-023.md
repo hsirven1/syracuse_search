@@ -10,7 +10,9 @@ pas obtenu. Le PDF cité par les revues précédentes est l'article de
 2003, pas ce chapitre. Ses paragraphes lisibles sur les trajectoires
 divergentes ne contiennent pas
 \(\liminf\log_2(n_t+1)/t=0\). H16 reste ouverte. Son antériorité dans
-le chapitre de 2010 reste PRIOR ART UNVERIFIED.
+le chapitre de 2010 reste PRIOR ART UNVERIFIED. La revue
+`6161410718` confirme cette portée. Le triple imprimé de \(27\)
+mélange \(T\) et \(C\) (X67, §6).
 
 ## 0. Revue traitée et fenêtre
 
@@ -104,10 +106,13 @@ les suivantes.
 
 Toute orbite positive aboutit au cycle trivial \(\{1,2\}\), à un cycle
 non trivial, ou diverge. Si la trajectoire diverge, le temps d'arrêt
-total et la hauteur sont infinis : la phrase imprimée et les valeurs
-finies \(\sigma(27)=59\), \(\sigma_1(27)=111\), \(h(27)=9232\) imposent
-cette lecture, car la couche texte écrit le chiffre 1 à la place du
-signe infini.
+total et la hauteur sont infinis. Sur le même PDF, empreinte
+inchangée, cette phrase est \(\sigma_\infty(n)=h(n)=\infty\). Le
+caractère après \(\sigma\) et celui du second membre sont U+221E. La
+lecture qui écrivait le chiffre \(1\) venait d'une extraction
+incomplète. L'exemple imprimé
+\(\sigma(27)=59\), \(\sigma_\infty(27)=111\), \(h(27)=9232\) mélange
+les deux cartes (X67). Il ne sert pas de prémisse.
 
 Le §2.1 attribue à Lagarias 1985 une contrainte sur les orbites
 divergentes, puis écrit : « This implies that any divergent trajectory
@@ -140,9 +145,10 @@ sont pas adoptés.
 
 H16 reste INCONCLUSIVE. Le chapitre de 2010 reste non lu. Le texte de
 2003 ne la contient pas dans les paragraphes lus. Aucune trajectoire
-divergente n'est exclue. B29 est inchangé.
+divergente n'est exclue. B29 est inchangé. L'exemple de \(27\) est
+corrigé au §6 (X67).
 
-Le contrôle donne 6 lignes `PASS`.
+Le contrôle donne 7 lignes `PASS`.
 
 ## 5. Question suivante
 
@@ -158,3 +164,37 @@ survey, ni le chapitre AMS déjà manquant, ni le nœud 9. Ne pas rouvrir
 B29, X64, X65, X66, Garcia–Tal, ni le texte de 2003 pour y relire les
 mêmes phrases. Ne pas ouvrir ce cycle avant la relecture indépendante
 du présent cycle.
+
+## 6. Revue `6161410718`
+
+La revue `6161410718` porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW`
+et le SHA `da8b0ba704fd5c7d953ec9d5ea8d6c40c5a1c79e`. Elle confirme la
+séparation entre le PDF de 2003 et le chapitre de 2010, la portée des
+paragraphes lus, X66, la suite \(t+\lceil(5/4)^t\rceil\) et B29.
+L'identité
+\(\liminf\log_2(n_t+1)/t=\delta\liminf N^*(k)/k-1\) est celle du
+cycle 022 §3 : \(\beta-\delta=-1\) et
+\(\liminf N^*(k)/k=\liminf O(t)/t\). H16 reste ouverte.
+
+La revue dit avoir lu la p. 60 d'un PDF tiers du volume AMS. Ce
+fichier n'est pas ouvert ici. Les pp. 57–78 restent non lues. Cette
+suggestion ne reclasse pas H16.
+
+Correction (X67). Le §3 rattachait
+\(\sigma(27)=59\), \(\sigma_1(27)=111\) et \(h(27)=9232\) à une même
+lecture. Le PDF définit \(T\) par \((3x+1)/2\) si \(x\) est impair et
+par \(x/2\) sinon, puis
+\(\sigma(n)=\inf\{k:T^k(n)<n\}\),
+\(\sigma_\infty(n)=\inf\{k:T^k(n)=1\}\) et
+\(h(n)=\sup_k T^k(n)\). Pour cette carte, les trois valeurs de \(27\)
+sont \(59\), \(70\) et \(4616\). Le maximum est \(T^{45}(27)\). La
+première valeur sous \(27\) est \(T^{59}(27)=23\), et \(T^{70}(27)=1\).
+Pour la carte non raccourcie \(C\), qui envoie un impair sur \(3n+1\),
+les trois valeurs sont \(96\), \(111\) et \(9232\). Le maximum est
+\(C^{77}(27)\), et \(C^{96}(27)=23\). Le triple imprimé assemble
+\(\sigma_T(27)\), \(\sigma_{\infty,C}(27)\) et \(h_C(27)\). La phrase
+\(\sigma_\infty(n)=h(n)=\infty\) pour une trajectoire divergente reste
+vraie. Elle ne porte pas sur H16.
+
+Le cycle 024 n'est pas ouvert. La question suivante reste le
+fac-similé du Monthly 1985, non entamé.

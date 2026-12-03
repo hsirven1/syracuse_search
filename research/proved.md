@@ -921,6 +921,15 @@ du cycle 022 reste à \(y\ge 64\). Le cycle 023 vient ensuite. Le
 chapitre AMS 2010 n'est pas obtenu. Le PDF de 2003 ne contient pas
 l'égalité. H16 reste ouverte.
 
+Revue indépendante `6161410718` (PR #27, SHA
+`da8b0ba704fd5c7d953ec9d5ea8d6c40c5a1c79e`) : séparation des sources,
+X66, la suite \(t+\lceil(5/4)^t\rceil\) et B29 confirmés. Correction :
+le triple imprimé de \(27\) mélange \(T\) et \(C\) (X67). Pour \(T\),
+les valeurs sont \(59\), \(70\) et \(4616\). Pour \(C\), elles sont
+\(96\), \(111\) et \(9232\). La phrase divergente est
+\(\sigma_\infty(n)=h(n)=\infty\). Le PDF tiers de la p. 60 n'est pas
+ouvert. H16 reste ouverte. Le cycle 024 n'est pas ouvert.
+
 Revue indépendante `6094661090` (PR #27, SHA
 `2a62373e03faa22836505a759d7eebfc06f5be10`) : X47 confirmé. Aucune
 correction du cycle 017. Le cycle 018 vient ensuite.

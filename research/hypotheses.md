@@ -321,6 +321,10 @@ pas une orbite. Le PDF du Monthly 1985 et le chapitre de
 Chamberland 2010, pp. 57–78, ne sont pas obtenus. Le PDF cité comme
 version d'auteur est l'article de 2003, lu au cycle 023 : ses phrases
 nettes sur les trajectoires divergentes ne contiennent pas l'égalité.
+L'exemple imprimé \(\sigma(27)=59\), \(\sigma_\infty(27)=111\),
+\(h(27)=9232\) mélange \(T\) et \(C\) (X67). Pour \(T\), ces fonctions
+valent \(59\), \(70\) et \(4616\). La phrase divergente du PDF est
+\(\sigma_\infty(n)=h(n)=\infty\). Elle ne décide pas l'égalité.
 La préface du volume dit que le chapitre de 2010 révise cet article.
 Cette phrase ne classe pas le chapitre. Hors des textes lus,
 l'antériorité est PRIOR ART UNVERIFIED. Ne pas la tenir pour un

@@ -10,12 +10,13 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-Le cycle 023 attend sa relecture indépendante. Ne pas ouvrir le cycle
-024 avant cette relecture. Au 3 décembre 2026, le commit de cycle
-`6ab73385` du 28 novembre 2026 à 03:05:15 UTC et le correctif
-`700968bf` du même jour à 03:19:49 UTC sont sortis de la fenêtre. Ce
-cycle est le seul des vingt-quatre heures. La fenêtre ne lève pas
-l'attente de relecture.
+Le correctif du cycle 023, après la revue `6161410718`, attend sa
+relecture indépendante. Ne pas ouvrir le cycle 024 avant cette
+relecture. Au 3 décembre 2026, le commit de cycle `6ab73385` du
+28 novembre 2026 à 03:05:15 UTC et le correctif `700968bf` du même
+jour à 03:19:49 UTC sont sortis de la fenêtre. Le cycle 023 est le
+seul des vingt-quatre heures. La fenêtre ne lève pas l'attente de
+relecture.
 
 ## 1. [B] Fac-similé du Monthly 1985, compte des orbites divergentes — PROCHAINE QUESTION (cycle 024), non entamée
 Obtenir Lagarias, *Amer. Math. Monthly* 92 (1985), 3–23, à l'URL citée
@@ -39,6 +40,14 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 023 (3 déc. 2026, revue `6161410718`) : la
+  séparation des sources, X66, la suite \(t+\lceil(5/4)^t\rceil\) et
+  B29 sont confirmés. Le triple imprimé de \(27\) mélange \(T\) et
+  \(C\) (X67) : \(59\), \(70\), \(4616\) d'un côté, \(96\), \(111\),
+  \(9232\) de l'autre. La phrase divergente est
+  \(\sigma_\infty(n)=h(n)=\infty\). Le PDF tiers de la p. 60 n'est
+  pas ouvert. H16 reste ouverte. Le cycle 024 n'est pas ouvert.
+  [cycle-023](cycles/cycle-023.md)
 - Cycle 023 (3 déc. 2026) : la revue `6095403015` confirme X66, la
   suite \(t+\lceil(5/4)^t\rceil\) et B29. Aucune correction du
   comptage. Pour \(k<0\), toute la tranche positive échoue ; le

@@ -6,7 +6,8 @@ tranche 2^k <= y < 2^{k+1}, l'étape y+1 <= 2^{k+1} échoue exactement sur
 2^{k+1}-1 < y < 2^{k+1}. Pour k < 0, toute la tranche positive échoue, et le
 bord 2^{k+1}-1 n'y est pas. Le compte du cycle 022, pour y >= 64, n'utilise
 que k >= 6. La suite t + ceil((5/4)^t) croît strictement et n'est pas une
-orbite. Le chapitre AMS 2010 n'est pas dans ce script.
+orbite. Pour 27, T donne 59, 70 et 4616, et C donne 96, 111 et 9232
+(X67). Le chapitre AMS 2010 n'est pas dans ce script.
 
 Usage : python3 research/checks/cycle023_chamberland_scope.py
 """
@@ -20,6 +21,33 @@ def T(n: int) -> int:
     if n % 2:
         return (3 * n + 1) // 2
     return n // 2
+
+
+def C(n: int) -> int:
+    if n % 2:
+        return 3 * n + 1
+    return n // 2
+
+
+def orbit27(step) -> tuple[int, int, int, int, int]:
+    """Retour : première descente, valeur, temps jusqu'à 1, maximum, rang du maximum."""
+    n = 27
+    first = value = hit = None
+    peak = 27
+    at = 0
+    for t in range(1, 200):
+        n = step(n)
+        if n > peak:
+            peak = n
+            at = t
+        if first is None and n < 27:
+            first = t
+            value = n
+        if n == 1:
+            hit = t
+            break
+    assert first is not None and value is not None and hit is not None
+    return first, value, hit, peak, at
 
 
 def floor_log2(y: Fraction) -> int:
@@ -112,6 +140,12 @@ def passes() -> list[str]:
         out.append("PASS compte X64")
     else:
         out.append("FAIL compte X64")
+
+    # X67 : le triple imprimé 59, 111, 9232 mélange T et C.
+    if orbit27(T) == (59, 23, 70, 4616, 45) and orbit27(C) == (96, 23, 111, 9232, 77):
+        out.append("PASS orbites de 27")
+    else:
+        out.append("FAIL orbites de 27")
 
     return out
 
