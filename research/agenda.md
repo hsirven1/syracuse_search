@@ -10,26 +10,26 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-Le correctif du cycle 023, après la revue `6161410718`, attend sa
-relecture indépendante. Ne pas ouvrir le cycle 024 avant cette
-relecture. Au 3 décembre 2026, le commit de cycle `6ab73385` du
-28 novembre 2026 à 03:05:15 UTC et le correctif `700968bf` du même
-jour à 03:19:49 UTC sont sortis de la fenêtre. Le cycle 023 est le
-seul des vingt-quatre heures. La fenêtre ne lève pas l'attente de
-relecture.
+Le cycle 024 attend sa relecture indépendante. Ne pas ouvrir le cycle
+025 avant cette relecture. Au 3 décembre 2026, le cycle 023, commit
+`da8b0ba` à 00:12:39 UTC, est encore dans la fenêtre. Le cycle 024 est
+le second. La fenêtre ne lève pas l'attente de relecture.
 
-## 1. [B] Fac-similé du Monthly 1985, compte des orbites divergentes — PROCHAINE QUESTION (cycle 024), non entamée
-Obtenir Lagarias, *Amer. Math. Monthly* 92 (1985), 3–23, à l'URL citée
-par les revues `6095335839` et `6095375601`, et lire seulement le
-paragraphe qui borne les orbites divergentes ou qui affiche le compte
-des entiers de temps d'arrêt infini. Si ce paragraphe énonce
-\(\liminf\log_2(n_t+1)/t=0\), reclasser H16 comme déjà connue. S'il
-n'énonce qu'une inégalité ou un compte, H16 reste PRIOR ART UNVERIFIED
-hors des textes lus. Si le PDF n'est pas obtenu, le consigner et ne
-pas en deviner le contenu. Ne pas ouvrir un autre survey. Ne pas
-rouvrir le chapitre AMS manquant, le nœud 9, le texte de Chamberland
-2003, B29, X64, X65, X66, ni Garcia–Tal. Ne pas ouvrir ce cycle avant
-la fin du blocage ci-dessus.
+## 1. [A] Énoncé d'Everett 1977 sur le temps d'arrêt presque sûr — PROCHAINE QUESTION (cycle 025), non entamée
+Everett, *Adv. Math.* 25 (1977), 42–45, est encore marqué [S]. Lire
+seulement l'énoncé du théorème de temps d'arrêt presque sûr. S'il dit
+seulement que presque tout entier a un temps d'arrêt fini, classer
+ALREADY KNOWN comme théorème de densité du même type, NO-GO, et ne pas
+le redémontrer. S'il donne \(\sigma(n)=O(\log n)\) sur un ensemble de
+densité 1, ou une contrainte sur toute trajectoire divergente, copier
+les hypothèses. Si le PDF n'est pas obtenu, le consigner et ne pas
+deviner. Ne pas ouvrir Terras au-delà du théorème 1.2. Ne pas rouvrir
+H16, le §2.7 du Monthly 1985, le nœud 9, le PDF de 2003, le chapitre
+AMS, B29, ni X64. Ne pas ouvrir ce cycle avant la fin du blocage
+ci-dessus. Les cycles 022 à 024 ont clos la comparaison de H16 aux
+affichages de (2.31) et (2.32). Le chapitre AMS 2010 reste non lu :
+cela maintient PRIOR ART UNVERIFIED hors des textes lus, et ce n'est
+pas ce cycle.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -40,6 +40,11 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 024 (3 déc. 2026) : la revue `6161460326` confirme X67.
+  Aucune correction. Le §2.7 du Monthly 1985, pages 15–16, énonce
+  (2.31) avec \(\ge\) et le compte (2.32). Il n'énonce pas H16. Le
+  chapitre AMS reste non lu.
+  [cycle-024](cycles/cycle-024.md)
 - Correctif du cycle 023 (3 déc. 2026, revue `6161410718`) : la
   séparation des sources, X66, la suite \(t+\lceil(5/4)^t\rceil\) et
   B29 sont confirmés. Le triple imprimé de \(27\) mélange \(T\) et

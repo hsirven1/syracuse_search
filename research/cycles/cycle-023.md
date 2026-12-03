@@ -196,5 +196,12 @@ les trois valeurs sont \(96\), \(111\) et \(9232\). Le maximum est
 \(\sigma_\infty(n)=h(n)=\infty\) pour une trajectoire divergente reste
 vraie. Elle ne porte pas sur H16.
 
-Le cycle 024 n'est pas ouvert. La question suivante reste le
-fac-similé du Monthly 1985, non entamé.
+Le cycle 024 n'est pas ouvert par cette correction. La question
+suivante reste le fac-similé du Monthly 1985.
+
+## 7. Revue `6161460326`
+
+La revue `6161460326` confirme X67 et cette correction. Aucune
+correction supplémentaire. Le fac-similé est lu au cycle 024 : le §2.7
+énonce (2.31) et (2.32), pas H16. Détail :
+[cycle-024](cycle-024.md).

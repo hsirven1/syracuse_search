@@ -928,7 +928,13 @@ le triple imprimé de \(27\) mélange \(T\) et \(C\) (X67). Pour \(T\),
 les valeurs sont \(59\), \(70\) et \(4616\). Pour \(C\), elles sont
 \(96\), \(111\) et \(9232\). La phrase divergente est
 \(\sigma_\infty(n)=h(n)=\infty\). Le PDF tiers de la p. 60 n'est pas
-ouvert. H16 reste ouverte. Le cycle 024 n'est pas ouvert.
+ouvert. H16 reste ouverte.
+
+Revue indépendante `6161460326` (PR #27, SHA
+`8587042270bf55e7d074bd23967fc1cd2d9092b7`) : X67 et la correction du
+cycle 023 confirmés. Aucune correction. Le cycle 024 vient ensuite.
+Le §2.7 du fac-similé de 1985 énonce (2.31) et (2.32), pas l'égalité.
+H16 reste ouverte. Le chapitre AMS 2010 n'est pas ouvert.
 
 Revue indépendante `6094661090` (PR #27, SHA
 `2a62373e03faa22836505a759d7eebfc06f5be10`) : X47 confirmé. Aucune

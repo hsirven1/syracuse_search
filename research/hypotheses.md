@@ -317,8 +317,9 @@ pour \(2^{k+1}-1<y<2^{k+1}\) (X65, X66). Le seuil \(y=129/2\) la
 satisfait. Le compte des termes entiers passe par \(\lfloor y\rfloor\)
 et reste \(O(\sqrt y)\). Une suite de taux
 \(\log_2(5/4)\in(0,\beta)\) a aussi un compte \(O(\log x)\) et n'est
-pas une orbite. Le PDF du Monthly 1985 et le chapitre de
-Chamberland 2010, pp. 57–78, ne sont pas obtenus. Le PDF cité comme
+pas une orbite. Le §2.7 du Monthly 1985 est lu au cycle 024 : (2.31)
+est l'inégalité \(\ge\), et (2.32) est un compte. Le chapitre de
+Chamberland 2010, pp. 57–78, n'est pas obtenu. Le PDF cité comme
 version d'auteur est l'article de 2003, lu au cycle 023 : ses phrases
 nettes sur les trajectoires divergentes ne contiennent pas l'égalité.
 L'exemple imprimé \(\sigma(27)=59\), \(\sigma_\infty(27)=111\),
