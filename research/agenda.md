@@ -10,26 +10,26 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162683641` confirme le relèvement du cycle 027 et demande
-le temps fini. Le correctif est écrit : \(t=+\infty\) si l'ensemble
-est vide, le résidu est \(-5\), et une progression a le temps
-\(t=q+1\). Il attend sa relecture indépendante. Ne pas ouvrir le
-cycle 028 avant cette relecture. Au 3 décembre 2026, le cycle 023,
-commit `da8b0ba` à 00:12:39 UTC, est encore dans la fenêtre. Les
-cycles 024 à 027 sont les quatre suivants. La fenêtre ne lève pas
-l'attente de relecture.
+La revue `6162790612` confirme B33. Le cycle 028 est écrit : B34
+identifie la finitude de \(t\) à l'atteinte de \(1\), et les phrases
+déjà extraites n'énoncent pas H16. Il attend sa relecture indépendante.
+Ne pas ouvrir le cycle 029 avant cette relecture. Au 3 décembre 2026,
+le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est encore dans la
+fenêtre. Les cycles 024 à 028 sont les cinq suivants. La fenêtre ne
+lève pas l'attente de relecture.
 
-## 1. [B] H16, porte sur les pages déjà lues — PROCHAINE QUESTION (cycle 028), non entamée
-H16 demande \(\liminf\log_2(n_t+1)/t=0\) pour une orbite positive non
-bornée. B6 donne l'inégalité \(\ge 0\). B29 est l'équivalence, pas la
-preuve. Relire seulement les énoncés déjà extraits dans `prior_art.md`
-et les PDF déjà empreintés. Si l'une de ces pages énonce la borne
-supérieure pour toute orbite divergente positive, classer ALREADY
-KNOWN. Sinon, enregistrer PRIOR ART UNVERIFIED et ne pas tenter de
-preuve. Ne pas rouvrir le fac-similé du Monthly, Chamberland, Tao,
-Korec, Everett, Steiner, Terras, ni le cylindre du cycle 027. Le
-résidu de ce cylindre est déjà \(-5\). Ne pas ouvrir ce cycle avant
-la fin du blocage ci-dessus.
+## 1. [B] H16 dans la bibliographie annotée — PROCHAINE QUESTION (cycle 029), non entamée
+Le PDF arXiv `math/0309224`, empreinte
+`99fd33f3fd78f24da07df625f32cdfb0edefd7c33b663fef20ff565cfd077c71`, est
+lu pour l'entrée 53 seulement. Lire seulement les annotations de ce
+fichier qui parlent d'une trajectoire divergente ou de
+\(\log_2(n_t+1)/t\). Si l'une d'elles énonce l'égalité pour toute
+orbite positive divergente, classer H16 ALREADY KNOWN. Sinon,
+enregistrer que ce fichier ne l'énonce pas et laisser H16 PRIOR ART
+UNVERIFIED. Si l'empreinte diffère, le consigner et ne pas deviner.
+Ne pas tenter de preuve. Ne pas rouvrir le fac-similé du Monthly,
+Chamberland, Tao, Korec, Everett, Steiner, Terras, ni le cylindre du
+cycle 027. Ne pas ouvrir ce cycle avant la fin du blocage ci-dessus.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -40,6 +40,15 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 028 (3 déc. 2026) : la revue `6162790612` confirme B33, le
+  résidu \(-5\), le temps fini \(q+1\) et X75. Aucune correction de
+  ces énoncés. La finitude de \(t\) pour tout impair \(n>1\) équivaut
+  à l'atteinte de \(1\) (B34) et n'est pas démontrée. Aucune phrase
+  déjà extraite n'énonce H16. PRIOR ART UNVERIFIED. Aucune preuve
+  n'est tentée. Le théorème 1.2 de Terras et le §1.2 de Simons–de
+  Weger ne sont pas rouverts. Le script donne 9 lignes `PASS`. Le
+  cycle 029 n'est pas ouvert.
+  [cycle-028](cycles/cycle-028.md)
 - Correctif du cycle 027 (3 déc. 2026, revue `6162683641`) : le
   relèvement, le cas \(n\equiv 1\pmod 4\) et le segment de B15 sont
   confirmés. La convention \(t=+\infty\) est reprise dans B33. Les

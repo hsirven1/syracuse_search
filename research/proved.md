@@ -1094,7 +1094,8 @@ sont congrus à \(11\) modulo \(16\) si et seulement si
 \(3^{2q+1}u\equiv 7\pmod{2^{q+2}}\), le départ
 \(n=2^{3q+1}u-5\) satisfait \(t(n)=q+1\). La borne uniforme est fausse,
 y compris parmi les temps finis (X75). La finitude de \(t(n)\) pour
-tout impair \(n>1\) reste ouverte. C'est le glissement
+tout impair \(n>1\) équivaut à l'atteinte de \(1\) par tout entier
+positif (B34) et n'est pas démontrée. C'est le glissement
 \(n\equiv 3\pmod 4\), du même type que le cylindre d'A3. Sur les
 exemples d'A3, \(t=1\). Aucune trajectoire hors du cylindre n'est
 exclue. DIRECT COROLLARY.
@@ -1106,6 +1107,24 @@ Revue indépendante `6162683641` (PR #27, SHA
 §1. Le résidu du cylindre est \(-5\). La progression ci-dessus donne
 le temps fini \(q+1\). Le théorème 1.2 de Terras, cité par la revue,
 n'est pas rouvert. Le script donne 10 lignes `PASS`.
+
+Revue indépendante `6162790612` (PR #27, SHA
+`d7f70ca49b852685706d00c1a2cb803ce0279c9a`) : le résidu \(-5\), le temps
+fini \(q+1\) et X75 confirmés. Aucune correction de ces énoncés. Le
+théorème 1.2 de Terras et le §1.2 de Simons–de Weger sont cités et ne
+sont pas rouverts. La finitude universelle de \(t\) est B34.
+
+**B34 — Finitude des circuits et atteinte de \(1\)** (PROUVÉ,
+corollaire élémentaire, cycle 028). Pour la carte \(T\) du dépôt, les
+deux phrases suivantes sont équivalentes. Tout impair \(n>1\) satisfait
+\(t(n)<\infty\), où \(t\) est le temps de B33. Tout entier positif
+atteint \(1\). Pour un impair \(n\ge 1\), un itéré de \(T\) est
+strictement inférieur à \(n\) si et seulement si \(t(n)<\infty\). La
+montée d'un circuit issu de \(x\) reste \(\ge x\), et la descente est
+strictement décroissante jusqu'à \(S(x)\). Le point \(1\) a
+\(t(1)=\infty\). Aucune des deux phrases n'est démontrée. Aucune orbite
+divergente n'est exclue. DIRECT COROLLARY. Le script du cycle 028 donne
+9 lignes `PASS`.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

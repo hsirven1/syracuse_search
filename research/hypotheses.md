@@ -331,7 +331,11 @@ valent \(59\), \(70\) et \(4616\). La phrase divergente du PDF est
 \(\sigma_\infty(n)=h(n)=\infty\). Elle ne décide pas l'égalité.
 La préface du volume dit que le chapitre de 2010 révise cet article.
 Cette phrase ne classe pas le chapitre. Hors des textes lus,
-l'antériorité est PRIOR ART UNVERIFIED. Ne pas la tenir pour un
+l'antériorité est PRIOR ART UNVERIFIED. Le cycle 028 compare les
+phrases déjà extraites à l'égalité : aucune ne l'énonce. Le corps de
+Chamberland 2010 reste non obtenu. La bibliographie arXiv
+`math/0309224` reste lue pour l'entrée 53 seulement. Ne pas tenter de
+preuve à partir de ce constat, et ne pas tenir l'égalité pour un
 théorème nouveau.
 
 ## H17 — Temps d'arrêt presque sûr d'Everett (axe A) — FERMÉ (B30)
@@ -372,6 +376,8 @@ le \(t\)-ième départ de run soit strictement inférieur à \(n\), et
 vaut au moins \(q+1\). La progression \(n=2^{3q+1}u-5\) liée à
 \(3^{2q+1}u\equiv 7\pmod{2^{q+2}}\) a le temps fini \(q+1\). C'est le
 glissement des \(n\equiv 3\pmod 4\), du même type qu'A3. La finitude
-pour tout impair \(n>1\) reste ouverte. Aucune orbite divergente n'est
-exclue. Ne pas raffiner cette classe, et ne pas chercher une formule
-de \(t\) hors de cette progression.
+pour tout impair \(n>1\) équivaut à l'atteinte de \(1\) (B34). Elle
+n'est pas un lemme plus faible, et elle n'est pas démontrée. Aucune
+orbite divergente n'est exclue. Ne pas raffiner cette classe, ne pas
+chercher une formule de \(t\) hors de cette progression, et ne pas
+attaquer cette finitude comme étape vers Syracuse.
