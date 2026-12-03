@@ -1,0 +1,190 @@
+# Cycle 025 — Le théorème 2 d'Everett est une densité
+
+Date : 3 décembre 2026. Axe **A**.
+Branche : `research/memory`. Script : [`../checks/cycle025_everett_density.py`](../checks/cycle025_everett_density.py).
+
+**Verdict.** La revue `6161925008` confirme le correctif de formulation
+du cycle 024. Aucune correction. Everett, *Adv. Math.* 25 (1977),
+42–45, annonce à la page 42 qu'un itéré de presque tout entier retombe
+strictement sous lui. Le théorème 2, lu sur le rapport LA-6449-MS du
+même texte, dit que la densité \(A(M)/M\) tend vers \(1\). C'est un
+théorème de densité déjà du type de B20 et de B23. ALREADY KNOWN.
+NO-GO pour le redémontrer. Il ne donne pas \(\sigma(n)=O(\log n)\)
+comme énoncé, et il ne contraint aucune trajectoire. H16 n'est pas
+rouverte.
+
+## 0. Revue traitée et fenêtre
+
+La revue `6161925008` porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW`
+et le SHA `c31fbf846538f19ac3dc287b4ca2b79ff7d42bd9`, tête de la PR #27
+au moment de cette relecture. Elle confirme le sens `later > value`,
+le cycle \(-5\), le témoin \((1,2,2,\ldots)\), la suite injective
+\(100+2t\) puis \(2j^2+1\), l'écart \(4j+2\), le compte au plus
+\(\sqrt x\), et \(T(102)=51\neq 104\). Elle confirme aussi que
+l'indice \(1\) n'est pas le rang \(31\). H16 reste ouverte. B29 est
+inchangé. X68 est inchangé. Aucune correction du cycle 024. Ce cycle
+n'est pas réécrit pour cette confirmation.
+
+Le compte exact des minima \(2j^2+1\le x\), pour \(x\ge 1\), est
+\(\lfloor\sqrt{(x-1)/2}\rfloor\). Il est au plus \(\sqrt x\), ce que
+le §7 disait déjà. Le sens du code n'est pas changé.
+
+Ce cycle commence le 3 décembre 2026. Le cycle 023, commit `da8b0ba`,
+est du même jour à 00:12:39 UTC. Le cycle 024 est le second. Celui-ci
+est le troisième. Les correctifs ne sont pas des cycles. La fenêtre
+de douze cycles ne bloque pas celui-ci. La relecture attendue au
+cycle 024 est celle qui vient d'être traitée.
+
+## 1. Porte d'antériorité
+
+**Candidat.** L'énoncé de temps d'arrêt presque sûr d'Everett,
+*Adv. Math.* 25 (1977), 42–45. S'il dit seulement que presque tout
+entier positif a un itéré strictement plus petit, le classer comme
+théorème de densité et ne pas le redémontrer. S'il donne
+\(\sigma(n)=O(\log n)\) sur un ensemble de densité \(1\), ou une
+contrainte sur toute trajectoire divergente, copier les hypothèses.
+
+**Obstacle.** Un théorème de densité n'exclut pas une orbite. Le
+cycle 017 attribuait déjà cette densité à Everett et à Terras, sans
+avoir lu Everett. Le marquage restait [S].
+
+**Intérêt.** Si l'énoncé ne porte que sur une densité, la piste des
+temps d'arrêt presque sûrs s'arrête, comme celles de Tao et de Korec.
+S'il exclut une trajectoire, c'est une contrainte que ces deux
+théorèmes ne donnent pas.
+
+**Résultat le plus proche.** B23 : pour \(c>\log_4 3\), l'ensemble des
+\(y\) qui ont un itéré \(<y^c\) a la densité naturelle \(1\). Korec
+attribue à Everett et à Terras le cas d'un itéré \(<y\). B20 est la
+densité logarithmique de Tao. X40 donne, pour \(U\), la descente en
+un pas de tout \(n>1\) congru à \(1\pmod 4\).
+
+**Écart.** Le texte primaire d'Everett n'avait pas été lu. Le cas
+\(c=1\) de Korec n'est pas une citation de son théorème 2.
+
+**Classification.** ALREADY KNOWN pour l'énoncé lu au §3. Confiance
+élevée sur le rapport et sur la page 42 du journal. Les pages 43–45
+du journal ne sont pas obtenues séparément : le rapport en est le
+manuscrit, et son ouverture coïncide avec cette page. PRIOR ART
+UNVERIFIED seulement pour une variante qui serait propre à ces pages
+non vues. Rien, dans les pages lues, n'indique une telle variante.
+
+**Décision.** NO-GO pour redémontrer le théorème 2. NO-GO pour en
+extraire un lemme de descente uniforme. NO-GO pour rouvrir Terras
+au-delà du théorème 1.2.
+
+## 2. Ce qui a été obtenu
+
+Le PDF du journal, DOI `10.1016/0001-8708(77)90087-1`, n'a pas été
+obtenu : ScienceDirect répond 403. La page imprimée 42 a été lue sur
+une image du même article, 917 sur 1353 pixels, SHA-256
+`60db31f2f3d70702f3fa274c1e8867a70685df81bf82296e9dbd877ecb5202ed`,
+58 203 octets, non redistribuée. L'en-tête est « Advances in
+Mathematics 25, 42–45 (1977) ». Le titre, l'auteur et l'équation (1)
+sont ceux du rapport. La phrase lue est : presque tout entier \(m\) a
+un itéré \(f^k(m)<m\). L'orbite imprimée de \(7\) est
+\(7,11,17,26,13,20,10,5,8,4,2,1,2,1,2,\ldots\), avec \(f^{11}(7)=1\).
+Les pages 43 à 45 de cette image ne sont pas obtenues.
+
+Le rapport du même titre est obtenu : LA-6449-MS, juillet 1976,
+DOI `10.2172/7357908`, URL
+`https://www.osti.gov/servlets/purl/7357908`. PDF 1.6, 8 pages,
+377 546 octets, SHA-256
+`78a1a7c0689884739a29be658c37987be62496d6c4b314ffb0274dff46523ad0`,
+producteur ABBYY, non redistribué. L'ouverture, l'équation (1) et
+l'orbite de \(7\) sont celles de la page 42. Le théorème 2 est lu sur
+ce rapport. La couche texte écrit `<` là où le glyphe de la définition
+de \(A(M)\) est \(\le\). Le glyphe a été lu. La couche texte n'est pas
+la source de ce signe.
+
+## 3. L'énoncé
+
+La fonction (1) est
+\[
+f(m)=\begin{cases}m/2 & \text{si }m\text{ est pair},\\ (3m+1)/2 & \text{si }m\text{ est impair.}\end{cases}
+\]
+C'est la carte raccourcie \(T\) du dépôt. Le titre
+\(f(2n)=n\), \(f(2n+1)=3n+2\) est la même fonction.
+
+La section III définit \(A(M)\) comme le nombre d'entiers positifs
+\(m\le M\) qui ont un itéré \(f^k(m)<m\). L'objet annoncé est
+\(A(M)/M\to 1\). Le théorème 2, lu, dit : pour la fonction \(f\)
+définie en (1), presque tout entier \(m\) a un itéré
+\(m_k=f^k(m)<m\), au sens où la densité \(A(M)/M\) de ces entiers tend
+vers \(1\).
+
+La démonstration n'est pas adoptée. Elle n'est pas recopiée. La
+référence à Uspensky, page 209, n'est pas ouverte. Les constantes de
+l'inégalité de probabilité ne sont pas vérifiées. Le théorème 1, qui
+est le codage des parités, n'est pas rouvert : le théorème 1.2 de
+Terras, déjà lu, est l'équivalence utilisée dans le dépôt.
+
+## 4. Portée
+
+Le théorème 2 ne dit pas que tout entier positif a un itéré plus
+petit. Pour \(m=1\), l'orbite est \(1,2,1,2,\ldots\) : aucun terme
+n'est strictement inférieur à \(1\). Donc \(A(1)=0\). Pour \(M=2\),
+seul \(2\) est compté, et \(A(2)=1\).
+
+Il ne dit pas que l'itéré plus petit est \(1\). Le cycle
+\(-5\to-7\to-10\to-5\) a \(-7<-5\), et il ne contient pas \(1\) (X69).
+Le prédicat est un temps d'arrêt fini, pas l'atteinte de \(1\).
+
+Il ne donne pas, dans son énoncé, \(\sigma(n)=O(\log n)\) sur un
+ensemble de densité \(1\). L'argument dyadique, lu et non adopté,
+obtient la limite aux puissances de \(2\) par une descente au pas
+\(N\). Cette borne n'est pas le théorème 2. Elle n'est pas transcrite.
+Le seuil qui y figure,
+\((1/2)^{N-X}(5/3)^X<1\), équivaut à \(10^X<2^N 3^X\), donc à
+\(X/N<\log 2/\log(10/3)\). Cette équivalence n'est pas la densité.
+
+Il ne contraint aucune trajectoire. Une orbite positive non bornée a
+déjà une infinité de minima stricts de queues (cycle 024 §6). Ces
+minima sont des entiers de temps d'arrêt infini. Le théorème 2 dit
+que l'ensemble de tous ces entiers a la densité \(0\). Une orbite en
+a déjà la densité nulle, par B28. La conjonction n'exclut pas
+l'orbite. Un temps d'arrêt fini en un point n'empêche pas ce point de
+figurer sur une orbite qui tend vers \(+\infty\), dès qu'un terme
+ultérieur redescend sous lui puis que la suite repart plus haut.
+
+Le partage suivant est élémentaire, et c'est le transport de X40 de
+\(U\) vers deux pas de \(T\). Si \(n\ge 2\) est pair, \(T(n)=n/2<n\).
+Si \(n=4k+1\) et \(k\ge 1\), alors \(T^2(n)=3k+1<n\). Le point \(1\)
+reste l'exception. L'ensemble de temps d'arrêt infini est donc contenu
+dans \(\{1\}\cup\{n\equiv 3\pmod 4\}\). Ce n'est pas le théorème 2.
+La classe \(3\pmod 4\) n'est pas toute exceptionnelle : \(T^4(3)=2<3\).
+Comme une classe de raison \(m\) a la densité \(1/m\), elle ne peut
+pas être contenue dans un ensemble de densité \(0\). Cette phrase est
+le même corollaire que B23. X34 reste : un ensemble de densité nulle
+peut couper chaque classe infiniment souvent. Le théorème ne dit pas
+que la classe entière a un temps d'arrêt fini.
+
+## 5. Statut
+
+B30 est la lecture du théorème 2. PROVED VIA PUBLISHED THEOREM. La
+preuve publiée n'est pas reproduite. La classification de nouveauté
+est ALREADY KNOWN. Aucune trajectoire divergente n'est exclue.
+L'atteinte de \(1\) n'est pas prouvée. H16, B29, X68 et le domaine de
+(2.32) restent inchangés. Terras n'est pas rouvert.
+
+Le contrôle donne 8 lignes `PASS`. Il ne lit pas les PDF.
+
+## 6. Question suivante
+
+La piste des densités de temps d'arrêt s'arrête. Tao, Korec et
+Everett sont du même type. Ne pas lire Terras pour en extraire une
+autre densité, ni redémontrer le théorème 2, ni en copier la borne au
+pas \(N\).
+
+Prochaine question, axe **A**, non entamée. Steiner (1977) est encore
+non obtenu. Lire seulement l'énoncé du théorème qui porte sur les
+cycles de Syracuse. S'il exclut seulement un cycle, le classer comme
+contrainte sur les cycles, ALREADY KNOWN pour cette portée, NO-GO, et
+ne pas le redémontrer. S'il exclut une trajectoire non bornée, copier
+les hypothèses. Si le PDF n'est pas obtenu, le consigner et ne pas
+deviner. Ne pas rouvrir \(P(2)\), les conjectures 4.11–4.14,
+Simons–de Weger, Eliahou, Everett, Terras, Tao, Korec, H16, ni le
+§2.7.
+
+Ne pas ouvrir ce cycle avant la relecture indépendante du présent
+cycle.

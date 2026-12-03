@@ -333,3 +333,12 @@ La préface du volume dit que le chapitre de 2010 révise cet article.
 Cette phrase ne classe pas le chapitre. Hors des textes lus,
 l'antériorité est PRIOR ART UNVERIFIED. Ne pas la tenir pour un
 théorème nouveau.
+
+## H17 — Temps d'arrêt presque sûr d'Everett (axe A) — FERMÉ (B30)
+Everett, théorème 2, lu sur LA-6449-MS, dit que la densité des entiers
+positifs qui ont un itéré strictement plus petit vaut \(1\). La page 42
+du journal annonce la même phrase. C'est le même type de densité que
+B20 et B23. Le point \(1\) n'est pas dans l'ensemble, et \(-5\) a un
+itéré plus petit sans atteindre \(1\) (X69). L'énoncé ne donne pas
+\(\sigma(n)=O(\log n)\) et n'exclut aucune trajectoire. Ne pas le
+redémontrer, ni en copier la descente au pas \(N\).

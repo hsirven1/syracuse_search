@@ -10,29 +10,25 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6161861879` confirme X68, le domaine de (2.32) et le statut
-de H16. Le commentaire du script nommait la majoration à la place de
-l'infériorité stricte. Ce correctif de formulation attend sa relecture
-indépendante. Ne pas ouvrir le cycle 025 avant cette relecture. Au
-3 décembre 2026, le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est
-encore dans la fenêtre. Le cycle 024 est le second. Ce correctif n'est
-pas un cycle. La fenêtre ne lève pas l'attente de relecture.
+La revue `6161925008` confirme le correctif de formulation du cycle
+024. Aucune correction. Le cycle 025 est la lecture du théorème 2
+d'Everett. Il attend sa relecture indépendante. Ne pas ouvrir le cycle
+026 avant cette relecture. Au 3 décembre 2026, le cycle 023, commit
+`da8b0ba` à 00:12:39 UTC, est encore dans la fenêtre. Le cycle 024 est
+le second. Le cycle 025 est le troisième. La fenêtre ne lève pas
+l'attente de relecture.
 
-## 1. [A] Énoncé d'Everett 1977 sur le temps d'arrêt presque sûr — PROCHAINE QUESTION (cycle 025), non entamée
-Everett, *Adv. Math.* 25 (1977), 42–45, est encore marqué [S]. Lire
-seulement l'énoncé du théorème de temps d'arrêt presque sûr. S'il dit
-seulement que presque tout entier a un temps d'arrêt fini, classer
-ALREADY KNOWN comme théorème de densité du même type, NO-GO, et ne pas
-le redémontrer. S'il donne \(\sigma(n)=O(\log n)\) sur un ensemble de
-densité 1, ou une contrainte sur toute trajectoire divergente, copier
-les hypothèses. Si le PDF n'est pas obtenu, le consigner et ne pas
-deviner. Ne pas ouvrir Terras au-delà du théorème 1.2. Ne pas rouvrir
-H16, le §2.7 du Monthly 1985, le nœud 9, le PDF de 2003, le chapitre
-AMS, B29, X64, ni le domaine de (2.32) corrigé par X68. Ne pas ouvrir
-ce cycle avant la fin du blocage ci-dessus. Les cycles 022 à 024 ont
-clos la comparaison de H16 aux affichages de (2.31) et (2.32). Le
-chapitre AMS 2010 reste non lu : cela maintient PRIOR ART UNVERIFIED
-hors des textes lus, et ce n'est pas ce cycle.
+## 1. [A] Énoncé de Steiner 1977 sur les cycles — PROCHAINE QUESTION (cycle 026), non entamée
+Steiner (1977) est encore non obtenu. Lire seulement l'énoncé du
+théorème qui porte sur les cycles de Syracuse. S'il exclut seulement
+un cycle, classer cette portée ALREADY KNOWN, NO-GO, et ne pas le
+redémontrer. S'il exclut une trajectoire non bornée, copier les
+hypothèses. Si le PDF n'est pas obtenu, le consigner et ne pas
+deviner. Ne pas rouvrir \(P(2)\), les conjectures 4.11–4.14,
+Simons–de Weger, Eliahou, Everett, Terras au-delà du théorème 1.2,
+Tao, Korec, H16, le §2.7, ni le domaine de (2.32). Ne pas ouvrir ce
+cycle avant la fin du blocage ci-dessus. Le théorème 2 d'Everett est
+une densité (B30). Cette piste s'arrête.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -43,6 +39,13 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 025 (3 déc. 2026) : la revue `6161925008` confirme le sens du
+  test de \(U_D\). Aucune correction. Le théorème 2 d'Everett, lu sur
+  LA-6449-MS, dit que \(A(M)/M\to 1\). La page 42 du journal annonce
+  la même phrase. ALREADY KNOWN. NO-GO pour le redémontrer. Le point
+  \(1\) n'est pas compté, et \(-5\) descend sans atteindre \(1\) (X69).
+  Aucune trajectoire n'est exclue. Le cycle 026 n'est pas ouvert.
+  [cycle-025](cycles/cycle-025.md)
 - Correctif de formulation du cycle 024 (3 déc. 2026, revue
   `6161861879`) : X68, le domaine signé de \(U_D\) et l'inversion par
   l'ordre sont confirmés. H16 reste ouverte. B29 est inchangé. Le test

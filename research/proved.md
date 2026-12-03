@@ -961,6 +961,26 @@ Revue indépendante `6094661090` (PR #27, SHA
 `2a62373e03faa22836505a759d7eebfc06f5be10`) : X47 confirmé. Aucune
 correction du cycle 017. Le cycle 018 vient ensuite.
 
+Revue indépendante `6161925008` (PR #27, SHA
+`c31fbf846538f19ac3dc287b4ca2b79ff7d42bd9`) : le sens du test, le
+cycle \(-5\), le témoin \((1,2,2,\ldots)\) et la suite injective
+confirmés. Le compte des minima \(2j^2+1\) est au plus \(\sqrt x\).
+Aucune correction. Le cycle 024 n'est pas réécrit. Le cycle 025 vient
+ensuite.
+
+**B30 — Le théorème 2 d'Everett est une densité** (PROVED VIA
+PUBLISHED THEOREM, cycle 025). Pour la fonction (1), qui est \(T\),
+presque tout entier positif \(m\) a un itéré strictement plus petit,
+au sens où \(A(M)/M\to 1\). Ici \(A(M)\) compte les \(m\le M\) qui ont
+un tel itéré. La page 42 du journal annonce la même phrase. La preuve
+n'est pas reproduite. Le point \(1\) n'est pas compté, et le prédicat
+n'est pas l'atteinte de \(1\) (X69). L'énoncé ne donne pas
+\(\sigma(n)=O(\log n)\) et n'exclut aucune trajectoire. Les pairs
+\(n\ge 2\) et les \(n>1\) congrus à \(1\pmod 4\) descendent en au plus
+deux pas : c'est X40 transporté de \(U\) à \(T\). Ce partage n'est pas
+le théorème.
+ALREADY KNOWN. NO-GO pour le redémontrer.
+
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 
 Preuves écrites, relues par leurs auteurs successifs, **non revues ni fusionnées**.
