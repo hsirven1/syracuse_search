@@ -13,8 +13,10 @@ théorème 4. La carte imprimée fixe \(f(1)=1\), donc elle n'est pas la
 carte \(T\) du dépôt (X73). La revue `6162397042` confirme
 l'équation de fermeture d'exposant \(k\) et ce témoin. Elle propose
 d'en tirer l'unicité de \((1,1,1)\) par le théorème 3(b) de
-Simons–de Weger : ce report n'est pas adopté (§8). L'affichage
-d'exposant \(\ell\) n'est pas cette équation (X74).
+Simons–de Weger : ce renvoi direct n'est pas adopté (§8). La revue
+`6162489706` le sépare de l'application du lemme 15 à la période
+doublée (§9). L'affichage d'exposant \(\ell\) n'est pas cette
+équation (X74).
 
 ## 0. Revue traitée et fenêtre
 
@@ -153,8 +155,10 @@ seulement que l'exclusion d'un cycle ne force pas la descente.
 Simons–de Weger, déjà lus, disaient que le seul \(1\)-cycle positif est
 \(\{1,2\}\). Le scan confirme que l'objet est un circuit qui boucle, et
 il précise que la phrase finale est écrite pour \(f\), avec \(f(1)=1\).
-Le §8 relit seulement le §2.1 et les lemmes 15, 17 et 18(a) de cette
-version. Le reste n'est pas rouvert.
+Le §8 relit le §2.1 et les lemmes 15, 17 et 18(a). Le §9 rouvre le
+§1.1, le §1.2, les corollaires 5 et 11 et la preuve du lemme 15, pour
+la période doublée seulement. Les lemmes 7, 10, 12 et 14 ne sont pas
+refaits.
 
 ## 5. Statut
 
@@ -163,10 +167,10 @@ H16, B29, B30, B31, X71 et X72 restent inchangés. \(P(2)\) et les
 conjectures 4.11 à 4.14 ne sont pas rouverts. Le lemme de Baker n'est
 pas une prémisse.
 
-Le script donne 13 lignes `PASS`. Il ne lit pas le scan. Sept lignes
+Le script donne 15 lignes `PASS`. Il ne lit pas le scan. Sept lignes
 reprennent la première rédaction. La ligne \(T(1)=2\) y ajoute
-\(S(1)=1\). Les cinq autres sont celles du §8. La recherche jusqu'à
-\(1024\) n'est pas une preuve d'unicité.
+\(S(1)=1\). Cinq lignes sont celles du §8, et deux celles du §9.
+La recherche jusqu'à \(2048\) n'est pas une preuve d'unicité.
 
 ## 6. Mises à jour de la mémoire
 
@@ -302,4 +306,89 @@ l'unicité. Aucune trajectoire non bornée n'est exclue. H18 reste
 fermé. H16, B29, B30 et B31 sont inchangés. Le cycle 027 n'est pas
 ouvert.
 
-Le script donne 13 lignes `PASS`.
+À cette relecture, le script donne 13 lignes `PASS`. Le §9 en ajoute
+deux.
+
+## 9. Revue `6162489706`
+
+La revue `6162489706` porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW`
+et le SHA `b295d428d39bae4c6b78d4b8256bf4645df550f6`, tête de la PR #27
+au moment de cette relecture. Elle confirme l'identité
+\(T^j(n)+1=3^j 2^{k-j}h\) pour \(0\le j\le k\), le premier terme pair
+\(3^k h-1\), et la réciproque de
+\((2^{k+\ell}-3^k)h=2^\ell-1\). Pour une paire fixée, (3) doit être
+accompagnée du test de divisibilité. Le scan n'est pas revu. Le glyphe,
+la table et le lemme de Baker restent non adoptés. Le PDF de l'*Acta
+Arithmetica* n'est pas ouvert.
+
+### Les deux paires
+
+Les paires \((2,3)\) et \((3,5)\) séparent les inégalités, pas les
+équations (X74). Avec l'exposant \(\ell\), \(0<2^5-3^3=5\le 7\) et
+\(0<2^8-3^5=13\le 31\). Pour (3), \(23>7\) et \(229>31\). Le reste de
+\(7\) par \(5\) est \(2\), et le reste de \(31\) par \(13\) est \(5\).
+Les coefficients \(23\) et \(229\) dépassent le membre de droite, donc
+ils ne divisent pas non plus. Aucune de ces paires ne donne un entier
+\(h>0\). L'exposant de l'équation de fermeture est \(k\), parce que la
+montée est \(T^j(n)+1=3^j 2^{k-j}h\). L'accord en \((1,1,1)\) ne
+justifie pas la substitution.
+
+### Période doublée
+
+Le renvoi direct du cas \(m=1\) reste celui du §8. Le lemme 18(a)
+couvre \(69\le m\le 75\), le lemme 17 couvre \(2\le m\le 68\), et la
+phrase de preuve du théorème 3(b) invoque le lemme 18(a). Le §1.4 et
+le §2.1 attribuent \(m=1\) à Steiner. Ce renvoi n'est pas adopté.
+
+Le lemme 15 s'applique à une période doublée, sans le cas \(m=1\) de
+l'énoncé 3(b). Soient \(k,\ell,h\ge 1\) une solution de l'équation
+d'exposant \(k\). Le §8 donne un impair \(n=2^k h-1\), avec \(S(n)=n\).
+La suite de \(T\) a la période \(p=k+\ell\) : \(k\) pas strictement
+croissants, de l'impair \(n\) jusqu'au pair \(m=3^k h-1\), puis \(\ell\)
+divisions par \(2\), strictement décroissantes, qui reviennent à \(n\).
+Pour \(0\le j<k\),
+\[
+T^{j+1}(n)-T^j(n)=3^j 2^{k-j-1}h>0.
+\]
+
+On lit la même orbite sur un intervalle de longueur \(2p\). Les minima
+locaux ont les indices \(0\) et \(p\), et la même valeur \(n\). Les
+maxima ont les indices \(k\) et \(p+k\). C'est un \(2\)-cycle au sens
+du §1.2 de la version 1.44, même empreinte que le cycle 016. Ce
+paragraphe dit que prendre la période minimale n'est pas essentiel
+pour les arguments, et il indice les minima. Les deux équations de
+chaîne sont la même équation. On a \(K=2k\) et \(L=2\ell\). Le dernier
+maximum est à l'indice \(2k+\ell\le 2p-1\), puisque \(\ell\ge 1\).
+
+Le \(2\)-cycle trivial est le double de \(\{1,2\}\), soit \(1,2,1,2\).
+C'est \((1,1,1)\). Toute autre solution positive a \(n\neq 1\). Comme
+\(n\) est impair, \(n\ge 3\). Le §1.1 appelle non trivial un \(m\)-cycle
+qui contient un entier naturel supérieur à \(2\).
+
+Le lemme 15 énonce qu'il n'existe pas de \(m\)-cycle non trivial pour
+\(2\le m\le 63\). La seule solution positive de l'équation d'exposant
+\(k\) est donc \((1,1,1)\).
+
+Cette conclusion ne relit pas le théorème 4. Elle ne décide pas
+l'équation affichée, celle dont le \(3\) porte l'exposant \(\ell\).
+Elle ne dit rien d'une trajectoire qui ne revient pas.
+
+La preuve imprimée du lemme 15 compare
+\(K<K_1(63)<4{,}8181\cdot 10^{15}\) au minorant
+\(K>5{,}7509\cdot 10^{15}\) du corollaire 11. Pour \(2\le m\le 63\),
+ce minorant est le plus faible de la liste : les lignes \(m\le 29\)
+sont plus hautes. Il passe par le corollaire 5, qui utilise
+\(x_{\min}\ge X_0=5\cdot 2^{60}\), borne citée au §1.3 d'après
+Oliveira e Silva. Les lemmes 7, 10, 12 et 14 ne sont pas refaits.
+Le parcours des entiers jusqu'à \(X_0\) n'est pas refait.
+
+### Statut
+
+B32 garde la phrase finale lue sur le scan et ajoute cette application.
+X74 réserve le contre-exemple à l'inégalité. H18 reste fermé. H16,
+B29, B30 et B31 sont inchangés. Aucune trajectoire non bornée n'est
+exclue. Le cycle 027 n'est pas ouvert.
+
+Le script donne 15 lignes `PASS`. La recherche jusqu'à \(2048\) retrouve
+les mêmes paires et la seule solution \((1,1,1)\). Elle ne prouve pas
+l'unicité : c'est le lemme 15 qui l'énonce pour l'exposant \(k\).

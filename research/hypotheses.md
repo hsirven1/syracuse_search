@@ -355,6 +355,9 @@ qu'aucun circuit sous \(f\) n'est un cycle. C'est une exclusion de
 cycle. \(f(1)=1\), donc cette phrase n'est pas un énoncé sur la carte
 \(T\) (X73). L'équation de fermeture dérivée de \(T\) a l'exposant
 \(k\). L'affichage a l'exposant \(\ell\). Les deux coïncident en
-\((1,1,1)\) et ne s'identifient pas (X74). Le circuit de \(7\) vaut
-\(13\) et ne boucle pas. Le théorème 3(b) de Simons–de Weger ne prouve
-pas l'unicité de \((1,1,1)\). Ne pas redémontrer le théorème 4.
+\((1,1,1)\) et ne s'identifient pas (X74). Les paires \((2,3)\) et
+\((3,5)\) séparent les inégalités, pas les solutions. Le circuit de
+\(7\) vaut \(13\) et ne boucle pas. Le cas \(m=1\) du théorème 3(b)
+n'est pas la preuve adoptée. L'unicité de l'équation d'exposant \(k\)
+est l'application du lemme 15 à la période doublée. Elle ne décide pas
+l'équation d'exposant \(\ell\). Ne pas redémontrer le théorème 4.

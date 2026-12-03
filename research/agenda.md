@@ -10,14 +10,16 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162397042` confirme l'équation de fermeture d'exposant \(k\)
-et X73. Le report de l'unicité de \((1,1,1)\) par le théorème 3(b) de
-Simons–de Weger n'est pas adopté. X74 sépare l'exposant affiché
-\(\ell\) de l'équation écrite. Ce correctif attend sa relecture
-indépendante. Ne pas ouvrir le cycle 027 avant cette relecture. Au
-3 décembre 2026, le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est
-encore dans la fenêtre. Les cycles 024, 025 et 026 sont les trois
-suivants. La fenêtre ne lève pas l'attente de relecture.
+La revue `6162489706` confirme l'identité de fermeture, sa réciproque
+et le renvoi imprimé du cas \(m=1\). X74 est resserré : \((2,3)\) et
+\((3,5)\) séparent les inégalités, et les restes \(2\) et \(5\)
+montrent qu'elles ne résolvent aucune des deux équations. L'unicité
+de l'équation d'exposant \(k\) est l'application du lemme 15 à la
+période doublée. Ce correctif attend sa relecture indépendante. Ne
+pas ouvrir le cycle 027 avant cette relecture. Au 3 décembre 2026,
+le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est encore dans la
+fenêtre. Les cycles 024, 025 et 026 sont les trois suivants. La
+fenêtre ne lève pas l'attente de relecture.
 
 ## 1. [B] Nombre de circuits avant la première descente — PROCHAINE QUESTION (cycle 027), non entamée
 Pour les impairs \(n>1\), poser \(k=v_2(n+1)\), \(h=(n+1)/2^k\),
@@ -45,6 +47,20 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 026 (3 déc. 2026, revue `6162489706`) : l'identité
+  \(T^j(n)+1=3^j 2^{k-j}h\), le premier terme pair \(3^k h-1\) et la
+  réciproque de \((2^{k+\ell}-3^k)h=2^\ell-1\) sont confirmés. X74
+  réserve le contre-exemple à l'inégalité (3). Pour \((2,3)\), le
+  reste est \(2\) ; pour \((3,5)\), le reste est \(5\). Ces paires ne
+  donnent pas d'entier \(h>0\). L'exposant \(k\) vient de la montée.
+  Le cas \(m=1\) du théorème 3(b) reste le renvoi à Steiner et n'est
+  pas adopté. Le lemme 15, appliqué au même circuit lu sur la période
+  \(2p\), exclut toute autre solution positive de l'équation d'exposant
+  \(k\). La borne \(x_{\min}\ge 5\cdot 2^{60}\) n'est pas refaite.
+  L'équation d'exposant \(\ell\) n'est pas décidée. Aucune trajectoire
+  non bornée n'est exclue. Le script donne 15 lignes `PASS`. Le cycle
+  027 n'est pas ouvert.
+  [cycle-026](cycles/cycle-026.md)
 - Correctif du cycle 026 (3 déc. 2026, revue `6162397042`) : l'équation
   de fermeture d'exposant \(k\) est confirmée. Pour un impair positif,
   le premier terme pair est \(m=3^k h-1\), et \(S(n)=n\) équivaut à

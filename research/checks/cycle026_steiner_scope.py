@@ -3,8 +3,9 @@
 
 Le scan de Steiner n'est pas dans le dépôt. Ces contrôles ne le relisent
 pas. Ils vérifient l'identité de montée, l'équation de fermeture d'exposant
-k, le point (1, 1, 1), les témoins 1 et 7, et deux paires où l'exposant
-affiché l ne peut pas remplacer k. La recherche jusqu'à 1024 n'est pas
+k, le point (1, 1, 1), les témoins 1 et 7, et deux paires où l'inégalité
+d'exposant l n'est pas (3). Ces paires ne donnent pas d'entier h. Le double
+de (1, 1, 1) est le 2-cycle trivial. La recherche jusqu'à 2048 n'est pas
 une preuve d'unicité.
 
 Usage : python3 research/checks/cycle026_steiner_scope.py
@@ -70,26 +71,57 @@ def passes() -> list[str]:
     # (3, 5) : 0 < 256-243=13 ≤ 31, tandis que 256-27=229 > 31.
     if 0 < 2**8 - 3**5 <= 2**5 - 1 and 2**8 - 3**3 > 2**5 - 1 and (2**5 - 1) % (2**8 - 3**5):
         out.append("PASS (3,5) sépare l'exposant l de l'inégalité (3)")
+    # Restes 2 et 5 : aucune des deux paires n'est une solution entière.
+    if (
+        (2**3 - 1) % (2**5 - 3**3) == 2
+        and (2**3 - 1) % (2**5 - 3**2) == 7
+        and (2**5 - 1) % (2**8 - 3**5) == 5
+        and (2**5 - 1) % (2**8 - 3**3) == 31
+    ):
+        out.append("PASS (2,3) et (3,5) ont les restes 2 et 5, sans entier h")
+    orbit_double = [1]
+    x = 1
+    for _ in range(3):
+        x = T(x)
+        orbit_double.append(x)
+    if orbit_double == [1, 2, 1, 2] and orbit_double[0] == orbit_double[2] == 1:
+        out.append("PASS le double de (1,1,1) est le 2-cycle trivial 1,2,1,2")
 
     identity_ok = True
     for n in range(1, 65536, 2):
         kk = v2(n + 1)
         hh = (n + 1) // 2**kk
         x = n
+        previous = n
         for j in range(1, kk + 1):
             x = T(x)
             if x + 1 != 3**j * 2 ** (kk - j) * hh:
                 identity_ok = False
                 break
-            if (j < kk and x % 2 == 0) or (j == kk and x % 2 == 1):
+            if j < kk and (x % 2 == 0 or x <= previous):
                 identity_ok = False
                 break
+            if j == kk and x % 2 == 1:
+                identity_ok = False
+                break
+            previous = x
         if not identity_ok:
             break
         m = 3**kk * hh - 1
         ee = v2(m)
+        y = m
+        descent_ok = True
+        for _ in range(ee):
+            if y % 2 or y < 2:
+                descent_ok = False
+                break
+            nxt = y // 2
+            if nxt >= y:
+                descent_ok = False
+                break
+            y = nxt
         s = m // 2**ee
-        if x != m or s % 2 == 0:
+        if x != m or s % 2 == 0 or not descent_ok or y != s:
             identity_ok = False
             break
         eq = (2 ** (kk + ee) - 3**kk) * hh == 2**ee - 1
@@ -104,9 +136,9 @@ def passes() -> list[str]:
     l_ineq = []
     l_sol = []
     coeffs_odd = True
-    for ell in range(1, 1025):
+    for ell in range(1, 2049):
         rhs = 2**ell - 1
-        for kk in range(1, 1025):
+        for kk in range(1, 2049):
             d = 2 ** (kk + ell) - 3**kk
             if d % 2 == 0:
                 coeffs_odd = False
@@ -126,7 +158,7 @@ def passes() -> list[str]:
         and l_sol == [(1, 1, 1)]
         and l_ineq == [(1, 1), (2, 3), (3, 5)]
     ):
-        out.append("PASS jusqu'à 1024, (3) et les deux équations ne donnent que (1,1,1), hors les deux paires")
+        out.append("PASS jusqu'à 2048, (3) et les deux équations ne donnent que (1,1,1), hors les deux paires")
     return out
 
 
@@ -134,8 +166,8 @@ def main() -> None:
     rows = passes()
     for row in rows:
         print(row)
-    if len(rows) != 13 or any(not row.startswith("PASS") for row in rows):
-        raise SystemExit(f"attendu 13 PASS, obtenu {rows}")
+    if len(rows) != 15 or any(not row.startswith("PASS") for row in rows):
+        raise SystemExit(f"attendu 15 PASS, obtenu {rows}")
 
 
 if __name__ == "__main__":

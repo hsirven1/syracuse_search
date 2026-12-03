@@ -1022,7 +1022,8 @@ pas adoptées. Le majorant de Hoeffding n'est pas substitué à \(49\).
 
 **B32 — Steiner exclut un circuit qui boucle** (PROVED VIA PUBLISHED
 THEOREM pour la phrase finale lue sur le scan ; l'identité de
-fermeture est élémentaire, cycle 026 §8). Pour un impair positif \(n\),
+fermeture est élémentaire, cycle 026 §8 ; l'unicité de l'équation
+d'exposant \(k\) est le lemme 15 sur la période doublée, cycle 026 §9). Pour un impair positif \(n\),
 \(k=v_2(n+1)\), \(h=(n+1)/2^k\) et \(m=3^k h-1\), le premier terme pair
 de \(T\) est \(m\), et \(S(n)=m/2^{v_2(m)}\). On a \(S(n)=n\) si et
 seulement si \((2^{k+\ell}-3^k)h=2^\ell-1\). L'inégalité (3),
@@ -1034,21 +1035,45 @@ dit que la seule solution positive de l'équation qu'il appelle (2) est
 \(k=\ell=h=1\). La phrase finale dit qu'aucun circuit sous \(f\) n'est
 un cycle, avec \(f(1)=1\). L'affichage de (2) porte l'exposant \(\ell\)
 et la preuve écrit \(k\). Ces formules coïncident en \((1,1,1)\) et
-n'y sont pas identifiées (X74). L'unicité de la formule affichée ne
-découle pas de l'équation de fermeture. Le lemme de Baker, la table et
-\(2436\) ne sont pas adoptés. Le théorème 3(b) de Simons–de Weger,
-version 1.44, inclut \(m=1\) dans son énoncé ; les lemmes 15, 17 et
-18(a) partent de \(m\ge 2\), et le §2.1 renvoie ce cas à Steiner. Ce
-théorème n'est pas la preuve de l'unicité de \((1,1,1)\). Aucune
-trajectoire non bornée n'est exclue. ALREADY KNOWN pour la portée de
-cycle. NO-GO pour redémontrer le théorème 4.
+n'y sont pas identifiées (X74). Les paires \((2,3)\) et \((3,5)\)
+séparent les inégalités : les restes sont \(2\) et \(5\), donc elles
+ne fournissent pas d'entier \(h>0\) et ne séparent pas les solutions.
+L'exposant \(k\) vient de \(T^j(n)+1=3^j 2^{k-j}h\). L'unicité de la
+formule affichée, d'exposant \(\ell\), ne découle pas de l'équation
+de fermeture. Le lemme de Baker, la table et \(2436\) ne sont pas
+adoptés. Le renvoi direct du cas \(m=1\) du théorème 3(b) de
+Simons–de Weger, version 1.44, n'est pas adopté : les lemmes 15, 17
+et 18(a) partent de \(m\ge 2\), le §2.1 renvoie ce cas à Steiner, et
+la phrase de preuve invoque le lemme 18(a). L'unicité de l'équation
+d'exposant \(k\) est une autre application. Une solution positive
+donne un circuit de période \(p=k+\ell\). Sur l'intervalle de longueur
+\(2p\), les minima d'indices \(0\) et \(p\) valent le même \(n\). Le
+§1.2 compte ces minima par indices et n'exige pas une période
+minimale. Si la solution n'est pas \((1,1,1)\), alors \(n\ge 3\), et
+ce \(2\)-cycle est non trivial au sens du §1.1. Le lemme 15 l'exclut.
+La seule solution positive est donc \((1,1,1)\). PROVED VIA PUBLISHED
+THEOREM pour cette application. Sa preuve imprimée utilise
+\(x_{\min}\ge 5\cdot 2^{60}\), citée au §1.3 ; ce calcul, les lemmes
+7, 10, 12 et 14, le glyphe et l'équation d'exposant \(\ell\) ne sont
+pas refaits. Aucune trajectoire non bornée n'est exclue. ALREADY
+KNOWN pour la portée de cycle. NO-GO pour redémontrer le théorème 4.
 
 Revue indépendante `6162397042` (PR #27, SHA
 `4a849a7bc7b25ae6cc5dc23aa4bea58b542396a2`) : l'équation de fermeture
 d'exposant \(k\), le témoin \(7\) et X73 confirmés. Le report de
 l'unicité par le théorème 3(b) n'est pas adopté. X74 sépare les deux
 exposants. Le scan n'est pas dans la PR ; le glyphe n'est pas revu par
-cette revue. Le script donne 13 lignes `PASS`.
+cette revue. Le script donne alors 13 lignes `PASS`.
+
+Revue indépendante `6162489706` (PR #27, SHA
+`b295d428d39bae4c6b78d4b8256bf4645df550f6`) : l'identité, la réciproque
+et le renvoi imprimé du cas \(m=1\) confirmés. Correction : X74 réserve
+le contre-exemple à l'inégalité. Les restes \(2\) et \(5\) montrent que
+\((2,3)\) et \((3,5)\) ne sont solutions d'aucune des deux équations.
+L'unicité de l'équation d'exposant \(k\) est l'application du lemme 15
+à la période doublée, pas le cas \(m=1\) du théorème 3(b). L'équation
+d'exposant \(\ell\) reste non décidée par ce lemme. Le script donne
+15 lignes `PASS`.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 
