@@ -410,3 +410,47 @@ Le rectangle \(|n|\le 128\), \(1\le t\le 64\), compte \(8065\) états
 après un premier pas impair de chaque côté du signe. Il ne remplace
 pas la congruence. Le script donne \(14\) lignes `PASS`. Le cycle 032
 n'est pas ouvert.
+
+## 10. Correctif de la revue `6163681321`
+
+La revue porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW` et le SHA
+`98c595e0bce4f7b9ffd07992e3e74e0ddd223601`, tête de la PR #27 au moment
+de cette relecture. Elle confirme B38, X81, B39 et X82, y compris la
+hausse des deux hauteurs sur un même pas et les départs négatifs de
+X82. Aucune de ces conclusions n'est retirée. Chang, théorème 3.1 et
+§4(2), déjà lus, ne sont pas rouverts. L'antériorité de B39 au-delà
+de ces pages reste PRIOR ART UNVERIFIED. Bell–Lagarias, équation
+(1.1), est cité et n'est pas ouvert. Aucune trajectoire n'est exclue.
+
+Le message du certificat disait « \(8065\) départs » de chaque signe.
+Ce compte n'est pas un nombre de départs. La fenêtre parcourt
+\(n\in[-128,-1]\cup[1,128]\), soit \(128\) départs de chaque signe, et
+les temps \(1\le t\le 64\). Le compteur augmente lorsque le préfixe
+de longueur \(t\) a déjà contenu un pas impair. Pour \(|n|\le 128\),
+ce préfixe pair a la longueur \(v_2(|n|)\le 7\). La somme de ces
+longueurs est
+\[
+\sum_{k\ge 1}\lfloor 128/2^k\rfloor=64+32+16+8+4+2+1=127.
+\]
+Chaque signe a donc \(128\times 64-127=8065\) couples \((n,t)\)
+admissibles. Le départ nul est hors de ce rectangle : son produit est
+vide. Le §9 distinguait déjà ces états des départs. La comparaison
+numérique ne remplace pas la congruence.
+
+B38, X81, B39 et X82 sont inchangés. Le script donne \(14\) lignes
+`PASS`. Le cycle 032 n'est pas ouvert.
+
+## 11. Prochaine question, inchangée
+
+Axe **C**, cycle 032, non entamé. Lire seulement l'énoncé de Matthews
+et Watts, *Acta Arith.* 43 (1984). Si, pour la carte du dépôt, il ne
+donne que l'incompatibilité déjà écrite en B6, classer ALREADY KNOWN
+et ne pas le redémontrer. Si le PDF n'est pas obtenu, écrire PRIOR
+ART UNVERIFIED et ne pas deviner. Ne pas rouvrir l'entrée 123 du
+fichier déjà empreinté. Ne pas ajouter un coefficient de valuation,
+ni une fonction du couple déjà fermée par B39. Ne pas lire X82 comme
+une contrainte. Ne pas rouvrir B17, B18, B19, Chang, H16, le §6,
+`math/0309224` pour la même phrase, le PDF de 1999, Terras, Tao,
+Korec, Everett, Steiner, Chamberland, Garcia–Tal, ni la série réelle
+de B37. Ne pas ouvrir le cycle 032 avant la relecture indépendante
+du correctif de message de la revue `6163681321`.

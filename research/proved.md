@@ -1216,8 +1216,11 @@ incompatibilité. Les coefficients \(5\), \(1\) et \(3\) ont pour
 somme \(9\), donc le maximum des trois écarts vaut au moins
 \(\log_2(9/5)/3\), borne atteinte pour \(d=0\) et
 \(c=\log_2(15/8)/3\). Aucune correction de la comparaison \(9>5\).
-La revue `6163618686` confirme cet énoncé. Le script donne 14 lignes
-`PASS`.
+La revue `6163618686` confirme cet énoncé. La revue `6163681321`
+confirme B38, X81, B39 et X82. Aucune correction de ces énoncés.
+Le certificat compte \(8065\) couples \((n,t)\) admissibles pour
+chacun des \(128\) départs de chaque signe, et non \(8065\) départs.
+Le script donne 14 lignes `PASS`.
 
 **B39 — Aucune fonction réelle du couple de valuations n'est une
 fonction de Lyapunov stricte** (PROUVÉ, cycle 031 §7). Pour toute
@@ -1233,8 +1236,9 @@ strictement supérieur à \(27/16\), et \(g\) se télescope : un même
 pas augmente les deux hauteurs de plus de \(\log_2(27/16)/3\). Pour
 \(9+64s\), le couple terminal est \((1,2)\) exactement lorsque \(s\)
 est pair ; \(U^3(73)=125\) a le couple \((1,3)\). Aucun
-ensemble fini de départs ne rétablit la décroissance. La revue
-`6163618686` confirme cet énoncé. Le théorème
+ensemble fini de départs ne rétablit la décroissance. Les revues
+`6163618686` et `6163681321` confirment cet énoncé. Aucune
+correction. Le théorème
 3.1 de Chang et le §4(2), déjà lus, ne sont pas rouverts et ne
 disent pas cet énoncé. L'antériorité au-delà de ces pages est
 PRIOR ART UNVERIFIED. Aucune nouveauté n'est revendiquée. Aucune

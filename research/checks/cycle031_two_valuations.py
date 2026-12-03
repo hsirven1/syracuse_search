@@ -13,8 +13,11 @@ Le correctif vérifie le segment 9→7→11→17, la famille
 produit de B37. La revue 6163618686 précise que les
 coefficients 5, 1 et 3 ont pour somme 9, que les deux
 hauteurs partagent un pas sur 9+128s, et que la somme
-3-adique porte sur les états impairs. Les fenêtres
-finies ne remplacent pas les identités.
+3-adique porte sur les états impairs. La revue
+6163681321 confirme ces énoncés. Le compte 8065 porte
+sur les couples (n, t) qui suivent un pas impair, parmi
+128 départs de chaque signe, et non sur 8065 départs.
+Les fenêtres finies ne remplacent pas les identités.
 
 Usage : python3 research/checks/cycle031_two_valuations.py
 """
@@ -369,12 +372,26 @@ def passes() -> list[str]:
     # des états impairs égale v3(n), pour n≠0. Donc v3(P_t)=-O-v3(n)
     # et v3(n P_t)=-O. La fenêtre ne remplace pas l'argument :
     # une queue exclusivement paire forcerait son premier état à 0.
+    # Il y a 128 départs de chaque signe. Le compteur suit les
+    # temps t qui ont déjà vu un pas impair. Pour |n|≤128, la
+    # longueur du préfixe pair est v2(n)≤7. Leur somme vaut
+    # ∑_{k≥1} ⌊128/2^k⌋=127, donc 128×64−127=8065 couples.
     seen_pos = 0
     seen_neg = 0
+    starts_pos = 0
+    starts_neg = 0
+    prefix_pos = 0
+    prefix_neg = 0
     valuation_ok = True
     n0 = 0
     t = 0
     for n0 in list(range(-128, 0)) + list(range(1, 129)):
+        if n0 > 0:
+            starts_pos += 1
+            prefix_pos += v2(n0)
+        else:
+            starts_neg += 1
+            prefix_neg += v2(n0)
         state = n0
         odds = 0
         odd_valuation = 0
@@ -400,14 +417,29 @@ def passes() -> list[str]:
                     break
         if not valuation_ok:
             break
-    if valuation_ok and seen_pos == 8065 and seen_neg == 8065:
+    prefix_closed = sum(128 // (1 << k) for k in range(1, 8))
+    pair_count = 128 * 64 - prefix_closed
+    if (
+        valuation_ok
+        and starts_pos == 128
+        and starts_neg == 128
+        and prefix_pos == prefix_closed
+        and prefix_neg == prefix_closed
+        and prefix_closed == 127
+        and pair_count == 8065
+        and seen_pos == pair_count
+        and seen_neg == pair_count
+    ):
         out.append(
-            "PASS valuation : sur 8065 départs positifs et 8065 départs "
-            "négatifs, v3(P_t)=-O(t)-v3(n) et v3(n P_t)=-O(t)"
+            "PASS valuation : sur 8065 couples (n,t) admissibles "
+            "pour chaque signe, parmi 128 départs, "
+            "v3(P_t)=-O(t)-v3(n) et v3(n P_t)=-O(t)"
         )
     else:
         out.append(
             f"FAIL valuation pos={seen_pos} neg={seen_neg} "
+            f"starts={starts_pos},{starts_neg} "
+            f"prefix={prefix_pos},{prefix_neg} "
             f"ok={valuation_ok} n={n0} t={t}"
         )
     return out

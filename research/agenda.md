@@ -10,12 +10,12 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6163618686` est intégrée. Elle confirme B38, X81, B39 et
-X82. Les coefficients \(5\), \(1\) et \(3\) ont pour somme \(9\). Un
-même pas de la famille \(9+128s\) augmente les deux hauteurs. La
-somme 3-adique porte sur les états impairs, y compris l'indice \(0\).
-Le cycle 032 n'est pas ouvert tant que ce correctif n'est pas relu
-de façon indépendante.
+La revue `6163681321` est intégrée. Elle confirme B38, X81, B39 et
+X82. Aucune correction de ces énoncés. Le certificat comptait
+\(8065\) départs ; ce nombre est celui des couples \((n,t)\)
+admissibles, et chaque signe a \(128\) départs. Le cycle 032 n'est
+pas ouvert tant que ce correctif de message n'est pas relu de façon
+indépendante.
 
 ## 1. [C] Matthews–Watts 1984 — PROCHAINE QUESTION (cycle 032), non entamée
 Lire seulement l'énoncé du théorème de Matthews et Watts, *Acta
@@ -29,7 +29,7 @@ pas rouvrir l'entrée 123 du fichier déjà empreinté pour y relire la
 même annotation. Ne pas ajouter un coefficient de valuation à
 \(\log_2(n+1)\), ni une fonction du couple déjà fermée par B39.
 Ne pas lire X82 comme une contrainte. Ne pas ouvrir ce cycle avant
-la relecture du correctif de la revue `6163618686`. Ne pas rouvrir
+la relecture du correctif de message de la revue `6163681321`. Ne pas rouvrir
 B17, B18, B19, Chang, H16, le §6,
 `math/0309224` pour la même phrase, le PDF de 1999, Terras, Tao,
 Korec, Everett, Steiner, Chamberland, Garcia–Tal, ni la série réelle
@@ -44,6 +44,20 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 031 (3 déc. 2026, revue `6163681321`) : B38,
+  X81, B39 et X82 sont confirmés. Aucune correction de ces énoncés.
+  Les coefficients \(5\), \(1\) et \(3\) ont pour somme \(9\). Un
+  même pas de \(9+128s\) augmente les deux hauteurs. La somme
+  3-adique porte sur les états impairs. Le message du certificat
+  disait \(8065\) départs. Chaque signe a \(128\) départs, et
+  \(8065\) est le nombre de couples \((n,t)\) qui suivent un pas
+  impair. Les préfixes pairs ont pour somme
+  \(\sum_{k\ge 1}\lfloor 128/2^k\rfloor=127\), et
+  \(128\times 64-127=8065\). Chang et Bell–Lagarias ne sont pas
+  ouverts. L'antériorité de B39 reste non vérifiée au-delà des
+  pages déjà lues. Aucune trajectoire n'est exclue. Le script
+  donne 14 lignes `PASS`. Le cycle 032 n'est pas ouvert.
+  [cycle-031](cycles/cycle-031.md)
 - Correctif du cycle 031 (3 déc. 2026, revue `6163618686`) : B38,
   X81, B39 et X82 sont confirmés. Les coefficients \(5\), \(1\) et
   \(3\) ont pour somme \(9\), donc le maximum des trois écarts vaut
