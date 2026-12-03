@@ -1190,7 +1190,24 @@ la série réelle converge (X80) : le signe \(2^p/3^o>1\) utilise un
 reste positif. Sur \(\{1,2\}\), \(R(t)/t\to\tfrac12\log_2(4/3)\), et
 cette limite annule exactement la constante négative. La comparaison
 \(4^5>2\cdot 3^5\) ne donne que \(R(10m)>m\). Le script donne 8
-lignes `PASS`.
+lignes `PASS`. La revue `6163458428` confirme cet énoncé, X78, X79
+et X80. Aucune correction. La caractérisation ajoutée pour \(n<0\)
+n'est pas adoptée : elle citerait Garcia–Tal (6) sur la carte
+réfléchie, et ce PDF n'est pas rouvert.
+
+**B38 — Deux coefficients de valuation ne descendent pas** (PROUVÉ,
+cycle 031). Pour tous réels \(c,d\),
+\(V(n)=\log_2(n+1)+c\,v_2(n+1)+d\,v_2(3n+1)\) ne vérifie pas
+\(V(U(n))<V(n)\) pour tout impair \(n>1\). Les pas \(U(3)=5\),
+\(U(7)=11\) et \(U(9)=7\) suffisent. Sur \(7\to 11\), \(v_2(3n+1)\)
+vaut \(1\) aux deux bouts, donc l'écart est \(\beta-c\) et la
+décroissance exige \(c>\beta\). Les deux autres écarts exigent
+\(d<(c-\beta)/3\) et \(d>2c+\log_2(4/5)\). Ensemble, ces inégalités
+donneraient \(9<5\). Les formes larges donneraient \(9\le 5\). C'est
+l'obstruction de B17 avec un coefficient qui s'annule sur un des trois
+pas. Le théorème 3.1 de Chang et son §4(2), déjà lus, ne contiennent
+pas ce second terme. Aucune trajectoire n'est exclue. Le script donne
+6 lignes `PASS`.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

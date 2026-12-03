@@ -10,29 +10,24 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6163388037` confirme B37 pour \(n>0\). Pour tout entier
-\(n\le 0\), la série réelle converge (X80) : à \(n=-1\),
-\(A_t=-(2/3)^t\) sur une orbite bornée, et à \(n=0\) la série est
-nulle. Sur \(\{1,2\}\), \(R(t)/t\to\tfrac12\log_2(4/3)\) annule
-exactement \(\tfrac12\log_2 3-1\) (X78). La comparaison
-\(4^5>2\cdot 3^5\) n'est pas cette limite. Le corps des pages
-241–251 reste non lu, et l'équivalence conditionnelle de domaine
-errant n'est pas adoptée. Ce correctif attend sa relecture. Ne pas
-ouvrir le cycle 031 avant cette relecture. Ne pas étendre la
-dichotomie aux entiers négatifs, ne pas tenter de prouver que toute
-série réelle diverge, et ne pas adopter le §6.
+Aucun. La revue `6163458428` confirme B37, X78, X79 et X80. La
+précision sur les départs négatifs n'est pas adoptée et n'étend pas
+B37. Le cycle 031 est fait.
 
-## 1. [A] Valuation jointe — PROCHAINE QUESTION (cycle 031), non entamée
-Existe-t-il des réels \(c,d\) tels que
-\(V(n)=\log_2(n+1)+c\,v_2(n+1)+d\,v_2(3n+1)\) décroisse strictement
-à chaque pas de \(U\) sur tout impair \(n>1\) ? Si les trois pas
-\(U(3)=5\), \(U(7)=11\) et \(U(9)=7\) imposent une contradiction pour
-tout couple \((c,d)\), classer l'obstruction comme celle de B17 et ne
-pas chercher d'autres coefficients. Ne pas rouvrir Chang au-delà du
-théorème 3.1 déjà lu. Ne pas rouvrir H16, le §6, `math/0309224`, le
-PDF de 1999, Terras, Tao, Korec, Everett, Steiner, Chamberland, le
-cylindre du cycle 027, le mot du signe moins, ni le mot apparié.
-Ne pas ouvrir ce cycle avant la fin du blocage ci-dessus.
+## 1. [C] Matthews–Watts 1984 — PROCHAINE QUESTION (cycle 032), non entamée
+Lire seulement l'énoncé du théorème de Matthews et Watts, *Acta
+Arith.* 43 (1984), que l'entrée 123 résume par une limite géométrique
+sous équirépartition. Pour la carte du dépôt, l'annotation déjà lue
+donne le produit des pentes \(3<4\). Si le théorème, lu sur le PDF, ne
+donne pour cette carte que l'incompatibilité déjà écrite en B6,
+classer cet énoncé ALREADY KNOWN et ne pas le redémontrer. Si le PDF
+n'est pas obtenu, écrire PRIOR ART UNVERIFIED et ne pas deviner. Ne
+pas rouvrir l'entrée 123 du fichier déjà empreinté pour y relire la
+même annotation. Ne pas ajouter un coefficient de valuation à
+\(\log_2(n+1)\). Ne pas rouvrir B17, B18, B19, Chang, H16, le §6,
+`math/0309224` pour la même phrase, le PDF de 1999, Terras, Tao,
+Korec, Everett, Steiner, Chamberland, Garcia–Tal, ni la série réelle
+de B37.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -43,6 +38,15 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 031 (3 déc. 2026) : la revue `6163458428` confirme B37, X78,
+  X79 et X80. Aucune correction de ces énoncés. La caractérisation
+  des départs négatifs n'est pas adoptée. Aucun couple \((c,d)\) ne
+  fait décroître \(V(n)=\log_2(n+1)+c\,v_2(n+1)+d\,v_2(3n+1)\) à
+  chaque pas de \(U\) (B38, X81). Sur \(7\to 11\), le second
+  coefficient s'annule. L'incompatibilité est \(9>5\). Même
+  obstruction que B17. Le script donne 6 lignes `PASS`. Le cycle 032
+  n'est pas ouvert.
+  [cycle-031](cycles/cycle-031.md)
 - Correctif du cycle 030 (3 déc. 2026, revue `6163388037`) : B37 et
   la récurrence signée sont confirmés pour \(n>0\). Pour \(n\le 0\),
   la série réelle converge (X80). À \(n=-1\), \(A_t=-(2/3)^t\) et
