@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Contrôles du cycle 030.
 
-La revue 6163338099 confirme B37. Le rapport des restes n'est pas
-défini en n=0 (X79). Une limite négative de log2(n_t+1)/t forcerait
-n_t+1 → 0, pas n_t → 0 (X78). Ce script vérifie des identités
-entières. Il ne lit pas le PDF de 1999, et il ne prouve pas qu'aucune
-orbite positive n'est non bornée.
+La revue 6163388037 confirme B37 pour n>0. Pour n≤0 la série réelle
+converge (X80). Sur le cycle {1, 2}, R(t)/t tend vers (1/2)log2(4/3)
+et cette contribution annule exactement (1/2)log2(3)-1 (X78). Ce
+script vérifie des identités entières. Il ne lit pas le PDF de 1999,
+et il ne prouve pas qu'aucune orbite positive n'est non bornée.
 
 Usage : python3 research/checks/cycle030_real_series.py
 """
@@ -161,9 +161,11 @@ def passes() -> list[str]:
         out.append("FAIL signe de la densité 1/2")
 
     # X78. a_t=2^{-t}-1 donne log2(a_t+1)/t=-1 et a_t→-1.
-    # La suite nulle donne le rapport 0. Sur {1,2}, E(2s)/(2s)=1/2
-    # et le produit des facteurs pairs est (4/3)^s, donc R(t)/t
-    # ne tend pas vers 0 : 4^5>2·3^5.
+    # Sur {1,2}, E(2s)=s et le produit des facteurs pairs est
+    # exactement (4/3)^s. Le pas impair suivant, depuis 1, ne change
+    # ni E ni ce produit. L'identité de B6 est exacte à chaque rang :
+    # le coefficient 2·log2(3/2)-log2(3)+log2(4/3) vaut log2(1).
+    # La minoration 4^5>2·3^5 donne seulement R(10m)>m.
     limit_ok = True
     for t in range(1, 41):
         den = 1 << t
@@ -178,29 +180,129 @@ def passes() -> list[str]:
             break
     if 0 + 1 != 1 or any(n + 1 < 2 for n in range(1, 129)):
         limit_ok = False
-    n = 1
-    prod_num = 1
-    prod_den = 1
-    evens = 0
-    for s in range(1, 21):
-        for _ in range(2):
+    for s in range(0, 33):
+        n = 1
+        evens = 0
+        prod_num = 1
+        prod_den = 1
+        for _ in range(2 * s):
             if n % 2 == 0:
                 prod_num *= n + 2
                 prod_den *= n + 1
                 evens += 1
             n = T(n)
-        if n != 1 or evens != s or prod_num * 3**s != prod_den * 4**s:
+        # t=2s : retour à 1, et 2 = 2·3^s·4^s / (2^{2s}·3^s).
+        if (
+            n != 1
+            or evens != s
+            or prod_num != 4**s
+            or prod_den != 3**s
+            or 2 * 3**s * 4**s != 2 * (1 << (2 * s)) * 3**s
+        ):
             limit_ok = False
             break
-    if not (4**5 > 2 * 3**5):
+        if n % 2 == 0:
+            limit_ok = False
+            break
+        n = T(n)
+        # t=2s+1 : état 2, E et le produit inchangés, et
+        # 3 = 2·3^{s+1}·4^s / (2^{2s+1}·3^s).
+        if (
+            n != 2
+            or prod_num != 4**s
+            or 2 * 3 ** (s + 1) * 4**s != 3 * (1 << (2 * s + 1)) * 3**s
+        ):
+            limit_ok = False
+            break
+    # (3/2)^2 · (1/3) · (4/3) = 1, et (1/2)log2(4) - 1 = 0.
+    if 9 * 4 != 4 * 9 or 4 != 2**2 or not (4**5 > 2 * 3**5):
         limit_ok = False
     if limit_ok:
         out.append(
-            "PASS X78 : 2^{-t}-1 a le rapport -1 et tend vers -1 ; "
-            "sur {1,2}, E(t)/t=1/2 et (4/3)^s dépasse 2^{s/5}"
+            "PASS X78 : 2^{-t}-1 tend vers -1 ; sur {1,2}, "
+            "R(2s)=s log2(4/3) et le coefficient de s est nul"
         )
     else:
         out.append("FAIL X78")
+
+    # X80. Pour n<0, A_t = 2^t n_t/3^{O(t)} est croissante au sens
+    # large et reste dans [n, 0]. Le facteur d'un pas impair est dans
+    # [2/3, 1). À n=-1, A_t=-(2/3)^t. À n=0, A_t=0.
+    neg_ok = True
+    failed_n = None
+    for n0 in range(-64, 0):
+        n = n0
+        prev_num = n0
+        prev_den = 1
+        odds = 0
+        for t in range(41):
+            num = (1 << t) * n
+            den = 3**odds
+            if num > 0 or num < n0 * den or n >= 0:
+                neg_ok = False
+                failed_n = n0
+                break
+            if t:
+                if num * prev_den < prev_num * den:
+                    neg_ok = False
+                    failed_n = n0
+                    break
+            if n % 2:
+                factor_num = 3 * n + 1
+                factor_den = 3 * n
+                if (
+                    factor_den >= 0
+                    or factor_num >= 0
+                    or factor_num - factor_den != 1
+                    or 3 * factor_num - 2 * factor_den > 0
+                ):
+                    neg_ok = False
+                    failed_n = n0
+                    break
+                odds += 1
+            prev_num, prev_den = num, den
+            n = T(n)
+        if not neg_ok:
+            break
+        if n0 == -1:
+            n = -1
+            odds = 0
+            for t in range(41):
+                # A_t = -(2/3)^t, donc Φ_t = (2^t - 3^t)/3^t.
+                if n != -1 or (1 << t) * n * 3**t != -(1 << t) * 3**odds:
+                    neg_ok = False
+                    failed_n = -1
+                    break
+                if t >= 1 and (1 << t) >= 3**t:
+                    neg_ok = False
+                    failed_n = -1
+                    break
+                odds += 1
+                n = T(n)
+            if neg_ok and (n != -1 or odds != 41):
+                neg_ok = False
+                failed_n = -1
+    zero_series = True
+    n = 0
+    for t in range(12):
+        if n != 0 or (1 << t) * n != 0:
+            zero_series = False
+            break
+        n = T(n)
+    # Cycle -5→-7→-10 : trois pas, deux impairs, 2^3<3^2.
+    n = -5
+    back = [n]
+    for _ in range(3):
+        n = T(n)
+        back.append(n)
+    if neg_ok and zero_series and back == [-5, -7, -10, -5] and 2**3 < 3**2:
+        out.append(
+            "PASS X80 : pour -64≤n≤-1 et t≤40, A_t reste dans [n,0] "
+            "et croît au sens large ; en n=-1, A_t=-(2/3)^t ; "
+            "en n=0 la série est nulle ; 8<9 sur -5"
+        )
+    else:
+        out.append(f"FAIL X80 en n={failed_n}")
 
     odd_seen = True
     failed_n = None

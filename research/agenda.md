@@ -10,16 +10,17 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6163338099` confirme B37. À \(n=0\), le rapport des restes
-n'est pas défini (X79) ; la récurrence multiplicative et le produit
-le sont. Une limite strictement négative de \(\log_2(n_t+1)/t\)
-forcerait \(n_t+1\to 0\), pas \(n_t\to 0\) (X78). Elle suppose
-\(E(t)/t\to 1/2\) et \(R(t)/t\to 0\). Le cycle \(\{1,2\}\) a la
-densité \(1/2\) sans la seconde hypothèse. Le corps des pages
+La revue `6163388037` confirme B37 pour \(n>0\). Pour tout entier
+\(n\le 0\), la série réelle converge (X80) : à \(n=-1\),
+\(A_t=-(2/3)^t\) sur une orbite bornée, et à \(n=0\) la série est
+nulle. Sur \(\{1,2\}\), \(R(t)/t\to\tfrac12\log_2(4/3)\) annule
+exactement \(\tfrac12\log_2 3-1\) (X78). La comparaison
+\(4^5>2\cdot 3^5\) n'est pas cette limite. Le corps des pages
 241–251 reste non lu, et l'équivalence conditionnelle de domaine
 errant n'est pas adoptée. Ce correctif attend sa relecture. Ne pas
-ouvrir le cycle 031 avant cette relecture. Ne pas tenter de prouver
-que toute série réelle diverge, et ne pas adopter le §6.
+ouvrir le cycle 031 avant cette relecture. Ne pas étendre la
+dichotomie aux entiers négatifs, ne pas tenter de prouver que toute
+série réelle diverge, et ne pas adopter le §6.
 
 ## 1. [A] Valuation jointe — PROCHAINE QUESTION (cycle 031), non entamée
 Existe-t-il des réels \(c,d\) tels que
@@ -42,6 +43,18 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 030 (3 déc. 2026, revue `6163388037`) : B37 et
+  la récurrence signée sont confirmés pour \(n>0\). Pour \(n\le 0\),
+  la série réelle converge (X80). À \(n=-1\), \(A_t=-(2/3)^t\) et
+  \(\Phi_t\to -1\) sur une orbite bornée. À \(n=0\), la série est
+  nulle. Sur \(\{1,2\}\), \(R(t)/t\to\tfrac12\log_2(4/3)\) et cette
+  limite annule exactement \(\tfrac12\log_2 3-1\) (X78). Le rapport
+  de croissance tend vers \(0\). La comparaison \(4^5>2\cdot 3^5\) ne
+  donne que \(R(10m)>m\). L'incompatibilité de l'équirépartition avec
+  une orbite positive non bornée reste B6. Le PDF de 1999 n'est pas
+  obtenu. Le script donne 8 lignes `PASS`. Le cycle 031 n'est pas
+  ouvert.
+  [cycle-030](cycles/cycle-030.md)
 - Correctif du cycle 030 (3 déc. 2026, revue `6163338099`) : le
   produit et la dichotomie B37 sont confirmés. À \(n=0\), les restes
   sont nuls et leur rapport n'est pas défini (X79). La récurrence

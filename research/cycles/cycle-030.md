@@ -1,20 +1,20 @@
-# Cycle 030 — La série réelle converge exactement sur une orbite non bornée
+# Cycle 030 — La série réelle positive converge exactement sur une orbite non bornée
 
 Date : 3 décembre 2026. Axe **B**.
 Branche : `research/memory`. Script : [`../checks/cycle030_real_series.py`](../checks/cycle030_real_series.py).
 
-**Verdict.** La revue `6163338099` confirme le produit et la dichotomie
-B37. Deux phrases sont corrigées. À \(n=0\), les restes sont nuls et
-leur rapport n'est pas défini (X79) ; la récurrence multiplicative
-l'est, et le produit avec le facteur initial \(n\) aussi. Une limite
-strictement négative de \(\log_2(n_t+1)/t\) forcerait \(n_t+1\to 0\),
-donc \(n_t\to -1\), et non \(n_t\to 0\) (X78). Cette constante
-négative est la conclusion de B6 sous \(E(t)/t\to 1/2\) et
-\(R(t)/t\to 0\). Le cycle \(\{1,2\}\) a la densité \(1/2\) et
-\(R(t)/t\not\to 0\). B37 reste l'équivalence avec l'existence
-d'une orbite positive non bornée. Elle n'en exclut aucune. Le corps
-des pages 241–251 n'est pas lu. L'équivalence conditionnelle proposée
-pour un domaine de Fatou n'est pas adoptée. H16 n'est pas prouvée.
+**Verdict.** La revue `6163388037` confirme B37 pour \(n>0\) et la
+récurrence signée. Deux portées sont corrigées. Pour tout entier
+\(n\le 0\), la série réelle converge (X80). À \(n=-1\),
+\(A_t=-(2/3)^t\) et l'orbite est bornée. À \(n=0\), la série est
+nulle. Sur \(\{1,2\}\), \(R(t)/t\) tend vers \(\tfrac12\log_2(4/3)\),
+et cette contribution annule exactement \(\tfrac12\log_2 3-1\) (X78).
+Le rapport de croissance tend vers \(0\). La comparaison
+\(4^5>2\cdot 3^5\) ne donne que \(R(10m)>m\). B37 reste l'équivalence
+avec l'existence d'une orbite positive non bornée. Elle n'en exclut
+aucune. Le corps des pages 241–251 n'est pas lu. L'équivalence
+conditionnelle proposée pour un domaine de Fatou n'est pas adoptée.
+H16 n'est pas prouvée.
 
 ## 0. Revue traitée
 
@@ -89,13 +89,15 @@ termes ajoutés à \(\Phi\) sur un tour sont strictement négatifs, donc
 \frac{R_{t_0+p}}{R_{t_0}}=\frac{2^p}{3^o},
 \]
 et \(\Phi_{t_0+p}-\Phi_{t_0}=R_{t_0}(1-2^p/3^o)\). Comme \(R_{t_0}>0\),
-le rapport \(2^p/3^o\) est \(>1\). Le long du cycle, chaque décalage
+le rapport \(2^p/3^o\) est \(>1\). Ce signe utilise \(R_{t_0}>0\). Il
+ne s'étend pas à \(n<0\) (X80, §7). Le long du cycle, chaque décalage
 intérieur à la période multiplie le reste par un rationnel positif
 pris dans un ensemble fini. Le reste tend donc vers \(+\infty\), et
 \(\Phi_t\) vers \(-\infty\). La série réelle diverge.
 
-Les deux cas couvrent toute orbite positive. La série réelle converge
-si et seulement si l'orbite est non bornée. Lorsqu'elle converge, sa
+Les deux cas couvrent toute orbite positive. Pour \(n>0\), la série
+réelle converge si et seulement si l'orbite est non bornée.
+Lorsqu'elle converge, sa
 limite est strictement négative, donc distincte de la somme 2-adique
 \(n\). Un cycle positif non trivial, s'il existait, serait borné : sa
 série réelle divergerait aussi. Cette divergence ne sépare pas le
@@ -196,15 +198,16 @@ n'est calculée.
 
 ## 4. Statut
 
-B36 est confirmé. B37 est l'équivalence réelle. La revue
-`6163338099` confirme cette équivalence et corrige le rapport en
-\(n=0\) (X79) ainsi que l'implication \(n_t\to 0\) (X78). H16 reste
+B36 est confirmé. B37 est l'équivalence réelle pour \(n>0\). La revue
+`6163388037` confirme cette équivalence et la récurrence signée. Pour
+\(n\le 0\), la série converge (X80). Sur \(\{1,2\}\), la limite de
+\(R(t)/t\) annule exactement la constante négative (X78). H16 reste
 une conséquence annoncée de (14), à preuve non vérifiée. Le §6 de
 López–Stoll n'est pas adopté. La phrase de 1999 sur \(f_0\) reste non
 lue. L'équivalence conditionnelle de domaine errant n'est pas
 adoptée. Aucune orbite divergente n'est exclue.
 
-Le script donne \(7\) lignes `PASS`. Le cycle 031 n'est pas ouvert.
+Le script donne \(8\) lignes `PASS`. Le cycle 031 n'est pas ouvert.
 
 ## 5. Prochaine question
 
@@ -228,7 +231,9 @@ une contradiction pour tout couple \((c,d)\), classer l'obstruction
 comme celle de B17 et ne pas chercher d'autres coefficients. Ne pas
 rouvrir Chang au-delà du théorème 3.1 déjà lu. Ne pas ouvrir le cycle
 031 avant la relecture indépendante du correctif de la revue
-`6163338099`.
+`6163388037`. Ne pas étendre B37 aux entiers négatifs, et ne pas
+remplacer la limite exacte de \(R(t)/t\) sur \(\{1,2\}\) par la
+minoration \(4^5>2\cdot 3^5\).
 
 ## 6. Correctif de la revue `6163338099`
 
@@ -271,4 +276,72 @@ corps des pages 241–251 et l'application à \(f_0\) restent non lus.
 Cette équivalence n'est pas adoptée. L'entrée 115 ne l'est pas non
 plus. Le PDF n'est pas redemandé.
 
-Le script donne \(7\) lignes `PASS`. Le cycle 031 n'est pas ouvert.
+Le script donnait alors \(7\) lignes `PASS`. La revue suivante
+remplace la minoration \(4^5>2\cdot 3^5\) par la limite exacte de
+\(R(t)/t\), et sépare les départs négatifs. Voir §7.
+
+## 7. Correctif de la revue `6163388037`
+
+La revue porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW` et le SHA
+`6ad2bfb13209d63dd5dbe8c00644de093fe985fc`, tête de la PR #27 au moment
+de cette relecture. Elle confirme le produit, la récurrence signée et
+la dichotomie pour \(n>0\). Le quotient \(A_{t+1}/A_t\) reste défini
+dès que \(n\neq 0\), et indéfini en \(n=0\) (X79). Aucune correction
+de l'énoncé positif de B37. Garcia–Tal et Bernstein 1994 sont cités
+par la revue et ne sont pas rouverts. Le rectangle du script n'est pas
+la preuve.
+
+X80 retire la lecture sans restriction de signe. La divergence sur une
+orbite bornée, et l'inégalité \(2^p/3^o>1\) sur un cycle, utilisent
+\(R_{t_0}>0\). Pour \(n<0\), la carte garde le signe : si \(n\le -2\)
+est pair, \(T(n)=n/2\le -1\) ; si \(n\le -1\) est impair, \(3n+1\le -2\)
+est pair et \(T(n)=(3n+1)/2\le -1\). Un pas pair laisse \(A_t\)
+inchangé. Un pas impair le multiplie par \(1+1/(3n_t)\). Comme
+\(n_t\le -1\), on a \(3n_t\le -3\), donc \(-1/3\le 1/(3n_t)<0\) et le
+facteur appartient à \([2/3,1)\). Multiplier un
+nombre négatif par un facteur de \((0,1]\) l'augmente et ne change pas
+son signe. Partant de \(A_0=n<0\), la suite \(A_t\) est donc
+croissante au sens large et reste dans \([n,0]\). Elle converge, et
+\(\Phi_t=n-A_t\) aussi : cette série est décroissante au sens large et
+reste dans \([n,0]\). L'orbite peut être bornée ou non. Le point fixe
+\(n=-1\) donne \(A_t=-(2/3)^t\) et
+\(\Phi_t=-1+(2/3)^t\). Ici \(p=o=1\) et \(2/3<1\). L'orbite est
+bornée, et la série converge vers \(-1\). Sur le cycle
+\(-5\to-7\to-10\), trois pas contiennent deux pas impairs et
+\(2^3<3^2\). À \(n=0\), \(T(0)=0\) et \(\Phi_t=0\).
+
+X78 garde les deux réfutations, avec la valeur exacte sur le cycle.
+Pour \(a_t=2^{-t}-1\), le rapport vaut \(-1\) et \(a_t\to -1\). Depuis
+\(1\), les états alternent \(1,2\). On a \(E(2s)=s\), et les \(s\) pas
+pairs partent tous de \(2\), donc \(R(2s)=s\log_2(4/3)\). Le pas
+suivant part de \(1\) et est impair : il ne change ni \(E\) ni \(R\).
+Donc \(R(t)/t\to\tfrac12\log_2(4/3)\). Dans l'identité de B6, le
+coefficient de \(s\) est
+\[
+2\log_2(3/2)-\log_2 3+\log_2(4/3)
+=\log_2\bigl((9/4)\cdot(1/3)\cdot(4/3)\bigr)=\log_2 1.
+\]
+À chaque rang pair, l'identité se réduit à \(1=1\). Au rang
+\(2s+1\), l'état est \(2\) et elle se réduit à \(\log_2 3=1+\log_2(3/2)\).
+Le rapport \(\log_2(n_t+1)/t\) tend donc vers \(0\). Les deux
+constantes \(\tfrac12\log_2 3-1\) et \(\tfrac12\log_2(4/3)\) ont pour
+somme \(\tfrac12\log_2 4-1=0\). La comparaison \(4^5>2\cdot 3^5\) ne
+donne que \(R(10m)>m\). Elle n'est pas cette limite. Le cycle réfute
+la déduction de la constante négative à partir de \(E(t)/t\to 1/2\)
+seul.
+
+Sur une orbite positive non bornée, les états sont distincts, donc
+\(n_t\to+\infty\), et la moyenne des corrections logarithmiques tend
+vers \(0\). B28 donne déjà la convergence de \(R\), qui est plus
+forte. B6 exclut déjà \(E(t)/t\to 1/2\) sur une telle orbite, puisque
+\(9<12\) donne \(\beta/\delta<1/2\). Cette phrase n'est pas un lemme
+nouveau. L'incompatibilité de l'équirépartition avec une orbite
+positive non bornée reste celle de B6.
+
+La revue marque l'application à \(f_0\) comme non vérifiée. Le PDF des
+pages 241–251 n'est pas obtenu. Les corrections X78 et X80 n'en
+dépendent pas. L'entrée 115 n'est pas adoptée. L'équivalence
+conditionnelle de domaine errant n'est pas adoptée. Le PDF n'est pas
+redemandé.
+
+Le script donne \(8\) lignes `PASS`. Le cycle 031 n'est pas ouvert.
