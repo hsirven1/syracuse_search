@@ -998,10 +998,22 @@ de l'ensemble complémentaire vaut \(1\). La constante \(49\) majore
 présente dans la preuve du théorème 2, du même type que A4. Les
 témoins \(\sigma(3)=4>2\) et \(\sigma(7)=7>3\) montrent que la borne
 n'est pas vraie pour tout \(m>1\) (X70). \(T^7(7)=5\) et
-\(T^{11}(7)=1\) séparent la première descente de l'atteinte de \(1\).
+\(T^{11}(7)=1\) séparent les deux temps, et \(7\) est hors de
+l'ensemble couvert. Sur cet ensemble, \(5\) a
+\(\sigma(5)=2\le 3=\lceil\log_2 5\rceil\) et atteint \(1\) au rang
+\(4\) (X72). Le critère \(10^X<2^N 3^X\) laisse \(T^N(m)\ge m\)
+possible : pour \(m=2\), \(N=2\) et \(X=1\), \(10<12\) et
+\(T^2(2)=2\), tandis que \(\sigma(2)=1\) (X71).
 L'assertion universelle « temps d'arrêt fini implique l'atteinte de
 \(1\) » équivaut à la conjecture de Syracuse, via \(T(2n)=n\), et
 reste ouverte. Aucune trajectoire n'est exclue. ALREADY KNOWN.
+
+Revue indépendante `6162233244` (PR #27, SHA
+`22c848a022a32ee03569c976752c41df9fe69a15`) : B31 et la constante
+\(49\) confirmés. Correction de formulation : les résumés disent une
+première descente au plus tard au rang \(N\). X71 et X72 sont les
+deux lectures plus fortes. Le majorant de Hoeffding énoncé par la
+revue n'est pas substitué à \(49\).
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

@@ -9,9 +9,10 @@ que le cycle -5 a un itéré plus petit sans atteindre 1, que le seuil
 imprimé log 2 / log(10/3) est l'inégalité 10^X < 2^N 3^X, et que,
 hors de la classe 3 mod 4, seul 1 n'a pas de temps d'arrêt fini.
 Ils vérifient aussi B31 : la bijection des mots de parité, le critère
-10^X < 2^k 3^X, les témoins 3 et 7, et le majorant 49 sur 1..2^16.
-Aucun de ces contrôles n'est la densité A(M)/M, ni une borne pour
-tout départ.
+10^X < 2^k 3^X, les témoins 3 et 7, le cas m=2 où le critère tient
+et T^2(2)=2, le cas m=5 couvert par le plafond et qui atteint 1 au
+rang 4, et le majorant 49 sur 1..2^16. Aucun de ces contrôles n'est
+la densité A(M)/M, ni une borne pour tout départ.
 
 Usage : python3 research/checks/cycle025_everett_density.py
 """
@@ -127,6 +128,34 @@ def passes() -> list[str]:
         out.append("PASS 3 et 7 dépassent ceil(log2 m)")
     else:
         out.append("FAIL témoins 3 et 7")
+
+    # m=2, k=2, X=1 : le mot est pair puis impair, 10 < 12,
+    # et l'orbite est 2, 1, 2. La première descente est au rang 1.
+    orbit2 = orbit_of(2, 2)
+    odds2 = (orbit2[0] & 1) + (orbit2[1] & 1)
+    if (
+        orbit2 == [2, 1, 2]
+        and odds2 == 1
+        and 10**odds2 < 4 * 3**odds2
+        and orbit2[1] < 2
+        and orbit2[2] == 2
+    ):
+        out.append("PASS le critère au rang 2 laisse T^2(2) = 2")
+    else:
+        out.append("FAIL le critère de 2")
+
+    # m=5 est dans l'ensemble de B31 : sigma = 2 <= 3, et 1 arrive au rang 4.
+    orbit5 = orbit_of(5, 4)
+    if (
+        orbit5 == [5, 8, 4, 2, 1]
+        and orbit5[1] >= 5
+        and orbit5[2] < 5
+        and orbit5[4] == 1
+        and (5 - 1).bit_length() == 3
+    ):
+        out.append("PASS 5 est couvert et atteint 1 au rang 4")
+    else:
+        out.append("FAIL témoin 5")
 
     evens = all(T(2 * n) == n < 2 * n for n in range(1, 201))
     class_two = True

@@ -10,9 +10,13 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162138787` confirme B30 et demande la portée de la borne
-logarithmique. Le correctif est B31, dans le cycle 025 §7. Il attend
-sa relecture indépendante. Ne pas ouvrir le cycle 026 avant cette
+La revue `6162233244` confirme B31 et la constante \(49\). Elle
+réfute deux lectures. Le critère \(10^X<2^N 3^X\) laisse
+\(T^N(m)\ge m\) possible : pour \(m=2\), \(N=2\) et \(X=1\),
+\(10<12\) et \(T^2(2)=2\) (X71). Sur l'ensemble de B31, \(5\) a
+\(\sigma(5)=2\le 3\) et atteint \(1\) au rang \(4\) (X72). Le
+témoin \(7\) reste hors de cet ensemble. Ce correctif attend sa
+relecture indépendante. Ne pas ouvrir le cycle 026 avant cette
 relecture. Ce correctif n'est pas un nouveau cycle. Au 3 décembre
 2026, le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est encore dans
 la fenêtre. Le cycle 024 est le second. Le cycle 025 est le
@@ -30,8 +34,9 @@ Tao, Korec, H16, le §2.7, ni le domaine de (2.32). Ne pas ouvrir ce
 cycle avant la fin du blocage ci-dessus. Le théorème 2 d'Everett est
 une densité (B30). B31 est la première descente
 \(\sigma(m)\le\lceil\log_2 m\rceil\) sur un ensemble de densité \(1\).
-Elle ne vaut pas pour tout \(m>1\) et n'est pas l'atteinte de \(1\).
-Cette piste s'arrête.
+Elle ne vaut pas pour tout \(m>1\). Le critère dyadique laisse
+\(T^N(m)\ge m\) possible (X71). Sur l'ensemble couvert, \(5\) atteint
+\(1\) au rang \(4\) (X72). Cette piste s'arrête.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -42,6 +47,15 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 025 (3 déc. 2026, revue `6162233244`) : B31 et
+  la constante \(49\) sont confirmés. Les résumés disent une première
+  descente au plus tard au rang \(N\). Pour \(m=2\), \(N=2\) et
+  \(X=1\), \(10<12\) et \(T^2(2)=2\) (X71). Sur l'ensemble couvert,
+  \(\sigma(5)=2\le 3\) et le premier \(1\) est au rang \(4\) (X72).
+  Le témoin \(7\) reste hors de cet ensemble. Le majorant de Hoeffding
+  énoncé par la revue n'est pas substitué à \(49\). Le script donne
+  18 lignes `PASS`. Le cycle 026 n'est pas ouvert.
+  [cycle-025](cycles/cycle-025.md)
 - Correctif du cycle 025 (3 déc. 2026, revue `6162138787`) : B30 est
   confirmé. \(\sigma(1)=\infty\), les pairs descendent en un pas,
   \(\sigma(4a+1)=2\) pour \(a\ge 1\), et \(\sigma(3)=4\). B31 adopte

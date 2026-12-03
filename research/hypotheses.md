@@ -342,5 +342,8 @@ B20 et B23. Le point \(1\) n'est pas dans l'ensemble, et \(-5\) a un
 itéré plus petit sans atteindre \(1\) (X69). L'énoncé du théorème 2
 est cette densité. B31 ajoute la première descente
 \(\sigma(m)\le\lceil\log_2 m\rceil\) hors d'un ensemble
-\(O(M/\log M)\). Elle est fausse pour tout \(m>1\) (X70) et ne borne
-pas le temps d'atteinte de \(1\). Ne pas redémontrer le théorème 2.
+\(O(M/\log M)\). Elle est fausse pour tout \(m>1\) (X70). Le critère
+\(10^X<2^N 3^X\) laisse \(T^N(m)\ge m\) possible (X71). Sur
+l'ensemble couvert, le plafond laisse l'atteinte de \(1\) plus
+tardive : \(\sigma(5)=2\le 3\) et le premier \(1\) est au rang \(4\)
+(X72). Ne pas redémontrer le théorème 2.

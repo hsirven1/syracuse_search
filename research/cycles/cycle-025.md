@@ -14,8 +14,10 @@ La revue `6162138787` retire le refus d'une borne logarithmique sur
 un ensemble de densité \(1\) : B31, au §7, est la première descente
 \(\sigma(m)\le\lceil\log_2 m\rceil\) hors d'un ensemble
 \(O(M/\log M)\). Les témoins \(3\) et \(7\) ont un temps plus long.
-Cette borne n'est pas l'atteinte de \(1\). Aucune trajectoire n'est
-exclue. H16 n'est pas rouverte.
+Cette borne n'est pas l'atteinte de \(1\). La revue `6162233244`
+confirme B31. Le critère \(10^X<2^N 3^X\) laisse \(T^N(m)\ge m\)
+possible (X71). Sur l'ensemble couvert, \(5\) atteint \(1\) au rang
+\(4\) (X72). Aucune trajectoire n'est exclue. H16 n'est pas rouverte.
 
 ## 0. Revue traitée et fenêtre
 
@@ -137,12 +139,14 @@ Le prédicat est un temps d'arrêt fini, pas l'atteinte de \(1\).
 
 Son énoncé est la densité, pas la borne \(\sigma(n)=O(\log n)\).
 L'argument dyadique de la section III obtient la limite aux puissances
-de \(2\) par une descente au pas \(N\). Cette borne n'est pas le
-théorème 2. Elle avait été lue et laissée de côté. Le §7 l'adopte
-comme première descente sur un ensemble de densité \(1\). Le seuil
-qui y figure,
+de \(2\) par une première descente au plus tard au rang \(N\). Cette
+borne n'est pas le théorème 2. Elle avait été lue et laissée de côté.
+Le §7 l'adopte comme première descente sur un ensemble de densité
+\(1\). Le seuil qui y figure,
 \((1/2)^{N-X}(5/3)^X<1\), équivaut à \(10^X<2^N 3^X\), donc à
 \(X/N<\log 2/\log(10/3)\). Cette équivalence n'est pas la densité.
+Le critère laisse \(T^N(m)\ge m\) possible. Pour \(m=2\), \(N=2\) et
+\(X=1\), on a \(10<12\), et l'orbite est \(2,1,2\) (X71).
 
 Il ne contraint aucune trajectoire. Une orbite positive non bornée a
 déjà une infinité de minima stricts de queues (cycle 024 §6). Ces
@@ -173,7 +177,7 @@ est ALREADY KNOWN. Aucune trajectoire divergente n'est exclue.
 L'atteinte de \(1\) n'est pas prouvée. H16, B29, X68 et le domaine de
 (2.32) restent inchangés. Terras n'est pas rouvert.
 
-Le script donne 16 lignes `PASS`. Il ne lit pas les PDF.
+Le script donne 18 lignes `PASS`. Il ne lit pas les PDF.
 
 ## 6. Question suivante
 
@@ -211,9 +215,9 @@ Elle réfute le NO-GO là où il excluait une borne logarithmique sur un
 ensemble de densité \(1\). La section III du rapport LA-6449-MS,
 relue sur le même PDF
 `78a1a7c0689884739a29be658c37987be62496d6c4b314ffb0274dff46523ad0`,
-majore déjà par Tchebychev la proportion des \(m\le 2^N\) qui n'ont
-pas de descente au pas \(N\). Le cycle avait lu cette descente et ne
-l'avait pas adoptée. Le PDF du journal reste non obtenu. L'URL tierce
+majore déjà par Tchebychev la proportion des \(m\le 2^N\) dont la
+première descente n'a pas eu lieu au plus tard au rang \(N\). Le
+cycle avait lu cette descente et ne l'avait pas adoptée. Le PDF du journal reste non obtenu. L'URL tierce
 citée par la revue n'est pas utilisée. Uspensky, p. 209, n'est pas
 ouverte.
 
@@ -231,8 +235,12 @@ la densité naturelle \(1\).
 
 La borne compte la première descente. Elle est fausse pour tout
 \(m>1\) : \(\sigma(3)=4>2=\lceil\log_2 3\rceil\) et
-\(\sigma(7)=7>3=\lceil\log_2 7\rceil\) (X70). Elle ne borne pas le
-temps d'atteinte de \(1\) : \(T^7(7)=5<7\) et \(T^{11}(7)=1\).
+\(\sigma(7)=7>3=\lceil\log_2 7\rceil\) (X70). Le témoin \(7\) sépare
+les deux temps, \(T^7(7)=5\) et \(T^{11}(7)=1\), et il est hors de
+l'ensemble couvert. Sur cet ensemble, le même plafond laisse le temps
+d'atteinte de \(1\) plus long : \(\sigma(5)=2\le 3=\lceil\log_2 5\rceil\),
+et le premier \(1\) est au rang \(4\) (X72). L'orbite est
+\(5,8,4,2,1\).
 L'assertion « pour tout entier positif, un temps d'arrêt fini
 implique qu'un itéré vaut \(1\) » équivaut à la conjecture de
 Syracuse : tout pair \(2n\) vérifie \(T(2n)=n\), donc le temps
@@ -260,7 +268,8 @@ impair, donc \(2^k\) divise \(m-m'\). Sur \(1\le m\le 2^k\), les
 résidus modulo \(2^k\) sont tous présents une fois. Les \(2^k\) mots
 le sont aussi.
 
-Si \(m>1\) et \(10^X<2^k 3^X\), alors \(\sigma(m)\le k\). Sinon
+Si \(m>1\) et \(10^X<2^k 3^X\), alors \(\sigma(m)\le k\). En effet,
+si aucune descente n'a eu lieu avant ou au rang \(k\), alors
 \(T^j(m)\ge m>1\) pour \(1\le j\le k\), donc aucun de ces termes n'est
 \(1\), et chaque terme impair du bloc est au moins \(3\). Un pas
 impair sur un tel terme multiplie par au plus \(5/3\), avec égalité
@@ -268,7 +277,10 @@ en \(3\) : \((3n+1)/2\le(5/3)n\) équivaut à \(n\ge 3\). Un pas pair
 multiplie par \(1/2\). D'où
 \(T^k(m)\le m(5/3)^X(1/2)^{k-X}\). L'hypothèse est
 \((5/3)^X(1/2)^{k-X}<1\), car elle se récrit \(10^X<2^k 3^X\). Donc
-\(T^k(m)<m\).
+\(T^k(m)<m\). Cette comparaison vaut dans le cas sans descente
+antérieure. Le critère lui-même laisse \(T^k(m)\ge m\) possible.
+Pour \(m=2\), \(k=2\) et \(X=1\), \(10<12\), l'orbite est \(2,1,2\),
+et \(\sigma(2)=1\) (X71).
 
 Le rapport note \(L=\log 2/\log(10/3)\). Alors \(L>1/2\), car
 \(4>10/3\). Et \(L>4/7\), car \(2^7\cdot 3^4=10368>10000=10^4\). Donc
@@ -308,10 +320,42 @@ nombre d'exceptions est \(O(M/\log M)\), et la densité vaut \(1\).
 
 Le contrôle jusqu'à \(k=14\) retrouve \(32\,766\) couples, \(24\,067\)
 départs \(m>1\) qui satisfont le critère strict, et \(12\,910\) à
-\(k=14\). Tous ces départs descendent au plus tard au pas \(k\). Au
-rang \(2\), \(m=1\) satisfait \(10<12\) et ne descend pas : le terme
-\(1\) de la borne est nécessaire. Le majorant \(49\) tient sur
-\(1\le k\le 16\), et la somme écrite tient pour \(1\le K\le 40\). Ces
-plages ne sont pas la preuve.
+\(k=14\). Tous ces départs ont une première descente au plus tard au
+pas \(k\). Le contrôle enregistre un itéré strictement plus petit dans
+ces \(k\) pas. Au rang \(2\), \(m=1\) satisfait \(10<12\) et ne
+descend pas : le terme \(1\) de la borne est nécessaire. Pour \(m=2\)
+et \(k=2\), le même critère tient et \(T^2(2)=2\). Le majorant \(49\)
+tient sur \(1\le k\le 16\), et la somme écrite tient pour
+\(1\le K\le 40\). Ces plages ne sont pas la preuve.
 
-Le script donne 16 lignes `PASS`. Le cycle 026 n'est pas ouvert.
+Le script donne 18 lignes `PASS`. Le cycle 026 n'est pas ouvert.
+
+## 8. Revue `6162233244`
+
+La revue `6162233244` porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW`
+et le SHA `22c848a022a32ee03569c976752c41df9fe69a15`, tête de la PR #27
+au moment de cette relecture. Elle confirme B31, la constante \(49\),
+le terme \(1\) pour \(m=1\), la somme dyadique et l'équivalence entre
+l'assertion universelle et la conjecture de Syracuse. La preuve du §7
+reste celle du cas sans descente antérieure. Le PDF du journal reste
+non obtenu. L'URL tierce citée par la revue n'est pas utilisée.
+
+Elle réfute deux lectures plus fortes. Les résumés des §§4 et 7
+disaient une descente au pas \(N\). Le critère \(10^X<2^N 3^X\) laisse
+\(T^N(m)\ge m\) possible. Pour \(m=2\), \(N=2\) et \(X=1\), \(10<12\)
+et l'orbite est \(2,1,2\), donc \(T^2(2)=2\). La première descente est
+au rang \(1\) (X71). Ces résumés disent maintenant une première
+descente au plus tard au rang \(N\).
+
+X70 reste la réfutation du plafond pour tout \(m>1\), par \(3\) et par
+\(7\). Le témoin \(7\) sépare les deux temps et reste hors de
+l'ensemble de B31, puisque \(\sigma(7)=7>3\). Sur cet ensemble, le
+même plafond laisse l'atteinte de \(1\) plus tardive. Pour \(m=5\),
+l'orbite est \(5,8,4,2,1\), donc \(\sigma(5)=2\le 3=\lceil\log_2 5\rceil\),
+et le premier \(1\) est au rang \(4\) (X72).
+
+La revue énonce aussi, sur le bloc complet, un majorant de Hoeffding
+\(2^k e^{-k/98}\) à l'écart \(1/14\). Ce majorant n'est pas substitué
+à la constante \(49\). A4 reste le texte de `main` sur les préfixes
+fixés. B30, B31, H16, B29 et X69 sont inchangés dans leur énoncé.
+Aucune trajectoire n'est exclue. Le cycle 026 n'est pas ouvert.
