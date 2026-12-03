@@ -974,12 +974,34 @@ presque tout entier positif \(m\) a un itéré strictement plus petit,
 au sens où \(A(M)/M\to 1\). Ici \(A(M)\) compte les \(m\le M\) qui ont
 un tel itéré. La page 42 du journal annonce la même phrase. La preuve
 n'est pas reproduite. Le point \(1\) n'est pas compté, et le prédicat
-n'est pas l'atteinte de \(1\) (X69). L'énoncé ne donne pas
-\(\sigma(n)=O(\log n)\) et n'exclut aucune trajectoire. Les pairs
-\(n\ge 2\) et les \(n>1\) congrus à \(1\pmod 4\) descendent en au plus
-deux pas : c'est X40 transporté de \(U\) à \(T\). Ce partage n'est pas
-le théorème.
+n'est pas l'atteinte de \(1\) (X69). L'énoncé du théorème 2 est cette
+densité. Les pairs \(n\ge 2\) et les \(n>1\) congrus à \(1\pmod 4\)
+descendent en au plus deux pas : c'est X40 transporté de \(U\) à
+\(T\). Ce partage n'est pas le théorème.
 ALREADY KNOWN. NO-GO pour le redémontrer.
+
+Revue indépendante `6162138787` (PR #27, SHA
+`aaab978ce547802d0b6b6cf5db4dfce00d90c05c`) : B30 confirmé. Les valeurs
+\(\sigma(1)=\infty\), \(\sigma(m)=1\) pour \(m\) pair positif,
+\(\sigma(4a+1)=2\) si \(a\ge 1\), et \(\sigma(3)=4\), concordent.
+Correction de portée : le NO-GO n'exclut pas la première descente
+logarithmique sur un ensemble de densité \(1\).
+
+**B31 — Première descente logarithmique presque sûre** (PROVED,
+cycle 025 §7). Pour \(M\ge 2\) et \(K=\lceil\log_2 M\rceil\), le
+nombre d'entiers \(1\le m\le M\) tels que
+\(\sigma(m)>\lceil\log_2 m\rceil\) est au plus
+\(1+49\sum_{k=1}^K 2^k/k\), donc \(O(M/\log M)\). La densité naturelle
+de l'ensemble complémentaire vaut \(1\). La constante \(49\) majore
+\(1/(4(L-1/2)^2)\), avec \(L=\log 2/\log(10/3)\), parce que
+\(L>4/7\). C'est le corollaire direct de l'estimation dyadique déjà
+présente dans la preuve du théorème 2, du même type que A4. Les
+témoins \(\sigma(3)=4>2\) et \(\sigma(7)=7>3\) montrent que la borne
+n'est pas vraie pour tout \(m>1\) (X70). \(T^7(7)=5\) et
+\(T^{11}(7)=1\) séparent la première descente de l'atteinte de \(1\).
+L'assertion universelle « temps d'arrêt fini implique l'atteinte de
+\(1\) » équivaut à la conjecture de Syracuse, via \(T(2n)=n\), et
+reste ouverte. Aucune trajectoire n'est exclue. ALREADY KNOWN.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 

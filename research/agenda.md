@@ -10,13 +10,13 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6161925008` confirme le correctif de formulation du cycle
-024. Aucune correction. Le cycle 025 est la lecture du théorème 2
-d'Everett. Il attend sa relecture indépendante. Ne pas ouvrir le cycle
-026 avant cette relecture. Au 3 décembre 2026, le cycle 023, commit
-`da8b0ba` à 00:12:39 UTC, est encore dans la fenêtre. Le cycle 024 est
-le second. Le cycle 025 est le troisième. La fenêtre ne lève pas
-l'attente de relecture.
+La revue `6162138787` confirme B30 et demande la portée de la borne
+logarithmique. Le correctif est B31, dans le cycle 025 §7. Il attend
+sa relecture indépendante. Ne pas ouvrir le cycle 026 avant cette
+relecture. Ce correctif n'est pas un nouveau cycle. Au 3 décembre
+2026, le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est encore dans
+la fenêtre. Le cycle 024 est le second. Le cycle 025 est le
+troisième. La fenêtre ne lève pas l'attente de relecture.
 
 ## 1. [A] Énoncé de Steiner 1977 sur les cycles — PROCHAINE QUESTION (cycle 026), non entamée
 Steiner (1977) est encore non obtenu. Lire seulement l'énoncé du
@@ -28,7 +28,10 @@ deviner. Ne pas rouvrir \(P(2)\), les conjectures 4.11–4.14,
 Simons–de Weger, Eliahou, Everett, Terras au-delà du théorème 1.2,
 Tao, Korec, H16, le §2.7, ni le domaine de (2.32). Ne pas ouvrir ce
 cycle avant la fin du blocage ci-dessus. Le théorème 2 d'Everett est
-une densité (B30). Cette piste s'arrête.
+une densité (B30). B31 est la première descente
+\(\sigma(m)\le\lceil\log_2 m\rceil\) sur un ensemble de densité \(1\).
+Elle ne vaut pas pour tout \(m>1\) et n'est pas l'atteinte de \(1\).
+Cette piste s'arrête.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -39,6 +42,17 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Correctif du cycle 025 (3 déc. 2026, revue `6162138787`) : B30 est
+  confirmé. \(\sigma(1)=\infty\), les pairs descendent en un pas,
+  \(\sigma(4a+1)=2\) pour \(a\ge 1\), et \(\sigma(3)=4\). B31 adopte
+  la descente dyadique : le nombre d'exceptions à
+  \(\sigma(m)\le\lceil\log_2 m\rceil\) jusqu'à \(M\) est
+  \(O(M/\log M)\). Les témoins \(3\) et \(7\) dépassent ce plafond
+  (X70). \(T^7(7)=5\) et \(T^{11}(7)=1\). L'assertion universelle
+  « temps d'arrêt fini implique l'atteinte de \(1\) » équivaut à
+  Syracuse et reste ouverte. Aucune trajectoire n'est exclue. Le
+  cycle 026 n'est pas ouvert.
+  [cycle-025](cycles/cycle-025.md)
 - Cycle 025 (3 déc. 2026) : la revue `6161925008` confirme le sens du
   test de \(U_D\). Aucune correction. Le théorème 2 d'Everett, lu sur
   LA-6449-MS, dit que \(A(M)/M\to 1\). La page 42 du journal annonce

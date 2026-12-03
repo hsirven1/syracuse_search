@@ -9,9 +9,13 @@ du cycle 024. Aucune correction. Everett, *Adv. Math.* 25 (1977),
 strictement sous lui. Le théorème 2, lu sur le rapport LA-6449-MS du
 même texte, dit que la densité \(A(M)/M\) tend vers \(1\). C'est un
 théorème de densité déjà du type de B20 et de B23. ALREADY KNOWN.
-NO-GO pour le redémontrer. Il ne donne pas \(\sigma(n)=O(\log n)\)
-comme énoncé, et il ne contraint aucune trajectoire. H16 n'est pas
-rouverte.
+NO-GO pour le redémontrer. L'énoncé du théorème 2 est la densité.
+La revue `6162138787` retire le refus d'une borne logarithmique sur
+un ensemble de densité \(1\) : B31, au §7, est la première descente
+\(\sigma(m)\le\lceil\log_2 m\rceil\) hors d'un ensemble
+\(O(M/\log M)\). Les témoins \(3\) et \(7\) ont un temps plus long.
+Cette borne n'est pas l'atteinte de \(1\). Aucune trajectoire n'est
+exclue. H16 n'est pas rouverte.
 
 ## 0. Revue traitée et fenêtre
 
@@ -69,9 +73,10 @@ manuscrit, et son ouverture coïncide avec cette page. PRIOR ART
 UNVERIFIED seulement pour une variante qui serait propre à ces pages
 non vues. Rien, dans les pages lues, n'indique une telle variante.
 
-**Décision.** NO-GO pour redémontrer le théorème 2. NO-GO pour en
-extraire un lemme de descente uniforme. NO-GO pour rouvrir Terras
-au-delà du théorème 1.2.
+**Décision.** NO-GO pour redémontrer le théorème 2. NO-GO pour une
+descente en \(O(\log n)\) valable pour tout \(m>1\), et pour rouvrir
+Terras au-delà du théorème 1.2. Le refus d'enregistrer la première
+descente sur un ensemble de densité \(1\) est retiré au §7.
 
 ## 2. Ce qui a été obtenu
 
@@ -130,11 +135,12 @@ Il ne dit pas que l'itéré plus petit est \(1\). Le cycle
 \(-5\to-7\to-10\to-5\) a \(-7<-5\), et il ne contient pas \(1\) (X69).
 Le prédicat est un temps d'arrêt fini, pas l'atteinte de \(1\).
 
-Il ne donne pas, dans son énoncé, \(\sigma(n)=O(\log n)\) sur un
-ensemble de densité \(1\). L'argument dyadique, lu et non adopté,
-obtient la limite aux puissances de \(2\) par une descente au pas
-\(N\). Cette borne n'est pas le théorème 2. Elle n'est pas transcrite.
-Le seuil qui y figure,
+Son énoncé est la densité, pas la borne \(\sigma(n)=O(\log n)\).
+L'argument dyadique de la section III obtient la limite aux puissances
+de \(2\) par une descente au pas \(N\). Cette borne n'est pas le
+théorème 2. Elle avait été lue et laissée de côté. Le §7 l'adopte
+comme première descente sur un ensemble de densité \(1\). Le seuil
+qui y figure,
 \((1/2)^{N-X}(5/3)^X<1\), équivaut à \(10^X<2^N 3^X\), donc à
 \(X/N<\log 2/\log(10/3)\). Cette équivalence n'est pas la densité.
 
@@ -167,14 +173,15 @@ est ALREADY KNOWN. Aucune trajectoire divergente n'est exclue.
 L'atteinte de \(1\) n'est pas prouvée. H16, B29, X68 et le domaine de
 (2.32) restent inchangés. Terras n'est pas rouvert.
 
-Le contrôle donne 8 lignes `PASS`. Il ne lit pas les PDF.
+Le script donne 16 lignes `PASS`. Il ne lit pas les PDF.
 
 ## 6. Question suivante
 
-La piste des densités de temps d'arrêt s'arrête. Tao, Korec et
-Everett sont du même type. Ne pas lire Terras pour en extraire une
-autre densité, ni redémontrer le théorème 2, ni en copier la borne au
-pas \(N\).
+La piste qui lirait le théorème 2 comme une exclusion de trajectoire
+s'arrête. Tao, Korec et Everett restent des théorèmes de densité.
+B31 précise la première descente déjà présente dans l'argument. Elle
+reste de densité. Terras n'est pas rouvert au-delà du théorème 1.2,
+et le théorème 2 n'est pas redémontré.
 
 Prochaine question, axe **A**, non entamée. Steiner (1977) est encore
 non obtenu. Lire seulement l'énoncé du théorème qui porte sur les
@@ -183,8 +190,128 @@ contrainte sur les cycles, ALREADY KNOWN pour cette portée, NO-GO, et
 ne pas le redémontrer. S'il exclut une trajectoire non bornée, copier
 les hypothèses. Si le PDF n'est pas obtenu, le consigner et ne pas
 deviner. Ne pas rouvrir \(P(2)\), les conjectures 4.11–4.14,
-Simons–de Weger, Eliahou, Everett, Terras, Tao, Korec, H16, ni le
-§2.7.
+Simons–de Weger, Eliahou, la densité d'Everett, Terras, Tao, Korec,
+H16, ni le §2.7.
 
-Ne pas ouvrir ce cycle avant la relecture indépendante du présent
-cycle.
+Ne pas ouvrir ce cycle avant la relecture indépendante du §7.
+
+## 7. Revue `6162138787`
+
+La revue `6162138787` porte le marqueur `SYRACUSE_INDEPENDENT_REVIEW`
+et le SHA `aaab978ce547802d0b6b6cf5db4dfce00d90c05c`, tête de la PR #27
+au moment de cette relecture. Elle confirme B30. Pour \(T(2n)=n\),
+\(T(2n+1)=3n+2\) et
+\(\sigma(m)=\inf\{j\ge 1:T^j(m)<m\}\), l'ensemble des entiers positifs
+de temps d'arrêt fini a la densité naturelle \(1\). L'énoncé imprimé
+ne donne aucune borne en fonction de \(m\). Les valeurs concordent :
+\(\sigma(1)=\infty\), \(\sigma(m)=1\) si \(m\) est pair et positif,
+\(\sigma(4a+1)=2\) pour \(a\ge 1\), et \(\sigma(3)=4\).
+
+Elle réfute le NO-GO là où il excluait une borne logarithmique sur un
+ensemble de densité \(1\). La section III du rapport LA-6449-MS,
+relue sur le même PDF
+`78a1a7c0689884739a29be658c37987be62496d6c4b314ffb0274dff46523ad0`,
+majore déjà par Tchebychev la proportion des \(m\le 2^N\) qui n'ont
+pas de descente au pas \(N\). Le cycle avait lu cette descente et ne
+l'avait pas adoptée. Le PDF du journal reste non obtenu. L'URL tierce
+citée par la revue n'est pas utilisée. Uspensky, p. 209, n'est pas
+ouverte.
+
+**B31 — Première descente logarithmique presque sûre** (PROVED,
+corollaire direct de l'argument d'Everett et du même type que A4).
+Soit \(M\ge 2\) et \(K=\lceil\log_2 M\rceil\). Le nombre d'entiers
+\(m\) avec \(1\le m\le M\) et \(\sigma(m)>\lceil\log_2 m\rceil\) est
+au plus
+\[
+1+49\sum_{k=1}^{K}\frac{2^k}{k}.
+\]
+Cette somme est \(O(2^K/K)\), donc le nombre d'exceptions est
+\(O(M/\log M)\). L'ensemble où \(\sigma(m)\le\lceil\log_2 m\rceil\) a
+la densité naturelle \(1\).
+
+La borne compte la première descente. Elle est fausse pour tout
+\(m>1\) : \(\sigma(3)=4>2=\lceil\log_2 3\rceil\) et
+\(\sigma(7)=7>3=\lceil\log_2 7\rceil\) (X70). Elle ne borne pas le
+temps d'atteinte de \(1\) : \(T^7(7)=5<7\) et \(T^{11}(7)=1\).
+L'assertion « pour tout entier positif, un temps d'arrêt fini
+implique qu'un itéré vaut \(1\) » équivaut à la conjecture de
+Syracuse : tout pair \(2n\) vérifie \(T(2n)=n\), donc le temps
+d'arrêt vaut \(1\), et l'assertion entraîne que \(n\) atteint \(1\).
+La réciproque est la même conjecture, puisque \(T^2(1)=1\). Cette
+équivalence n'est pas une preuve. Le cycle \(-5\to-7\to-10\) a un
+itéré plus petit et ne contient pas \(1\) ; il est hors du domaine du
+théorème 2.
+
+Aucune trajectoire n'est exclue. Un ensemble \(O(M/\log M)\) a la
+densité nulle, et une orbite en a déjà une par B28. A4, sur `main`,
+borne par Hoeffding la proportion de non-descente au temps \(k\). B31
+n'améliore pas cette piste : la constante \(49\) majore seulement la
+constante de Tchebychev du rapport. La classification est ALREADY
+KNOWN. H16, B29, B30 et X69 restent inchangés.
+
+### Preuve
+
+La fonction (1) est \(T\). Pour un mot de parité fixé de longueur
+\(k\) et de poids \(X\), la composée est affine :
+\(T^k(m)=(3^X m+C)/2^k\), où \(C\) ne dépend que du mot. Deux entiers
+qui ont le même mot ont donc une différence d'images
+\(3^X(m-m')/2^k\). Cette différence est entière, et \(3^X\) est
+impair, donc \(2^k\) divise \(m-m'\). Sur \(1\le m\le 2^k\), les
+résidus modulo \(2^k\) sont tous présents une fois. Les \(2^k\) mots
+le sont aussi.
+
+Si \(m>1\) et \(10^X<2^k 3^X\), alors \(\sigma(m)\le k\). Sinon
+\(T^j(m)\ge m>1\) pour \(1\le j\le k\), donc aucun de ces termes n'est
+\(1\), et chaque terme impair du bloc est au moins \(3\). Un pas
+impair sur un tel terme multiplie par au plus \(5/3\), avec égalité
+en \(3\) : \((3n+1)/2\le(5/3)n\) équivaut à \(n\ge 3\). Un pas pair
+multiplie par \(1/2\). D'où
+\(T^k(m)\le m(5/3)^X(1/2)^{k-X}\). L'hypothèse est
+\((5/3)^X(1/2)^{k-X}<1\), car elle se récrit \(10^X<2^k 3^X\). Donc
+\(T^k(m)<m\).
+
+Le rapport note \(L=\log 2/\log(10/3)\). Alors \(L>1/2\), car
+\(4>10/3\). Et \(L>4/7\), car \(2^7\cdot 3^4=10368>10000=10^4\). Donc
+\(L-1/2>1/14\), et
+\[
+\frac{1}{4(L-1/2)^2}<49.
+\]
+Le poids \(X\) est équiréparti sur les \(2^k\) mots. Sa moyenne est
+\(k/2\). Le carré moyen d'une coordonnée centrée vaut \(1/4\), et le
+produit de deux coordonnées centrées distinctes est nul : chaque
+couple de bits occupe exactement un quart des mots. La variance de
+la somme est donc la somme des \(k\) variances, soit \(k/4\).
+Tchebychev donne, pour l'écart \(k/14\), au plus
+\(2^k\cdot(k/4)/(k/14)^2=49\cdot 2^k/k\)
+mots tels que \(X\ge(4/7)k\). L'ensemble \(X\ge Lk\) est contenu dans
+celui-ci. Les \(m>1\) avec \(\sigma(m)>k\) sont dans cet ensemble.
+
+Pour \(m\) dans la tranche \(2^{k-1}<m\le 2^k\),
+\(\lceil\log_2 m\rceil=k\). Les exceptions de la tranche sont donc au
+plus \(49\cdot 2^k/k\). Pour \(M\ge 2\), ces tranches jusqu'à \(K\)
+couvrent \(2,\ldots,2^K\), et \(M\le 2^K\). En ajoutant \(m=1\), le
+nombre d'exceptions jusqu'à \(M\) est au plus
+\(1+49\sum_{k=1}^K 2^k/k\).
+
+La somme se coupe à \(j\le K/2\) dans l'écriture
+\(2^{K-j}/(K-j)=(2^K/K)\cdot(K/(K-j))\cdot 2^{-j}\). Pour ces \(j\),
+\(K/(K-j)\le 2\), et la série géométrique vaut au plus \(2\). Cette
+moitié est donc au plus \(4\cdot 2^K/K\). L'autre moitié a au plus
+\(K/2\) termes, chacun au plus \(2^{K/2}\). D'où
+\[
+\sum_{k=1}^K\frac{2^k}{k}
+\le\frac{4\cdot 2^K}{K}+\frac{K}{2}\cdot 2^{K/2}.
+\]
+Comme \(2^{K-1}<M\), on a \(2^K<2M\) et \(K\ge\log_2 M\). Le premier
+terme est \(O(M/\log M)\). Le second est \(O(\sqrt M\log M)\). Le
+nombre d'exceptions est \(O(M/\log M)\), et la densité vaut \(1\).
+
+Le contrôle jusqu'à \(k=14\) retrouve \(32\,766\) couples, \(24\,067\)
+départs \(m>1\) qui satisfont le critère strict, et \(12\,910\) à
+\(k=14\). Tous ces départs descendent au plus tard au pas \(k\). Au
+rang \(2\), \(m=1\) satisfait \(10<12\) et ne descend pas : le terme
+\(1\) de la borne est nécessaire. Le majorant \(49\) tient sur
+\(1\le k\le 16\), et la somme écrite tient pour \(1\le K\le 40\). Ces
+plages ne sont pas la preuve.
+
+Le script donne 16 lignes `PASS`. Le cycle 026 n'est pas ouvert.

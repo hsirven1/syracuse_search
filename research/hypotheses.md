@@ -339,6 +339,8 @@ Everett, théorème 2, lu sur LA-6449-MS, dit que la densité des entiers
 positifs qui ont un itéré strictement plus petit vaut \(1\). La page 42
 du journal annonce la même phrase. C'est le même type de densité que
 B20 et B23. Le point \(1\) n'est pas dans l'ensemble, et \(-5\) a un
-itéré plus petit sans atteindre \(1\) (X69). L'énoncé ne donne pas
-\(\sigma(n)=O(\log n)\) et n'exclut aucune trajectoire. Ne pas le
-redémontrer, ni en copier la descente au pas \(N\).
+itéré plus petit sans atteindre \(1\) (X69). L'énoncé du théorème 2
+est cette densité. B31 ajoute la première descente
+\(\sigma(m)\le\lceil\log_2 m\rceil\) hors d'un ensemble
+\(O(M/\log M)\). Elle est fausse pour tout \(m>1\) (X70) et ne borne
+pas le temps d'atteinte de \(1\). Ne pas redémontrer le théorème 2.
