@@ -1075,6 +1075,24 @@ L'unicité de l'équation d'exposant \(k\) est l'application du lemme 15
 d'exposant \(\ell\) reste non décidée par ce lemme. Le script donne
 15 lignes `PASS`.
 
+Revue indépendante `6162585788` (PR #27, SHA
+`6687d6db4a4a9c09ef07f36e894544b81841de4c`) : la période doublée et
+X74 confirmés. Aucune correction. L'argument proposé pour l'équation
+d'exposant \(\ell\) n'est pas adopté. Le lemme 2.2 de Lagarias et
+Barina (2025) ne sont pas ouverts.
+
+**B33 — Le nombre de circuits n'est pas borné** (PROUVÉ, corollaire
+élémentaire, cycle 027). Pour un impair positif \(n\), \(S\) est le
+passage au premier impair du run suivant, et
+\(t(n)=\min\{t\ge 1:S^t(n)<n\}\). Si \(n>1\) et \(n\equiv 1\pmod 4\),
+alors \(k=1\) et \(t(n)=1\), par X40. Si \(n\equiv 11\pmod{16}\), le
+premier circuit monte. Pour chaque \(q\ge 1\), un résidu modulo
+\(2^{4+3(q-1)}\) force \(q\) circuits strictement ascendants, donc
+\(t\ge q+1\). La borne uniforme est fausse (X75). C'est le glissement
+\(n\equiv 3\pmod 4\), du même type que le cylindre d'A3. Sur les
+exemples d'A3, \(t=1\). Aucune formule close du résidu n'est écrite.
+Aucune trajectoire hors du cylindre n'est exclue. DIRECT COROLLARY.
+
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 
 Preuves écrites, relues par leurs auteurs successifs, **non revues ni fusionnées**.

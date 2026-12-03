@@ -10,33 +10,24 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162489706` confirme l'identité de fermeture, sa réciproque
-et le renvoi imprimé du cas \(m=1\). X74 est resserré : \((2,3)\) et
-\((3,5)\) séparent les inégalités, et les restes \(2\) et \(5\)
-montrent qu'elles ne résolvent aucune des deux équations. L'unicité
-de l'équation d'exposant \(k\) est l'application du lemme 15 à la
-période doublée. Ce correctif attend sa relecture indépendante. Ne
-pas ouvrir le cycle 027 avant cette relecture. Au 3 décembre 2026,
-le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est encore dans la
-fenêtre. Les cycles 024, 025 et 026 sont les trois suivants. La
-fenêtre ne lève pas l'attente de relecture.
+La revue `6162585788` confirme B32 et X74. Aucune correction du
+cycle 026 n'est en attente. Le cycle 027 est écrit. Il attend sa
+relecture indépendante. Ne pas ouvrir le cycle 028 avant cette
+relecture. Au 3 décembre 2026, le cycle 023, commit `da8b0ba` à
+00:12:39 UTC, est encore dans la fenêtre. Les cycles 024 à 027 sont
+les quatre suivants. La fenêtre ne lève pas l'attente de relecture.
 
-## 1. [B] Nombre de circuits avant la première descente — PROCHAINE QUESTION (cycle 027), non entamée
-Pour les impairs \(n>1\), poser \(k=v_2(n+1)\), \(h=(n+1)/2^k\),
-\(m=3^k h-1\) et \(S(n)=m/2^{v_2(m)}\). Le temps
-\(t(n)=\min\{t\ge 1:S^t(n)<n\}\) est-il borné ? Chercher d'abord une
-famille fermée où il est arbitrairement grand. Si cette famille est
-le glissement des \(n\equiv 3\pmod 4\), ou une famille déjà dans B15
-ou A3, classer la borne uniforme comme corollaire ou comme réfutation
-élémentaire, et ne pas écrire de formule. Ne pas redémontrer le
-théorème 4 de Steiner. Ne pas rouvrir le lemme de Baker, la table,
-\(P(2)\), les densités, H16, ni le §2.7. Ne pas ouvrir ce cycle avant
-la fin du blocage ci-dessus. Le théorème 4, lu, porte sur l'équation
-qu'il appelle (2). L'équation de fermeture a l'exposant \(k\), et
-l'affichage a l'exposant \(\ell\) (X74). La phrase finale exclut un
-circuit qui est un cycle, pour la carte qui fixe \(f(1)=1\) (B32).
-Elle ne vaut pas pour la carte \(T\) du dépôt (X73). Cette piste
-s'arrête.
+## 1. [B] H16, porte sur les pages déjà lues — PROCHAINE QUESTION (cycle 028), non entamée
+H16 demande \(\liminf\log_2(n_t+1)/t=0\) pour une orbite positive non
+bornée. B6 donne l'inégalité \(\ge 0\). B29 est l'équivalence, pas la
+preuve. Relire seulement les énoncés déjà extraits dans `prior_art.md`
+et les PDF déjà empreintés. Si l'une de ces pages énonce la borne
+supérieure pour toute orbite divergente positive, classer ALREADY
+KNOWN. Sinon, enregistrer PRIOR ART UNVERIFIED et ne pas tenter de
+preuve. Ne pas rouvrir le fac-similé du Monthly, Chamberland, Tao,
+Korec, Everett, Steiner, ni le cylindre du cycle 027. Ne pas écrire
+la formule du résidu \(a_q\). Ne pas ouvrir ce cycle avant la fin du
+blocage ci-dessus.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -47,6 +38,16 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 027 (3 déc. 2026) : la revue `6162585788` confirme B32 et
+  X74. Aucune correction. L'argument proposé pour l'exposant \(\ell\)
+  n'est pas adopté. Le nombre de circuits avant la première descente
+  n'est pas borné (B33, X75). Sur \(n\equiv 1\pmod 4\), \(n>1\), ce
+  nombre vaut \(1\). Sur \(n\equiv 11\pmod{16}\), il dépasse tout
+  entier. La famille est le glissement des \(n\equiv 3\pmod 4\), du
+  même type qu'A3. DIRECT COROLLARY. Aucune formule close. Aucune
+  trajectoire hors du cylindre n'est exclue. Le script donne 6 lignes
+  `PASS`. Le cycle 028 n'est pas ouvert.
+  [cycle-027](cycles/cycle-027.md)
 - Correctif du cycle 026 (3 déc. 2026, revue `6162489706`) : l'identité
   \(T^j(n)+1=3^j 2^{k-j}h\), le premier terme pair \(3^k h-1\) et la
   réciproque de \((2^{k+\ell}-3^k)h=2^\ell-1\) sont confirmés. X74

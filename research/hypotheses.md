@@ -361,3 +361,15 @@ cycle. \(f(1)=1\), donc cette phrase n'est pas un énoncé sur la carte
 n'est pas la preuve adoptée. L'unicité de l'équation d'exposant \(k\)
 est l'application du lemme 15 à la période doublée. Elle ne décide pas
 l'équation d'exposant \(\ell\). Ne pas redémontrer le théorème 4.
+La revue `6162585788` confirme cette application. Son argument pour
+l'exposant \(\ell\) n'est pas adopté.
+
+## H19 — Nombre uniforme de circuits avant la première descente (axe A) — FERMÉ (B33, X75)
+Pour un impair \(n>1\), \(t(n)\) est le plus petit \(t\ge 1\) tel que
+le \(t\)-ième départ de run soit strictement inférieur à \(n\). Ce
+temps vaut \(1\) sur tout \(n\equiv 1\pmod 4\), \(n>1\). Il est non
+borné sur \(n\equiv 11\pmod{16}\), par un relèvement de cylindres.
+C'est le glissement des \(n\equiv 3\pmod 4\), du même type qu'A3.
+Aucune formule close du résidu n'est écrite. Aucune orbite divergente
+n'est exclue. Ne pas raffiner cette classe et ne pas en écrire la
+formule.
