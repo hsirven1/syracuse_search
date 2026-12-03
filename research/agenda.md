@@ -10,33 +10,29 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162233244` confirme B31 et la constante \(49\). Elle
-réfute deux lectures. Le critère \(10^X<2^N 3^X\) laisse
-\(T^N(m)\ge m\) possible : pour \(m=2\), \(N=2\) et \(X=1\),
-\(10<12\) et \(T^2(2)=2\) (X71). Sur l'ensemble de B31, \(5\) a
-\(\sigma(5)=2\le 3\) et atteint \(1\) au rang \(4\) (X72). Le
-témoin \(7\) reste hors de cet ensemble. Ce correctif attend sa
-relecture indépendante. Ne pas ouvrir le cycle 026 avant cette
-relecture. Ce correctif n'est pas un nouveau cycle. Au 3 décembre
-2026, le cycle 023, commit `da8b0ba` à 00:12:39 UTC, est encore dans
-la fenêtre. Le cycle 024 est le second. Le cycle 025 est le
-troisième. La fenêtre ne lève pas l'attente de relecture.
+La revue `6162283402` confirme B31, X71 et X72. Aucune correction.
+Les deux précisions proposées ne sont pas adoptées, et le majorant
+de Hoeffding n'est pas substitué à \(49\). Le cycle 026 attend sa
+relecture indépendante. Ne pas ouvrir le cycle 027 avant cette
+relecture. Au 3 décembre 2026, le cycle 023, commit `da8b0ba` à
+00:12:39 UTC, est encore dans la fenêtre. Les cycles 024, 025 et 026
+sont les trois suivants. La fenêtre ne lève pas l'attente de relecture.
 
-## 1. [A] Énoncé de Steiner 1977 sur les cycles — PROCHAINE QUESTION (cycle 026), non entamée
-Steiner (1977) est encore non obtenu. Lire seulement l'énoncé du
-théorème qui porte sur les cycles de Syracuse. S'il exclut seulement
-un cycle, classer cette portée ALREADY KNOWN, NO-GO, et ne pas le
-redémontrer. S'il exclut une trajectoire non bornée, copier les
-hypothèses. Si le PDF n'est pas obtenu, le consigner et ne pas
-deviner. Ne pas rouvrir \(P(2)\), les conjectures 4.11–4.14,
-Simons–de Weger, Eliahou, Everett, Terras au-delà du théorème 1.2,
-Tao, Korec, H16, le §2.7, ni le domaine de (2.32). Ne pas ouvrir ce
-cycle avant la fin du blocage ci-dessus. Le théorème 2 d'Everett est
-une densité (B30). B31 est la première descente
-\(\sigma(m)\le\lceil\log_2 m\rceil\) sur un ensemble de densité \(1\).
-Elle ne vaut pas pour tout \(m>1\). Le critère dyadique laisse
-\(T^N(m)\ge m\) possible (X71). Sur l'ensemble couvert, \(5\) atteint
-\(1\) au rang \(4\) (X72). Cette piste s'arrête.
+## 1. [B] Nombre de circuits avant la première descente — PROCHAINE QUESTION (cycle 027), non entamée
+Pour les impairs \(n>1\), poser \(k=v_2(n+1)\), \(h=(n+1)/2^k\),
+\(m=3^k h-1\) et \(S(n)=m/2^{v_2(m)}\). Le temps
+\(t(n)=\min\{t\ge 1:S^t(n)<n\}\) est-il borné ? Chercher d'abord une
+famille fermée où il est arbitrairement grand. Si cette famille est
+le glissement des \(n\equiv 3\pmod 4\), ou une famille déjà dans B15
+ou A3, classer la borne uniforme comme corollaire ou comme réfutation
+élémentaire, et ne pas écrire de formule. Ne pas redémontrer le
+théorème 4 de Steiner. Ne pas rouvrir le lemme de Baker, la table,
+\(P(2)\), les densités, H16, ni le §2.7. Ne pas ouvrir ce cycle avant
+la fin du blocage ci-dessus. Le théorème 4, lu, dit que la seule
+solution positive de (2) est \(k=\ell=h=1\). La phrase finale exclut
+un circuit qui est un cycle, pour la carte qui fixe \(f(1)=1\) (B32).
+Elle ne vaut pas pour la carte \(T\) du dépôt (X73). Cette piste
+s'arrête.
 
 ## 2. [B, long terme] (C) densité orbitale positive (H1)
 Pas d'attaque directe sans mécanisme nouveau. Réductions connues : pente $>1/\beta$ ⇔ (C) ;
@@ -47,6 +43,15 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 026 (3 déc. 2026) : la revue `6162283402` confirme B31, X71
+  et X72. Aucune correction. Les deux précisions proposées ne sont
+  pas adoptées. Le théorème 4 de Steiner, lu sur le scan, dit que la
+  seule solution positive de (2) est \(k=\ell=h=1\). La phrase finale
+  dit qu'aucun circuit sous \(f\) n'est un cycle. ALREADY KNOWN.
+  NO-GO pour le redémontrer. \(f(1)=1\) n'est pas \(T(1)=2\) (X73).
+  Aucune trajectoire non bornée n'est exclue. Le cycle 027 n'est pas
+  ouvert.
+  [cycle-026](cycles/cycle-026.md)
 - Correctif du cycle 025 (3 déc. 2026, revue `6162233244`) : B31 et
   la constante \(49\) sont confirmés. Les résumés disent une première
   descente au plus tard au rang \(N\). Pour \(m=2\), \(N=2\) et

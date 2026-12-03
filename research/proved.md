@@ -1015,6 +1015,24 @@ première descente au plus tard au rang \(N\). X71 et X72 sont les
 deux lectures plus fortes. Le majorant de Hoeffding énoncé par la
 revue n'est pas substitué à \(49\).
 
+Revue indépendante `6162283402` (PR #27, SHA
+`9e0294bca52a3f3ebf33f254a06cb8509d9cc6a4`) : B31, X71 et X72
+confirmés. Aucune correction. Les deux précisions proposées ne sont
+pas adoptées. Le majorant de Hoeffding n'est pas substitué à \(49\).
+
+**B32 — Steiner exclut un circuit qui boucle** (PROVED VIA PUBLISHED
+THEOREM, cycle 026). Le théorème 4, lu, dit que la seule solution de
+l'équation (2) en entiers positifs est \(k=\ell=h=1\). La phrase
+finale dit que (3) et (2) n'ont pas d'autre solution positive que
+\((1,1,1)\), donc qu'aucun circuit sous \(f\) n'est un cycle. La
+preuve, le lemme de Baker et la table ne sont pas reproduits.
+L'affichage de (2) porte l'exposant \(\ell\) sur le \(3\) ; la preuve
+écrit \(k\). Au point \((1,1,1)\) les deux coïncident, avec \(n=1\) et
+\(m=2\). La carte imprimée fixe \(f(1)=1\). La carte \(T\) du dépôt
+envoie \(1\) sur \(2\) (X73). Le circuit de \(7\) vaut \(13>7\). Aucune
+trajectoire non bornée n'est exclue. ALREADY KNOWN. NO-GO pour
+redémontrer le théorème 4.
+
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 
 Preuves écrites, relues par leurs auteurs successifs, **non revues ni fusionnées**.
