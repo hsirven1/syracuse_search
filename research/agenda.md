@@ -10,29 +10,22 @@ analyse complexe, spectral. Mémoire : [proved](proved.md) · [hypotheses](hypot
 [counterexamples](counterexamples.md) · [prior_art](prior_art.md) · [abandoned](abandoned.md) · [cycles](cycles/).
 
 ## Blocage
-La revue `6162974590` confirme B35, X76, le théorème 5 de Dubickas et
-B34. Le §8 du cycle 028 précise que (15) et (16) définissent
-\(\Phi(v)\) par les résidus, et que la phrase qui suit (15) n'est pas
-justifiée (X77). H16 reste une conséquence annoncée, à preuve non
-vérifiée. Ce correctif attend sa relecture indépendante. Ne pas
-ouvrir le cycle 029 avant cette relecture. Ne pas tenter de preuve
-de H16 et ne pas adopter le §6. Au 3 décembre 2026, le cycle 023,
-commit `da8b0ba` à 00:12:39 UTC, est encore dans la fenêtre. Les
-cycles 024 à 028 sont les cinq suivants. La fenêtre ne lève pas
-l'attente de relecture.
+La revue `6163035843` confirme B35, les congruences (15)–(16) et X77.
+Aucune correction de ces énoncés. L'identité finie est B36. Le fichier
+arXiv `math/0309224` n'énonce pas H16. Ce cycle attend sa relecture
+indépendante. Ne pas ouvrir le cycle 030 avant cette relecture. Ne
+pas tenter de preuve de H16 et ne pas adopter le §6.
 
-## 1. [B] H16 dans la bibliographie annotée — PROCHAINE QUESTION (cycle 029), non entamée
-Le PDF arXiv `math/0309224`, empreinte
-`99fd33f3fd78f24da07df625f32cdfb0edefd7c33b663fef20ff565cfd077c71`, est
-lu pour l'entrée 53 seulement. Lire seulement les annotations de ce
-fichier qui parlent d'une trajectoire divergente ou de
-\(\log_2(n_t+1)/t\). Si l'une d'elles énonce l'égalité pour toute
-orbite positive divergente, l'enregistrer comme une autre annonce.
-Sinon, enregistrer que ce fichier ne l'énonce pas. H16 reste la
-conséquence annoncée de (14), à preuve non vérifiée. Si l'empreinte
-diffère, le consigner et ne pas deviner. Ne pas tenter de preuve. Ne
-pas adopter le §6 de López–Stoll. Ne pas rouvrir le fac-similé du
-Monthly, Chamberland, Tao, Korec, Everett, Steiner, Terras, ni le
+## 1. [C] Domaine errant — PROCHAINE QUESTION (cycle 030), non entamée
+Lire seulement la phrase de Letherman, Schleicher et Wood,
+*Experiment. Math.* 8 (1999), 241–251, qui relie une trajectoire
+divergente à un domaine errant de \(f_0\). Si cette phrase est une
+équivalence avec l'existence d'une orbite entière divergente, la
+classer comme équivalente à une moitié ouverte de la conjecture et ne
+pas tenter de preuve. Si le PDF n'est pas obtenu, le consigner et ne
+pas deviner. Ne pas adopter la paraphrase de l'entrée 115 de
+`math/0309224`. Ne pas rouvrir cette bibliographie, H16, le §6 de
+López–Stoll, Terras, Tao, Korec, Everett, Steiner, Chamberland, ni le
 cylindre du cycle 027. Ne pas ouvrir ce cycle avant la fin du blocage
 ci-dessus.
 
@@ -45,6 +38,14 @@ conjecture majeure H2 : ne pas la reprendre comme petit lemme.
 Confirmer la transcription de `prior_art.md` (ambiguïté typographique `l`/`1`). Faible coût ; consolide B2.
 
 ## Historique
+- Cycle 029 (3 déc. 2026) : la revue `6163035843` confirme B35, les
+  congruences (15)–(16) et X77. Aucune correction de ces énoncés.
+  L'identité \(n-\Phi_t=2^t n_t/3^{O(t)}\) est B36. La somme 2-adique
+  du mot de parité d'un entier positif est cet entier. Le PDF
+  `math/0309224`, même empreinte, n'énonce pas H16. H16 reste une
+  conséquence annoncée, à preuve non vérifiée. Le script donne 5
+  lignes `PASS`. Le cycle 030 n'est pas ouvert.
+  [cycle-029](cycles/cycle-029.md)
 - Correctif du cycle 028 (3 déc. 2026, revue `6162974590`) : B35,
   X76, le théorème 5 de Dubickas et B34 sont confirmés.
   \(N^*(k)-O(k)\) vaut \(0\) ou \(1\). (15) et (16) définissent

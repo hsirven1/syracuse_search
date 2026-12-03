@@ -342,9 +342,13 @@ pas adoptée. L'inférence générale qu'elle énonce est fausse (X77) et
 ne réfute pas le théorème 1. H16 reste une conséquence annoncée, à
 preuve non vérifiée. Le témoin \(2^t-1\) se sépare de
 l'orbite par \(T(3)=5\neq 7\) (X76). Le corps de Chamberland 2010
-reste non obtenu. La bibliographie arXiv `math/0309224` reste lue
-pour l'entrée 53 seulement. Ne pas tenter de preuve, et ne pas tenir
-l'annonce pour une démonstration.
+reste non obtenu. La revue `6163035843` confirme B35 et X77. L'identité
+finie \(n-\Phi_t=2^t n_t/3^{O(t)}\) est B36 : la somme 2-adique d'une
+orbite positive est l'entier de départ. Le PDF arXiv `math/0309224`,
+même empreinte, est lu pour les annotations de trajectoire divergente
+et pour \(\log_2(n_t+1)/t\). Il n'énonce pas l'égalité. Ne pas tenter
+de preuve, ne pas tenir l'annonce pour une démonstration, et ne pas
+rouvrir cette bibliographie pour la même phrase.
 
 ## H17 — Temps d'arrêt presque sûr d'Everett (axe A) — FERMÉ (B30)
 Everett, théorème 2, lu sur LA-6449-MS, dit que la densité des entiers

@@ -1147,7 +1147,21 @@ est divisible par \(2^\ell\) dans \(\mathbb Z_2\). La phrase qui suit
 fausse (X77) et ne réfute pas le théorème 1. H16 n'est pas prouvée.
 Aucune orbite divergente n'est exclue. DIRECT COROLLARY. La revue
 `6162974590` confirme l'équivalence sur les entiers positifs non
-bornés. Le script donne 14 lignes `PASS`.
+bornés. La revue `6163035843` confirme la même équivalence, les
+congruences (15)–(16) et X77. Aucune correction de ces énoncés. Le
+script du cycle 028 donne 14 lignes `PASS`.
+
+**B36 — Identité finie de la série de parité** (PROUVÉ, corollaire des
+définitions, cycle 029). Pour tout entier \(n\) et tout \(t\ge 0\),
+\(n-\Phi_t=2^t n_t/3^{O(t)}\), où \(\Phi_t\) somme les termes
+\(-2^{d_i}/3^{i+1}\) de positions strictement inférieures à \(t\), et
+où \(O(t)\) compte les termes impairs avant \(t\). Si \(n_t\neq 0\), la
+valuation 2-adique du membre de droite est \(t+v_2(n_t)\). Sur une
+orbite positive, \(\Phi_t\) tend vers \(n\) dans \(\mathbb Q_2\). Si
+l'orbite atteint \(1\), le membre de droite est non borné et la série
+réelle diverge. Cette identité ne prouve pas H16. La revue
+`6163035843` l'écrit pour les préfixes d'une orbite positive. ÉLÉMENTAIRE.
+Aucune orbite divergente n'est exclue.
 
 ## C. Résultats de PR non fusionnées — NON VALIDÉS
 
